@@ -6,106 +6,34 @@
     <meta name="color-scheme" content="light">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Contact Us | Sankalp Computer Academy</title>
+    <meta name="description" content="Get in touch with Sankalp Computer Academy in Hyderganj. Contact us for admission, course fees, and career counseling.">
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
-    <link rel="stylesheet" href="styles/main.css?v=3">
+    <link rel="stylesheet" href="styles/utilities.css">
+    <link rel="stylesheet" href="styles/main.css?v=5">
     
-    <style>
-        .contact-layout {
-            display: grid;
-            grid-template-columns: 1fr 1.5fr;
-            gap: var(--spacing-3xl);
-        }
-        
-        .contact-info-card {
-            background: var(--secondary);
-            color: white;
-            padding: var(--spacing-2xl);
-            border-radius: var(--radius-lg);
-        }
-        
-        .contact-item {
-            display: flex;
-            gap: 1rem;
-            margin-bottom: var(--spacing-lg);
-            align-items: flex-start;
-        }
-        
-        .contact-icon {
-            background: #e2e8f0;
-            padding: 0.75rem;
-            border-radius: 50%;
-            color: var(--accent);
-        }
-        
-        .contact-form {
-            background: var(--surface);
-            padding: var(--spacing-2xl);
-            border-radius: var(--radius-lg);
-            box-shadow: var(--shadow-sm);
-            border: 1px solid #e2e8f0;
-        }
-        
-        .form-group {
-            margin-bottom: 1.5rem;
-        }
-        
-        .form-label {
-            display: block;
-            margin-bottom: 0.5rem;
-            font-weight: 500;
-        }
-        
-        .form-input, .form-textarea {
-            width: 100%;
-            padding: 0.75rem 1rem;
-            border: 1px solid #cbd5e1;
-            border-radius: var(--radius-md);
-            font-family: inherit;
-        }
-        
-        .form-textarea {
-            min-height: 150px;
-            resize: vertical;
-        }
-        
-        .map-container {
-            border-radius: var(--radius-lg);
-            overflow: hidden;
-            height: 400px;
-            margin-top: var(--spacing-3xl);
-        }
-        
-        @media (max-width: 992px) {
-            .contact-layout {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+    
 </head>
 <body class="bg-background">
             <!-- Main Header -->
     <header class="main-header" id="mainHeader">
         <div class="container header-container">
             <a href="index.html" class="logo">
-                <div class="logo-text">
-                    <span class="logo-name">Sankalp Academy</span>
-                    <span class="logo-tagline">Practical Computer Education</span>
-                </div>
+                <img src="assets/logo.png" alt="Sankalp Computer Academy Logo" class="h-12 w-auto">
             </a>
 
             <nav class="nav-links">
                 <div class="nav-item"><a href="index.html" class="nav-link">Home</a></div>
                 <div class="nav-item"><a href="courses.html" class="nav-link">Courses</a></div>
-                <div class="nav-item"><a href="contact.html" class="nav-link">Contact</a></div>
+                <div class="nav-item"><a href="contact.html" class="nav-link active">Contact</a></div>
                 <div class="nav-item"><a href="about.html" class="nav-link">About Academy</a></div>
             </nav>
 
             <div class="header-actions">
-                <a href="contact.html" class="btn btn-primary">Apply Now</a>
+                <button onclick="openApplyModal()" class="btn btn-primary cursor-pointer">Enquiry</button>
             </div>
 
             <button class="mobile-menu-btn" id="mobileMenuBtn">
@@ -114,136 +42,266 @@
         </div>
     </header>
 
-    <div class="page-header" style="background: var(--primary); color: white; padding: 4rem 0; text-align: center;">
-        <div class="container">
-            <h1 style="font-size: 3rem; margin-bottom: 0.5rem;">Get in Touch</h1>
-            <p style="opacity: 0.9;">We'd love to hear from you. Reach out for any course inquiries.</p>
+    <!-- Page Hero -->
+    <div class="page-hero text-white py-24 text-center relative overflow-hidden" style="background: linear-gradient(rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.95)), url('https://images.unsplash.com/photo-1516321497487-e288fb19713f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover;">
+        <div class="container max-w-4xl mx-auto relative z-10">
+            <span class="inline-block px-3 py-1 bg-white/10 text-blue-200 text-sm font-bold rounded-full mb-4 border border-white/20">Get In Touch</span>
+            <h1 class="text-4xl md:text-5xl font-bold font-heading mb-6">Contact Sankalp Academy</h1>
+            <p class="text-xl text-blue-100 max-w-2xl mx-auto">Have questions about courses, fees or admission? Our dedicated support team is here to help you start your journey.</p>
         </div>
     </div>
 
-    <section class="section-padding">
-        <div class="container">
-            <div class="contact-layout">
-                
-                <div>
-                    <div class="contact-info-card">
-                        <h3 style="color: white; margin-bottom: 2rem;">Contact Information</h3>
-                        
-                        <div class="contact-item">
-                            <div class="contact-icon"><i data-lucide="map-pin"></i></div>
-                            <div>
-                                <h4 style="color: white; margin-bottom: 0.25rem;">Address</h4>
-                                <p style="color: rgba(255,255,255,0.8); font-size: 0.875rem;">Hyderganj Market, Ayodhya<br>Uttar Pradesh, India</p>
-                            </div>
-                        </div>
-                        
-                        <div class="contact-item">
-                            <div class="contact-icon"><i data-lucide="phone"></i></div>
-                            <div>
-                                <h4 style="color: white; margin-bottom: 0.25rem;">Phone & WhatsApp</h4>
-                                <p style="color: rgba(255,255,255,0.8); font-size: 0.875rem;">+91 8808800266<br>+91 8808807636</p>
-                            </div>
-                        </div>
-                        
-                        <div class="contact-item">
-                            <div class="contact-icon"><i data-lucide="mail"></i></div>
-                            <div>
-                                <h4 style="color: white; margin-bottom: 0.25rem;">Email</h4>
-                                <p style="color: rgba(255,255,255,0.8); font-size: 0.875rem;">sankalpacademy.in@gmail.com</p>
-                            </div>
-                        </div>
-                        
-                        <div class="contact-item">
-                            <div class="contact-icon"><i data-lucide="clock"></i></div>
-                            <div>
-                                <h4 style="color: white; margin-bottom: 0.25rem;">Working Hours</h4>
-                                <p style="color: rgba(255,255,255,0.8); font-size: 0.875rem;">Mon - Sat: 8:00 AM - 8:00 PM<br>Sunday: Closed</p>
-                            </div>
-                        </div>
-                        
-                        <div style="margin-top: 3rem;">
-                            <h4 style="color: white; margin-bottom: 1rem;">Follow Us</h4>
-                            <div style="display: flex; gap: 1rem;">
-                                <a href="#" style="background: rgba(255,255,255,0.1); padding: 0.5rem; border-radius: 50%;"><i data-lucide="facebook" class="w-5 h-5"></i></a>
-                                <a href="#" style="background: rgba(255,255,255,0.1); padding: 0.5rem; border-radius: 50%;"><i data-lucide="instagram" class="w-5 h-5"></i></a>
-                                <a href="#" style="background: rgba(255,255,255,0.1); padding: 0.5rem; border-radius: 50%;"><i data-lucide="youtube" class="w-5 h-5"></i></a>
-                            </div>
-                        </div>
+    <style>
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            margin-bottom: 4rem;
+        }
+        @media (min-width: 768px) {
+            .contact-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .contact-split-grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 2rem;
+                align-items: stretch;
+            }
+        }
+        @media (max-width: 767px) {
+            .contact-split-grid {
+                display: grid;
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+        .contact-info-card {
+            background-color: white;
+            border-radius: 1rem;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            border: 1px solid #f3f4f6;
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .contact-info-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        .icon-wrapper {
+            width: 4rem;
+            height: 4rem;
+            border-radius: 9999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            border: 4px solid white;
+            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+        }
+        
+        .whatsapp-card {
+            background: linear-gradient(to bottom right, #f0fdf4, #d1fae5);
+            padding: 2.5rem;
+            border-radius: 1.5rem;
+            border: 1px solid #bbf7d0;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .whatsapp-bg-shape-1 {
+            position: absolute;
+            top: -2.5rem;
+            right: -2.5rem;
+            width: 10rem;
+            height: 10rem;
+            background-color: #22c55e;
+            border-radius: 9999px;
+            opacity: 0.1;
+        }
+        .whatsapp-bg-shape-2 {
+            position: absolute;
+            bottom: -2.5rem;
+            left: -2.5rem;
+            width: 8rem;
+            height: 8rem;
+            background-color: #10b981;
+            border-radius: 9999px;
+            opacity: 0.1;
+        }
+        .whatsapp-icon-box {
+            width: 5rem;
+            height: 5rem;
+            background-color: #22c55e;
+            color: white;
+            border-radius: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            transform: rotate(3deg);
+            position: relative;
+            z-index: 10;
+        }
+        
+        .map-card {
+            background-color: white;
+            padding: 0.5rem;
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            border: 1px solid #f3f4f6;
+            min-height: 400px;
+        }
+        .map-card iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            border-radius: 1rem;
+        }
+        
+        .faq-card {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 1rem;
+            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            border: 1px solid #f3f4f6;
+            margin-bottom: 1rem;
+            transition: border-color 0.3s;
+        }
+        .faq-card:hover {
+            border-color: #bfdbfe;
+        }
+        .faq-title {
+            font-weight: 700;
+            font-size: 1.125rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+        }
+        .faq-text {
+            color: var(--text-secondary);
+            padding-left: 1.75rem;
+        }
+        
+        .hero-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: #bfdbfe;
+            font-size: 0.875rem;
+            font-weight: 700;
+            border-radius: 9999px;
+            margin-bottom: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .page-hero-contact {
+            padding: 5rem 0;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+        .contact-content-wrapper {
+            padding: 4rem 0;
+            background-color: var(--background);
+        }
+    </style>
+
+    <section class="contact-content-wrapper">
+        <div class="container mx-auto px-4 max-w-6xl">
+            <!-- 3 Info Cards -->
+            <div class="contact-grid">
+                <!-- Card 1 -->
+                <div class="contact-info-card">
+                    <div class="icon-wrapper bg-blue-50 text-primary">
+                        <i data-lucide="map-pin" class="w-6 h-6"></i>
                     </div>
+                    <h3 class="text-xl font-bold font-heading text-primary mb-2">Visit Us</h3>
+                    <p class="text-secondary text-sm">Hyderganj Market, Ayodhya<br>Uttar Pradesh, India</p>
                 </div>
-                
-                <div class="contact-form">
-                    <h3 style="margin-bottom: 1.5rem; color: var(--primary);">Send us a Message</h3>
-                    <form action="#" method="POST">
-                        <div class="form-row-2">
-                            <div class="form-group" style="margin: 0;">
-                                <label class="form-label">First Name</label>
-                                <input type="text" class="form-input" required>
-                            </div>
-                            <div class="form-group" style="margin: 0;">
-                                <label class="form-label">Last Name</label>
-                                <input type="text" class="form-input" required>
-                            </div>
-                        </div>
-                        
-                        <div class="form-group" style="margin-top: 1.5rem;">
-                            <label class="form-label">Email Address</label>
-                            <input type="email" class="form-input" required>
-                        </div>
-                        
-                        <div class="form-group">
-                            <label class="form-label">Phone Number</label>
-                            <input type="tel" class="form-input" required>
-                        </div>
-                        
-                        <div class="form-group">
-                            <label class="form-label">Course of Interest</label>
-                            <select class="form-input">
-<option value="" disabled selected>Select a course</option>
-                                <option value="ADCA - Advance Diploma in Computer Applications">ADCA - Advance Diploma in Computer Applications</option>
-                                <option value="DCA - Diploma in Computer Applications">DCA - Diploma in Computer Applications</option>
-                                <option value="ADFA - Advance Diploma in Financial Accounting">ADFA - Advance Diploma in Financial Accounting</option>
-                                <option value="DFA - Diploma in Financial Accounting">DFA - Diploma in Financial Accounting</option>
-                                <option value="ADCA Plus - Advance Diploma in Computer Application Plus">ADCA Plus - Advance Diploma in Computer Application Plus</option>
-                                <option value="Tally Prime - Digital Accounting">Tally Prime - Digital Accounting</option>
-                                <option value="CCC - Course on Computer Concepts">CCC - Course on Computer Concepts</option>
-                                <option value="O-Level (NIELIT)">O-Level (NIELIT)</option>
-                                <option value="Python - Programming Language">Python - Programming Language</option>
-                                <option value="Advance Excel">Advance Excel</option>
-                                <option value="DTP - Desktop Publishing">DTP - Desktop Publishing</option>
-                                <option value="Graphic Designing - Creativity">Graphic Designing - Creativity</option>
-                                <option value="Diploma in Animation & Motion Graphics">Diploma in Animation & Motion Graphics</option>
-                                <option value="Artificial Intelligence & Generative AI">Artificial Intelligence & Generative AI</option>
-                                <option value="WordPress Website Development">WordPress Website Development</option>
-                                <option value="Web Development">Web Development</option>
-                                <option value="Video Editing - Basic">Video Editing - Basic</option>
-                                <option value="Video Editing - Advance">Video Editing - Advance</option>
-                            </select>
-                        </div>
-                        
-                        <div class="form-group">
-                            <label class="form-label">Message</label>
-                            <textarea class="form-textarea" placeholder="How can we help you?" required></textarea>
-                        </div>
-                        
-                        <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
-                    </form>
+                <!-- Card 2 -->
+                <div class="contact-info-card">
+                    <div class="icon-wrapper bg-green-50 text-success">
+                        <i data-lucide="phone" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold font-heading text-primary mb-2">Call & WhatsApp</h3>
+                    <p class="text-secondary text-sm">+91 8808800266<br>Available Mon-Sat, 8am-8pm</p>
+                </div>
+                <!-- Card 3 -->
+                <div class="contact-info-card">
+                    <div class="icon-wrapper bg-purple-50 text-purple-600">
+                        <i data-lucide="mail" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold font-heading text-primary mb-2">Email Us</h3>
+                    <p class="text-secondary text-sm">sankalpacademy.in@gmail.com<br>24/7 Email Support</p>
                 </div>
             </div>
-            
-            <div class="map-container">
-                <!-- Using a placeholder iframe for Ayodhya map -->
-                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14251.520485695726!2d82.1932!3d26.7915!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x399a07937e6d30f5%3A0x6a0a030db8046162!2sAyodhya%2C%20Uttar%20Pradesh!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+
+            <!-- WhatsApp & Map Split -->
+            <div class="contact-split-grid mb-12">
+                <!-- WhatsApp Block -->
+                <div class="whatsapp-card">
+                    <div class="whatsapp-bg-shape-1"></div>
+                    <div class="whatsapp-bg-shape-2"></div>
+                    
+                    <div class="whatsapp-icon-box">
+                        <i data-lucide="message-circle" class="w-8 h-8"></i>
+                    </div>
+                    
+                    <h2 class="text-3xl font-bold font-heading text-primary mb-4 relative" style="z-index: 10;">Instant Answers via WhatsApp</h2>
+                    <p class="text-secondary mb-8 text-lg relative leading-relaxed" style="z-index: 10;">Skip the long forms and emails! Click the button below to send us a direct message on WhatsApp. Our admission counselors are ready to help you choose the right course instantly.</p>
+                    
+                    <a href="https://wa.me/918808800266?text=Hello" target="_blank" class="bg-green-500 hover:bg-green-600 text-white font-bold py-4 px-8 rounded-xl flex items-center justify-center text-lg transition shadow-md w-full" style="position: relative; z-index: 10;">
+                        <i data-lucide="message-circle" class="w-6 h-6 mr-2"></i> Chat with us Now
+                    </a>
+                </div>
+
+                <!-- Google Maps Block -->
+                <div class="map-card">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14251.520485695726!2d82.1932!3d26.7915!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x399a07937e6d30f5%3A0x6a0a030db8046162!2sAyodhya%2C%20Uttar%20Pradesh!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+
+            <!-- FAQ Section -->
+            <div class="max-w-4xl mx-auto mt-12 mb-8">
+                <div class="text-center mb-8">
+                    <span class="hero-badge" style="color: var(--primary); border-color: #bfdbfe; background-color: #eff6ff;">Support</span>
+                    <h2 class="text-3xl font-bold font-heading text-primary">Frequently Asked Questions</h2>
+                </div>
+                
+                <div>
+                    <div class="faq-card">
+                        <h4 class="faq-title"><i data-lucide="help-circle" class="w-5 h-5 mr-2 text-blue-500"></i> What are your academy timings?</h4>
+                        <p class="faq-text">We are open from Monday to Saturday, 8:00 AM to 8:00 PM. We are closed on Sundays.</p>
+                    </div>
+                    <div class="faq-card">
+                        <h4 class="faq-title"><i data-lucide="help-circle" class="w-5 h-5 mr-2 text-blue-500"></i> Do you provide certificates after course completion?</h4>
+                        <p class="faq-text">Yes! All our courses include a valid, recognized certificate upon successful completion and passing the final assessment.</p>
+                    </div>
+                    <div class="faq-card">
+                        <h4 class="faq-title"><i data-lucide="help-circle" class="w-5 h-5 mr-2 text-blue-500"></i> Can I pay the course fee in installments?</h4>
+                        <p class="faq-text">Yes, we offer flexible installment payment options for our long-term courses like ADCA Plus and O-Level. Please contact us for details.</p>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
+
+
 
             <!-- Footer -->
     <footer class="bg-gray-900 text-gray-300 py-12 border-t border-gray-800">
         <div class="container max-w-6xl mx-auto">
             <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
                 <div class="col-span-1 md:col-span-1">
-                    <h3 class="text-white text-xl font-bold font-heading mb-4">Sankalp Academy</h3>
+                    <img src="assets/logo.png" alt="Sankalp Computer Academy Logo" class="h-12 w-auto mb-4">
                     <p class="text-sm mb-4">Hyderganj ki Trusted Computer Academy. Providing practical, job-ready digital education.</p>
                 </div>
                 
@@ -271,19 +329,29 @@
                     <h4 class="text-white font-bold font-heading mb-4">Contact</h4>
                     <ul class="space-y-2 text-sm">
                         <li class="flex items-start"><i data-lucide="map-pin" class="w-4 h-4 mr-2 mt-1 flex-shrink-0"></i> Hyderganj, UP</li>
-                        <li class="flex items-center"><i data-lucide="phone" class="w-4 h-4 mr-2 flex-shrink-0"></i> <a href="tel:+918808807636" class="hover:text-white">+91 8808807636</a></li>
+                        <li class="flex items-center"><i data-lucide="phone" class="w-4 h-4 mr-2 flex-shrink-0"></i> <a href="tel:8808800266" class="hover:text-white">+91 8808800266</a></li>
                         <li class="flex items-center"><i data-lucide="mail" class="w-4 h-4 mr-2 flex-shrink-0"></i> <a href="mailto:sankalpacademy.in@gmail.com" class="hover:text-white">sankalpacademy.in@gmail.com</a></li>
                     </ul>
                 </div>
             </div>
             
             <div class="border-t border-gray-800 mt-8 pt-8 text-center text-sm">
-                <p>&copy; 2026 Sankalp Academy. All rights reserved.</p>
+                <p>&copy; 2027 Sankalp Computer Academy. All Rights Reserved.</p>
             </div>
         </div>
     </footer>
 
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/918808800266?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20Sankalp%20Computer%20Academy%20%F0%9F%91%8B%0A%0A%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20%E0%A4%86%E0%A4%AA%E0%A4%95%E0%A5%87%20computer%20courses%20%E0%A4%94%E0%A4%B0%20admission%20%E0%A4%95%E0%A5%87%20%E0%A4%AC%E0%A4%BE%E0%A4%B0%E0%A5%87%20%E0%A4%AE%E0%A5%87%E0%A4%82%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%8F%E0%A5%A4%0A%0A%E0%A4%95%E0%A5%83%E0%A4%AA%E0%A4%AF%E0%A4%BE%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20courses%2C%20fees%20%E0%A4%94%E0%A4%B0%20admission%20process%20%E0%A4%95%E0%A5%80%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%A6%E0%A5%87%E0%A4%82%E0%A5%A4%0A%0A%E0%A4%A7%E0%A4%A8%E0%A5%8D%E0%A4%AF%E0%A4%B5%E0%A4%BE%E0%A4%A6%20%F0%9F%99%8F" target="_blank" class="fixed bottom-6 right-6 bg-green-500 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-lg hover:bg-green-600 transition z-50 animate-bounce-slow" aria-label="WhatsApp Us">
+        <i data-lucide="message-circle" class="w-8 h-8"></i>
+    </a>
+    
+    <!-- Floating Mobile Call Button (Visible only on mobile) -->
+    <a href="tel:8808800266" class="fixed bottom-6 left-6 bg-primary text-white w-14 h-14 rounded-full flex items-center justify-center shadow-lg hover:bg-primary-hover transition z-50 md:hidden" aria-label="Call Us">
+        <i data-lucide="phone" class="w-6 h-6"></i>
+    </a>
+
+    <script src="scripts/main.js"></script>
     <script>lucide.createIcons();</script>
 </body>
 </html>
-

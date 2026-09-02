@@ -40,6 +40,38 @@ document.addEventListener('DOMContentLoaded', () => {
                 });
             });
         });
+        
+        // Reset inline styles on resize to prevent broken layout
+        window.addEventListener('resize', () => {
+            if (window.innerWidth >= 768) {
+                navLinks.style.display = '';
+                navLinks.style.flexDirection = '';
+                navLinks.style.position = '';
+                navLinks.style.top = '';
+                navLinks.style.left = '';
+                navLinks.style.width = '';
+                navLinks.style.backgroundColor = '';
+                navLinks.style.padding = '';
+                navLinks.style.boxShadow = '';
+                navLinks.style.zIndex = '';
+                
+                const dropdowns = document.querySelectorAll('.dropdown-menu');
+                dropdowns.forEach(menu => {
+                    menu.style.position = '';
+                    menu.style.boxShadow = '';
+                    menu.style.paddingLeft = '';
+                    menu.style.display = '';
+                    menu.style.opacity = '';
+                    menu.style.visibility = '';
+                });
+            } else {
+                if (navLinks.style.display === 'flex') {
+                    // It is open on mobile, ensure styles are correct
+                } else {
+                    navLinks.style.display = '';
+                }
+            }
+        });
     }
 
     // Active Link Highlight
@@ -100,3 +132,106 @@ document.addEventListener('DOMContentLoaded', () => {
 
     animateCounters();
 });
+
+
+// Modern Admission Enquiry Modal Logic
+document.addEventListener('DOMContentLoaded', () => {
+    if (!document.getElementById('globalApplyModal')) {
+        const modalHtml = `
+            <div id="globalApplyModal" class="modal-overlay">
+                <div class="modal-content">
+                    <button class="modal-close" onclick="closeApplyModal()" type="button"><i data-lucide="x"></i></button>
+                    <h2 class="modal-title">Admission Enquiry</h2>
+                    <p class="modal-subtitle">Please fill in your details for admission at Sankalp Academy.</p>
+                    <form id="globalApplyForm" onsubmit="submitApplyModal(event)">
+                        <div class="form-group">
+                            <label>Student Name</label>
+                            <input type="text" id="modalStudentName" class="form-input" placeholder="Enter your full name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Mobile Number</label>
+                            <input type="tel" id="modalMobile" class="form-input" placeholder="Enter your mobile number" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Select Course</label>
+                            <select id="modalCourse" class="form-input" required>
+                                <option value="" disabled selected>Select a course</option>
+                                <option value="ADCA">ADCA</option>
+                                <option value="DCA">DCA</option>
+                                <option value="ADFA">ADFA</option>
+                                <option value="DFA">DFA</option>
+                                <option value="ADCA Plus">ADCA Plus</option>
+                                <option value="Tally Prime">Tally Prime</option>
+                                <option value="CCC">CCC</option>
+                                <option value="O-Level">O-Level (NIELIT)</option>
+                                <option value="Python">Python</option>
+                                <option value="Advance Excel">Advance Excel</option>
+                                <option value="DTP">DTP</option>
+                                <option value="Graphic Designing">Graphic Designing</option>
+                                <option value="Animation & Motion">Animation & Motion</option>
+                                <option value="Generative AI">Generative AI</option>
+                                <option value="WordPress">WordPress</option>
+                                <option value="Web Development">Web Development</option>
+                                <option value="Video Editing (Basic)">Video Editing (Basic)</option>
+                                <option value="Video Editing (Adv)">Video Editing (Adv)</option>
+                                <option value="Other">Other / Not Sure</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Message (optional)</label>
+                            <textarea id="modalMessage" class="form-textarea" placeholder="Write any questions you have"></textarea>
+                        </div>
+                        <button type="submit" class="btn-whatsapp-submit">
+                            <i data-lucide="message-circle" class="w-5 h-5 mr-2"></i> Send Enquiry on WhatsApp
+                        </button>
+                    </form>
+                </div>
+            </div>
+        `;
+        document.body.insertAdjacentHTML('beforeend', modalHtml);
+        if(window.lucide) {
+            lucide.createIcons();
+        }
+    }
+});
+
+window.openApplyModal = function() {
+    const modal = document.getElementById('globalApplyModal');
+    if(modal) {
+        // Reset animations by removing and re-adding active class
+        modal.classList.remove('active');
+        // Force reflow
+        void modal.offsetWidth;
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+};
+
+window.closeApplyModal = function() {
+    const modal = document.getElementById('globalApplyModal');
+    if(modal) {
+        modal.classList.remove('active');
+        document.body.style.overflow = '';
+    }
+};
+
+window.submitApplyModal = function(e) {
+    e.preventDefault();
+    const name = document.getElementById('modalStudentName').value.trim();
+    const phone = document.getElementById('modalMobile').value.trim();
+    const course = document.getElementById('modalCourse').value;
+    const message = document.getElementById('modalMessage').value.trim();
+    
+    let whatsappText = `Hello Sankalp Academy,%0A%0AStudent Name: ${name}%0A%0AI would like to make an admission enquiry for the ${course} course.%0A%0APlease provide me with the course details, fees, and admission process.`;
+    
+    if (message) {
+        whatsappText += `%0A%0AMy Question: ${message}`;
+    }
+    
+    whatsappText += `%0A%0AThank you.`;
+    
+    window.open(`https://wa.me/918808800266?text=${whatsappText}`, '_blank');
+    window.closeApplyModal();
+    document.getElementById('globalApplyForm').reset();
+};
+

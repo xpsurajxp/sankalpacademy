@@ -6,6 +6,7 @@
     <meta name="color-scheme" content="light">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>About Us | Sankalp Academy</title>
+    <meta name="description" content="Learn about Sankalp Academy, the most trusted computer training institute in Hyderganj. We provide practical training and job-ready skills.">
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,11 +23,95 @@
     
     <style>
         .page-hero {
-            background: linear-gradient(135deg, var(--primary) 0%, #3730a3 100%);
+            background: linear-gradient(rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.95)), url('https://images.unsplash.com/photo-1524178232363-1fb2b075b655?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover;
             padding: 5rem 0 4rem 0;
             color: white;
             text-align: center;
         }
+
+        /* --- Custom Redesign Utilities --- */
+        @media (min-width: 768px) {
+            .md\:grid-cols-3 { grid-template-columns: repeat(3, 1fr); }
+            .md\:flex-row { flex-direction: row; }
+            .md\:w-2\/5 { width: 40%; }
+            .md\:w-3\/5 { width: 60%; }
+            .md\:p-14 { padding: 3.5rem; }
+            .md\:mx-auto { margin-left: auto; margin-right: auto; }
+            .md\:mt-0 { margin-top: 0; }
+            .md\:text-4xl { font-size: 2.25rem; line-height: 2.5rem; }
+        }
+        .-mt-8 { margin-top: -2rem; }
+        .mx-4 { margin-left: 1rem; margin-right: 1rem; }
+        .px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+        .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+        .py-20 { padding-top: 5rem; padding-bottom: 5rem; }
+        
+        .rounded-2xl { border-radius: 1rem; }
+        .rounded-3xl { border-radius: 1.5rem; }
+        .rounded-bl-full { border-bottom-left-radius: 9999px; }
+        
+        .shadow-xl { box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04); }
+        .shadow-2xl { box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); }
+        .hover\:shadow-lg:hover { box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); }
+        
+        .relative { position: relative; }
+        .absolute { position: absolute; }
+        .inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
+        .top-0 { top: 0; } .right-0 { right: 0; }
+        .top-8 { top: 2rem; } .right-10 { right: 2.5rem; }
+        .-bottom-6 { bottom: -1.5rem; } .-left-6 { left: -1.5rem; }
+        .-top-6 { top: -1.5rem; } .-right-6 { right: -1.5rem; }
+        .-bottom-4 { bottom: -1rem; } .right-4 { right: 1rem; }
+        
+        .z-0 { z-index: 0; }
+        .z-10 { z-index: 10; }
+        .z-20 { z-index: 20; }
+        
+        .opacity-0 { opacity: 0; }
+        .opacity-20 { opacity: 0.2; }
+        .opacity-30 { opacity: 0.3; }
+        .opacity-50 { opacity: 0.5; }
+        .opacity-100 { opacity: 1; }
+        .group:hover .group-hover\:opacity-100 { opacity: 1; }
+        
+        .overflow-hidden { overflow: hidden; }
+        
+        .blur-xl { filter: blur(24px); }
+        .blur-2xl { filter: blur(40px); }
+        
+        .transform { transform: translate(var(--tw-translate-x, 0), var(--tw-translate-y, 0)) rotate(var(--tw-rotate, 0)) skewX(var(--tw-skew-x, 0)) skewY(var(--tw-skew-y, 0)) scaleX(var(--tw-scale-x, 1)) scaleY(var(--tw-scale-y, 1)); }
+        .-rotate-6 { --tw-rotate: -6deg; transform: rotate(-6deg); }
+        .rotate-3 { --tw-rotate: 3deg; transform: rotate(3deg); }
+        .-rotate-3 { --tw-rotate: -3deg; transform: rotate(-3deg); }
+        .group:hover .group-hover\:scale-110 { transform: scale(1.1); }
+        .transition-transform { transition-property: transform; transition-duration: 300ms; }
+        .transition-shadow { transition-property: box-shadow; transition-duration: 300ms; }
+        .duration-300 { transition-duration: 300ms; }
+        .duration-500 { transition-duration: 500ms; }
+        .duration-700 { transition-duration: 700ms; }
+        
+        .w-24 { width: 6rem; } .h-24 { height: 6rem; }
+        .w-32 { width: 8rem; } .h-32 { height: 8rem; }
+        .w-48 { width: 12rem; } .h-48 { height: 12rem; }
+        
+        .text-blue-50 { color: #eff6ff; }
+        .text-blue-200 { color: #bfdbfe; }
+        .text-blue-300 { color: #93c5fd; }
+        .text-blue-400 { color: #60a5fa; }
+        .border-blue-100 { border-color: #dbeafe; }
+        .border-green-100 { border-color: #dcfce3; }
+        .bg-primary\/80 { background-color: rgba(79, 70, 229, 0.8); }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .animate-float { animation: float 6s ease-in-out infinite; }
+
+        .max-w-4xl { max-width: 56rem; }
+        .max-w-5xl { max-width: 64rem; }
+        .max-h-\[90vh\] { max-height: 90vh; }
+
 
         /* 24-Image Masonry Grid */
         .gallery-grid {
@@ -65,6 +150,13 @@
             align-items: center;
             justify-content: center;
         }
+        
+        /* Fix for Safari grid item overflow (prevents blowouts without causing overlap) */
+        .gallery-grid > a {
+            display: flex;
+            min-height: 0;
+            min-width: 0;
+        }
     </style>
 </head>
 <body class="bg-background">
@@ -73,21 +165,18 @@
     <header class="main-header" id="mainHeader">
         <div class="container header-container">
             <a href="index.html" class="logo">
-                <div class="logo-text">
-                    <span class="logo-name">Sankalp Academy</span>
-                    <span class="logo-tagline">Practical Computer Education</span>
-                </div>
+                <img src="assets/logo.png" alt="Sankalp Computer Academy Logo" class="h-12 w-auto">
             </a>
 
             <nav class="nav-links">
                 <div class="nav-item"><a href="index.html" class="nav-link">Home</a></div>
                 <div class="nav-item"><a href="courses.html" class="nav-link">Courses</a></div>
                 <div class="nav-item"><a href="contact.html" class="nav-link">Contact</a></div>
-                <div class="nav-item"><a href="about.html" class="nav-link">About Academy</a></div>
+                <div class="nav-item"><a href="about.html" class="nav-link active">About Academy</a></div>
             </nav>
 
             <div class="header-actions">
-                <a href="contact.html" class="btn btn-primary">Apply Now</a>
+                <button onclick="openApplyModal()" class="btn btn-primary cursor-pointer">Enquiry</button>
             </div>
 
             <button class="mobile-menu-btn" id="mobileMenuBtn">
@@ -104,32 +193,101 @@
         </div>
     </div>
 
-    <!-- About Section -->
-    <section class="section-padding bg-white">
-        <div class="container max-w-6xl mx-auto">
+    <!-- Story & Mission Section -->
+    <section class="py-12 bg-white relative z-10 -mt-8 mx-4 md:mx-auto max-w-6xl rounded-2xl shadow-xl border border-gray-100">
+        <div class="container mx-auto px-6 py-4">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
                 <div>
-                    <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Students learning" class="w-full h-auto rounded-[1rem] shadow-lg">
-                </div>
-                <div>
-                    <h2 class="text-3xl font-bold text-primary font-heading mb-4">Why Choose Sankalp Academy?</h2>
+                    <span class="inline-block px-3 py-1 bg-blue-50 text-primary text-sm font-bold rounded-full mb-3">Our Story</span>
+                    <h2 class="text-3xl md:text-4xl font-bold text-primary font-heading mb-4">Empowering Youth Through Digital Education</h2>
+                    <p class="text-secondary mb-4 leading-relaxed">Sankalp Academy was founded with a singular focus: to bridge the digital divide and provide high-quality, practical computer education to the students of Hyderganj and surrounding areas.</p>
                     <p class="text-secondary mb-6 leading-relaxed">Our approach focuses on practical skills that employers actually need. We provide a modern learning environment with dedicated lab systems for every student, ensuring you get hands-on experience from day one.</p>
                     
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                        <div class="bg-gray-50 p-6 rounded-xl border border-gray-100">
-                            <div class="w-12 h-12 bg-blue-100 text-primary rounded-lg flex items-center justify-center mb-4">
-                                <i data-lucide="target" class="w-6 h-6"></i>
-                            </div>
-                            <h3 class="font-bold text-lg mb-2 text-primary font-heading">Our Mission</h3>
-                            <p class="text-sm text-secondary">To empower youth with digital skills and make them industry-ready for a brighter future.</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mt-8">
+                        <div class="bg-blue-50 p-6 rounded-xl border border-blue-100 shadow-sm relative overflow-hidden group">
+                            <div class="absolute top-0 right-0 w-24 h-24 bg-blue-100 rounded-bl-full opacity-50 group-hover:scale-110 transition-transform"></div>
+                            <i data-lucide="target" class="w-8 h-8 text-primary mb-3 relative z-10"></i>
+                            <h3 class="font-bold text-lg mb-2 text-primary font-heading relative z-10">Our Mission</h3>
+                            <p class="text-sm text-secondary relative z-10">To empower youth with digital skills and make them industry-ready for a brighter future.</p>
                         </div>
-                        <div class="bg-gray-50 p-6 rounded-xl border border-gray-100">
-                            <div class="w-12 h-12 bg-green-100 text-success rounded-lg flex items-center justify-center mb-4">
-                                <i data-lucide="eye" class="w-6 h-6"></i>
-                            </div>
-                            <h3 class="font-bold text-lg mb-2 text-primary font-heading">Our Vision</h3>
-                            <p class="text-sm text-secondary">To become the leading, most trusted computer training center in Uttar Pradesh.</p>
+                        <div class="bg-green-50 p-6 rounded-xl border border-green-100 shadow-sm relative overflow-hidden group">
+                            <div class="absolute top-0 right-0 w-24 h-24 bg-green-100 rounded-bl-full opacity-50 group-hover:scale-110 transition-transform"></div>
+                            <i data-lucide="eye" class="w-8 h-8 text-success mb-3 relative z-10"></i>
+                            <h3 class="font-bold text-lg mb-2 text-primary font-heading relative z-10">Our Vision</h3>
+                            <p class="text-sm text-secondary relative z-10">To become the leading, most trusted computer training center in Uttar Pradesh.</p>
                         </div>
+                    </div>
+                </div>
+                <div class="relative mt-8 md:mt-0">
+                    <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Students learning" class="w-full h-auto rounded-[1rem] shadow-lg relative z-10">
+                    <div class="absolute -bottom-6 -left-6 w-48 h-48 bg-blue-100 rounded-full z-0 opacity-50 blur-2xl"></div>
+                    <div class="absolute -top-6 -right-6 w-32 h-32 bg-primary rounded-full z-0 opacity-20 blur-xl"></div>
+                    
+                    <div class="absolute -bottom-4 right-4 bg-white p-4 rounded-xl shadow-xl z-20 flex items-center gap-3 border border-gray-100" style="animation: float 6s ease-in-out infinite;">
+                        <div class="w-12 h-12 bg-green-100 text-success rounded-full flex items-center justify-center">
+                            <i data-lucide="check-circle" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <p class="font-bold text-primary text-lg">100%</p>
+                            <p class="text-xs text-secondary font-medium">Practical Training</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Values / Facilities -->
+    <section class="section-padding bg-background mt-12">
+        <div class="container max-w-6xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-primary font-heading mb-4">Why Students Love Us</h2>
+                <p class="text-secondary max-w-2xl mx-auto">We provide the best facilities and learning environment to ensure your success.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Facility 1 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 text-center hover:shadow-lg transition-shadow">
+                    <div class="w-16 h-16 bg-blue-50 text-primary rounded-2xl flex items-center justify-center mx-auto mb-6 transform -rotate-6">
+                        <i data-lucide="monitor" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="font-bold text-xl text-primary mb-3">Modern Computer Lab</h3>
+                    <p class="text-secondary text-sm">State-of-the-art computer systems with high-speed internet. One student, one computer policy.</p>
+                </div>
+                <!-- Facility 2 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 text-center hover:shadow-lg transition-shadow">
+                    <div class="w-16 h-16 bg-green-50 text-success rounded-2xl flex items-center justify-center mx-auto mb-6 transform rotate-3">
+                        <i data-lucide="users" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="font-bold text-xl text-primary mb-3">Expert Faculty</h3>
+                    <p class="text-secondary text-sm">Learn from experienced professionals who provide personalized attention to every student.</p>
+                </div>
+                <!-- Facility 3 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 text-center hover:shadow-lg transition-shadow">
+                    <div class="w-16 h-16 bg-purple-50 text-purple-600 rounded-2xl flex items-center justify-center mx-auto mb-6 transform -rotate-3">
+                        <i data-lucide="award" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="font-bold text-xl text-primary mb-3">Valid Certification</h3>
+                    <p class="text-secondary text-sm">Get recognized certificates that add immense value to your resume and career prospects.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Director's Message -->
+    <section class="py-20 bg-white">
+        <div class="container max-w-5xl mx-auto px-4">
+            <div class="bg-primary rounded-3xl overflow-hidden shadow-2xl flex flex-col md:flex-row">
+                <div class="md:w-2/5">
+                    <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Director" class="w-full h-full object-cover">
+                </div>
+                <div class="md:w-3/5 p-10 md:p-14 text-white flex flex-col justify-center relative">
+                    <i data-lucide="quote" class="w-16 h-16 text-blue-400 opacity-30 absolute top-8 right-10"></i>
+                    <h2 class="text-2xl font-bold font-heading mb-4">Director's Message</h2>
+                    <p class="text-blue-50 text-lg leading-relaxed mb-8 italic relative z-10">"Education is the most powerful weapon which you can use to change the world. At Sankalp Academy, our goal is to equip our youth with the digital tools they need to build successful careers and contribute to our society."</p>
+                    <div class="relative z-10">
+                        <h4 class="font-bold text-xl">Director Name</h4>
+                        <p class="text-blue-200 text-sm mt-1">Founder & Director, Sankalp Academy</p>
                     </div>
                 </div>
             </div>
@@ -181,7 +339,7 @@
                 
                 <!-- Image 5 -->
                 <a href="#img5" class="relative overflow-hidden rounded-[1rem] shadow-sm group span-col-2">
-                    <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Certificate distribution ceremony" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                    <img src="assets/cert1.png" alt="Certificate distribution ceremony" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
                     <div class="absolute inset-0 bg-primary/80 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
                         <span class="text-white font-bold font-heading border-2 border-white px-5 py-2 rounded-lg">View Image</span>
                     </div>
@@ -237,7 +395,7 @@
                 
                 <!-- Image 12 -->
                 <a href="#img12" class="relative overflow-hidden rounded-[1rem] shadow-sm group">
-                    <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Group coding sessions" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                    <img src="assets/cert2.png" alt="Group coding sessions" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
                     <div class="absolute inset-0 bg-primary/80 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
                         <span class="text-white font-bold font-heading border-2 border-white px-5 py-2 rounded-lg">View Image</span>
                     </div>
@@ -261,7 +419,7 @@
                 
                 <!-- Image 15 -->
                 <a href="#img15" class="relative overflow-hidden rounded-[1rem] shadow-sm group">
-                    <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Students achieving success" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                    <img src="assets/cert3.png" alt="Students achieving success" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
                     <div class="absolute inset-0 bg-primary/80 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
                         <span class="text-white font-bold font-heading border-2 border-white px-5 py-2 rounded-lg">View Image</span>
                     </div>
@@ -347,17 +505,17 @@
         <a href="#_" class="lightbox-target" id="img2"><img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="max-w-4xl max-h-[90vh] rounded-xl shadow-2xl"></a>
         <a href="#_" class="lightbox-target" id="img3"><img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="max-w-4xl max-h-[90vh] rounded-xl shadow-2xl"></a>
         <a href="#_" class="lightbox-target" id="img4"><img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="max-w-4xl max-h-[90vh] rounded-xl shadow-2xl"></a>
-        <a href="#_" class="lightbox-target" id="img5"><img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="max-w-4xl max-h-[90vh] rounded-xl shadow-2xl"></a>
+        <a href="#_" class="lightbox-target" id="img5"><img src="assets/cert1.png" class="max-w-4xl max-h-[90vh] rounded-xl shadow-2xl"></a>
         <a href="#_" class="lightbox-target" id="img6"><img src="https://images.unsplash.com/photo-1515162816999-a0c47dc192f7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="max-w-4xl max-h-[90vh] rounded-xl shadow-2xl"></a>
         <a href="#_" class="lightbox-target" id="img7"><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="max-w-4xl max-h-[90vh] rounded-xl shadow-2xl"></a>
         <a href="#_" class="lightbox-target" id="img8"><img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="max-w-4xl max-h-[90vh] rounded-xl shadow-2xl"></a>
         <a href="#_" class="lightbox-target" id="img9"><img src="https://images.unsplash.com/photo-1544111717-1b369c0d9a6c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="max-w-4xl max-h-[90vh] rounded-xl shadow-2xl"></a>
         <a href="#_" class="lightbox-target" id="img10"><img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="max-w-4xl max-h-[90vh] rounded-xl shadow-2xl"></a>
         <a href="#_" class="lightbox-target" id="img11"><img src="https://images.unsplash.com/photo-1516321497487-e288fb19713f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="max-w-4xl max-h-[90vh] rounded-xl shadow-2xl"></a>
-        <a href="#_" class="lightbox-target" id="img12"><img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="max-w-4xl max-h-[90vh] rounded-xl shadow-2xl"></a>
+        <a href="#_" class="lightbox-target" id="img12"><img src="assets/cert2.png" class="max-w-4xl max-h-[90vh] rounded-xl shadow-2xl"></a>
         <a href="#_" class="lightbox-target" id="img13"><img src="https://images.unsplash.com/photo-1517048676732-d61dea0d0825?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="max-w-4xl max-h-[90vh] rounded-xl shadow-2xl"></a>
         <a href="#_" class="lightbox-target" id="img14"><img src="https://images.unsplash.com/photo-1501504905252-473c47e087f8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="max-w-4xl max-h-[90vh] rounded-xl shadow-2xl"></a>
-        <a href="#_" class="lightbox-target" id="img15"><img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="max-w-4xl max-h-[90vh] rounded-xl shadow-2xl"></a>
+        <a href="#_" class="lightbox-target" id="img15"><img src="assets/cert3.png" class="max-w-4xl max-h-[90vh] rounded-xl shadow-2xl"></a>
         <a href="#_" class="lightbox-target" id="img16"><img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="max-w-4xl max-h-[90vh] rounded-xl shadow-2xl"></a>
         <a href="#_" class="lightbox-target" id="img17"><img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="max-w-4xl max-h-[90vh] rounded-xl shadow-2xl"></a>
         <a href="#_" class="lightbox-target" id="img18"><img src="https://images.unsplash.com/photo-1532619675605-1ede6c2ed7be?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="max-w-4xl max-h-[90vh] rounded-xl shadow-2xl"></a>
@@ -374,7 +532,7 @@
         <div class="container max-w-6xl mx-auto">
             <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
                 <div class="col-span-1 md:col-span-1">
-                    <h3 class="text-white text-xl font-bold font-heading mb-4">Sankalp Academy</h3>
+                    <img src="assets/logo.png" alt="Sankalp Computer Academy Logo" class="h-12 w-auto mb-4">
                     <p class="text-sm mb-4">Hyderganj ki Trusted Computer Academy. Providing practical, job-ready digital education.</p>
                 </div>
                 
@@ -402,17 +560,27 @@
                     <h4 class="text-white font-bold font-heading mb-4">Contact</h4>
                     <ul class="space-y-2 text-sm">
                         <li class="flex items-start"><i data-lucide="map-pin" class="w-4 h-4 mr-2 mt-1 flex-shrink-0"></i> Hyderganj, UP</li>
-                        <li class="flex items-center"><i data-lucide="phone" class="w-4 h-4 mr-2 flex-shrink-0"></i> <a href="tel:+918808807636" class="hover:text-white">+91 8808807636</a></li>
+                        <li class="flex items-center"><i data-lucide="phone" class="w-4 h-4 mr-2 flex-shrink-0"></i> <a href="tel:8808800266" class="hover:text-white">+91 8808800266</a></li>
                         <li class="flex items-center"><i data-lucide="mail" class="w-4 h-4 mr-2 flex-shrink-0"></i> <a href="mailto:sankalpacademy.in@gmail.com" class="hover:text-white">sankalpacademy.in@gmail.com</a></li>
                     </ul>
                 </div>
             </div>
             
             <div class="border-t border-gray-800 mt-8 pt-8 text-center text-sm">
-                <p>&copy; 2026 Sankalp Academy. All rights reserved.</p>
+                <p>&copy; 2027 Sankalp Computer Academy. All Rights Reserved.</p>
             </div>
         </div>
     </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/918808800266?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20Sankalp%20Computer%20Academy%20%F0%9F%91%8B%0A%0A%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20%E0%A4%86%E0%A4%AA%E0%A4%95%E0%A5%87%20computer%20courses%20%E0%A4%94%E0%A4%B0%20admission%20%E0%A4%95%E0%A5%87%20%E0%A4%AC%E0%A4%BE%E0%A4%B0%E0%A5%87%20%E0%A4%AE%E0%A5%87%E0%A4%82%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%8F%E0%A5%A4%0A%0A%E0%A4%95%E0%A5%83%E0%A4%AA%E0%A4%AF%E0%A4%BE%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20courses%2C%20fees%20%E0%A4%94%E0%A4%B0%20admission%20process%20%E0%A4%95%E0%A5%80%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%A6%E0%A5%87%E0%A4%82%E0%A5%A4%0A%0A%E0%A4%A7%E0%A4%A8%E0%A5%8D%E0%A4%AF%E0%A4%B5%E0%A4%BE%E0%A4%A6%20%F0%9F%99%8F" target="_blank" class="fixed bottom-6 right-6 bg-green-500 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-lg hover:bg-green-600 transition z-50 animate-bounce-slow" aria-label="WhatsApp Us">
+        <i data-lucide="message-circle" class="w-8 h-8"></i>
+    </a>
+    
+    <!-- Floating Mobile Call Button (Visible only on mobile) -->
+    <a href="tel:8808800266" class="fixed bottom-6 left-6 bg-primary text-white w-14 h-14 rounded-full flex items-center justify-center shadow-lg hover:bg-primary-hover transition z-50 md:hidden" aria-label="Call Us">
+        <i data-lucide="phone" class="w-6 h-6"></i>
+    </a>
 
     <!-- Scripts -->
     <script src="scripts/main.js"></script>

@@ -28,7 +28,7 @@ const coursesData = [
     category: 'Computer Fundamentals',
     duration: '06 Months',
     fee: '3500₹',
-    image: 'https://images.unsplash.com/photo-1571260899304-425015369f61?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
+    image: 'assets/dca.png',
     overview: 'Diploma in Computer Applications is a foundational course to get you started with basic computer operations and Microsoft Office tools.',
     exams: [
       'Self Center', 'Theory Exam', 'Practical Exam', 'Project Work'
@@ -138,7 +138,7 @@ const coursesData = [
     category: 'Advanced Professional Courses',
     duration: '1 Year',
     fee: '15000₹',
-    image: 'https://images.unsplash.com/photo-1531482615713-2afd69097998?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
+    image: 'assets/olevel_course_image_1782745505337.png',
     overview: 'NIELIT O-Level certification is a highly reputed program for a successful career in Information Technology.',
     exams: [
       'Theory Exam', 'Practical Exam', 'Project'

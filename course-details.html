@@ -6,6 +6,7 @@
     <meta name="color-scheme" content="light">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Course Details | Sankalp Academy</title>
+    <meta name="description" content="View detailed course syllabus, duration, fees, and admission details for computer courses at Sankalp Academy.">
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,7 +23,7 @@
     
     <style>
         .course-hero {
-            background-color: var(--primary);
+            background: linear-gradient(rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.95)), url('https://images.unsplash.com/photo-1517694712202-14dd9538aa97?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover;
             padding: 4rem 0;
             color: white;
             margin-bottom: 3rem;
@@ -89,10 +90,7 @@
     <header class="main-header" id="mainHeader">
         <div class="container header-container">
             <a href="index.html" class="logo">
-                <div class="logo-text">
-                    <span class="logo-name">Sankalp Academy</span>
-                    <span class="logo-tagline">Practical Computer Education</span>
-                </div>
+                <img src="assets/logo.png" alt="Sankalp Computer Academy Logo" class="h-12 w-auto">
             </a>
 
             <nav class="nav-links">
@@ -103,7 +101,7 @@
             </nav>
 
             <div class="header-actions">
-                <a href="contact.html" class="btn btn-primary">Apply Now</a>
+                <button onclick="openApplyModal()" class="btn btn-primary cursor-pointer">Enquiry</button>
             </div>
 
             <button class="mobile-menu-btn" id="mobileMenuBtn">
@@ -203,7 +201,7 @@
                     <h3 class="text-xl font-bold text-primary font-heading mb-4">Ready to start your journey?</h3>
                     <div class="mb-6 pb-6 border-b border-gray-100">
                         <span class="text-sm text-secondary block mb-1">Total Course Fee</span>
-                        <span id="courseFee" class="text-4xl font-bold text-primary font-heading">₹0</span>
+                        <span id="courseFee" class="text-4xl font-bold text-primary font-heading">ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¹0</span>
                     </div>
                     
                     <ul class="text-left space-y-3 mb-8">
@@ -222,7 +220,7 @@
                     </ul>
                     
                     <div class="flex flex-col">
-                        <a href="admission.html" id="applyNowBtn" class="btn bg-primary text-white hover:bg-primary-hover font-bold text-center justify-center mb-4">Apply Now</a>
+                        <a href="admission.html" id="applyNowBtn" class="btn bg-primary text-white hover:bg-primary-hover font-bold text-center justify-center mb-4">Enquiry</a>
                         <a href="#" id="whatsappBtn" target="_blank" class="btn bg-green-500 text-white hover:bg-green-600 font-bold border-none text-center flex items-center justify-center">
                             <i data-lucide="message-circle" class="w-5 h-5 mr-2"></i> WhatsApp Enquiry
                         </a>
@@ -238,7 +236,7 @@
         <div class="container max-w-6xl mx-auto">
             <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
                 <div class="col-span-1 md:col-span-1">
-                    <h3 class="text-white text-xl font-bold font-heading mb-4">Sankalp Academy</h3>
+                    <img src="assets/logo.png" alt="Sankalp Computer Academy Logo" class="h-12 w-auto mb-4">
                     <p class="text-sm mb-4">Hyderganj ki Trusted Computer Academy. Providing practical, job-ready digital education.</p>
                 </div>
                 
@@ -266,17 +264,27 @@
                     <h4 class="text-white font-bold font-heading mb-4">Contact</h4>
                     <ul class="space-y-2 text-sm">
                         <li class="flex items-start"><i data-lucide="map-pin" class="w-4 h-4 mr-2 mt-1 flex-shrink-0"></i> Hyderganj, UP</li>
-                        <li class="flex items-center"><i data-lucide="phone" class="w-4 h-4 mr-2 flex-shrink-0"></i> <a href="tel:+918808807636" class="hover:text-white">+91 8808807636</a></li>
+                        <li class="flex items-center"><i data-lucide="phone" class="w-4 h-4 mr-2 flex-shrink-0"></i> <a href="tel:8808800266" class="hover:text-white">+91 8808800266</a></li>
                         <li class="flex items-center"><i data-lucide="mail" class="w-4 h-4 mr-2 flex-shrink-0"></i> <a href="mailto:sankalpacademy.in@gmail.com" class="hover:text-white">sankalpacademy.in@gmail.com</a></li>
                     </ul>
                 </div>
             </div>
             
             <div class="border-t border-gray-800 mt-8 pt-8 text-center text-sm">
-                <p>&copy; 2026 Sankalp Academy. All rights reserved.</p>
+                <p>&copy; 2027 Sankalp Computer Academy. All Rights Reserved.</p>
             </div>
         </div>
     </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/918808800266?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20Sankalp%20Computer%20Academy%20%F0%9F%91%8B%0A%0A%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20%E0%A4%86%E0%A4%AA%E0%A4%95%E0%A5%87%20computer%20courses%20%E0%A4%94%E0%A4%B0%20admission%20%E0%A4%95%E0%A5%87%20%E0%A4%AC%E0%A4%BE%E0%A4%B0%E0%A5%87%20%E0%A4%AE%E0%A5%87%E0%A4%82%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%8F%E0%A5%A4%0A%0A%E0%A4%95%E0%A5%83%E0%A4%AA%E0%A4%AF%E0%A4%BE%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20courses%2C%20fees%20%E0%A4%94%E0%A4%B0%20admission%20process%20%E0%A4%95%E0%A5%80%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%A6%E0%A5%87%E0%A4%82%E0%A5%A4%0A%0A%E0%A4%A7%E0%A4%A8%E0%A5%8D%E0%A4%AF%E0%A4%B5%E0%A4%BE%E0%A4%A6%20%F0%9F%99%8F" target="_blank" class="fixed bottom-6 right-6 bg-green-500 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-lg hover:bg-green-600 transition z-50 animate-bounce-slow" aria-label="WhatsApp Us">
+        <i data-lucide="message-circle" class="w-8 h-8"></i>
+    </a>
+    
+    <!-- Floating Mobile Call Button (Visible only on mobile) -->
+    <a href="tel:8808800266" class="fixed bottom-6 left-6 bg-primary text-white w-14 h-14 rounded-full flex items-center justify-center shadow-lg hover:bg-primary-hover transition z-50 md:hidden" aria-label="Call Us">
+        <i data-lucide="phone" class="w-6 h-6"></i>
+    </a>
 
     <!-- Scripts -->
     <script src="scripts/courses-data.js"></script>
@@ -316,7 +324,7 @@
             
             // Generate WhatsApp Link
             const waMessage = encodeURIComponent(`Hello Sankalp Academy, I want information about the ${course.shortTitle} course.`);
-            document.getElementById('whatsappBtn').href = `https://wa.me/918808800266?text=${waMessage}`;
+            document.getElementById('whatsappBtn').href = `https://wa.me/918808800266?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20Sankalp%20Computer%20Academy%20%F0%9F%91%8B%0A%0A%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20%E0%A4%86%E0%A4%AA%E0%A4%95%E0%A5%87%20computer%20courses%20%E0%A4%94%E0%A4%B0%20admission%20%E0%A4%95%E0%A5%87%20%E0%A4%AC%E0%A4%BE%E0%A4%B0%E0%A5%87%20%E0%A4%AE%E0%A5%87%E0%A4%82%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%8F%E0%A5%A4%0A%0A%E0%A4%95%E0%A5%83%E0%A4%AA%E0%A4%AF%E0%A4%BE%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20courses%2C%20fees%20%E0%A4%94%E0%A4%B0%20admission%20process%20%E0%A4%95%E0%A5%80%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%A6%E0%A5%87%E0%A4%82%E0%A5%A4%0A%0A%E0%A4%A7%E0%A4%A8%E0%A5%8D%E0%A4%AF%E0%A4%B5%E0%A4%BE%E0%A4%A6%20%F0%9F%99%8F`;
             
             // Update Apply Now link
             document.getElementById('applyNowBtn').href = `admission.html?course=${course.id}`;
