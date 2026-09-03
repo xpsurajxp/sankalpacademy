@@ -22,6 +22,25 @@
     <link rel="stylesheet" href="styles/home-extras.css?v=7">
     
     <style>
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            padding: 0.5rem 1.25rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            text-decoration: none;
+        }
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+
         .course-hero {
             background: linear-gradient(rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.95)), url('https://images.unsplash.com/photo-1517694712202-14dd9538aa97?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover;
             padding: 4rem 0;
@@ -69,7 +88,7 @@
         
         @media (min-width: 768px) {
             .syllabus-grid {
-                grid-template-columns: 1fr 1fr;
+                grid-template-columns: repeat(3, 1fr);
             }
         }
         
@@ -113,18 +132,22 @@
     <!-- Course Hero Section -->
     <div class="course-hero">
         <div class="container mx-auto" style="max-width: 1200px;">
-            <span class="inline-block bg-white text-primary text-xs font-bold px-3 py-1 rounded shadow-sm mb-4" id="courseBadge">Course Category</span>
+            <a href="courses.html" class="back-btn">
+                <i data-lucide="arrow-left" class="w-4 h-4 mr-2"></i> Back to Courses
+            </a>
+            <br>
+            <span class="inline-block bg-white text-primary text-xs font-bold px-4 py-1.5 rounded-full shadow-sm mb-4" id="courseBadge">Course Category</span>
             <h1 id="courseTitle" class="text-3xl md:text-5xl font-bold font-heading mb-4 text-white">Course Title</h1>
             <p id="courseDesc" class="text-lg text-blue-100 max-w-3xl mb-6">Course description goes here.</p>
             
             <div class="flex flex-wrap gap-4 text-sm font-medium text-white">
-                <div class="flex items-center bg-blue-800 bg-opacity-40 px-3 py-1.5 rounded-full">
+                <div class="flex items-center bg-blue-800 bg-opacity-40 px-5 py-2 rounded-full">
                     <i data-lucide="clock" class="w-4 h-4 mr-2"></i> <span id="courseDuration">Duration</span>
                 </div>
-                <div class="flex items-center bg-blue-800 bg-opacity-40 px-3 py-1.5 rounded-full">
+                <div class="flex items-center bg-blue-800 bg-opacity-40 px-5 py-2 rounded-full">
                     <i data-lucide="award" class="w-4 h-4 mr-2"></i> Certificate Available
                 </div>
-                <div class="flex items-center bg-blue-800 bg-opacity-40 px-3 py-1.5 rounded-full">
+                <div class="flex items-center bg-blue-800 bg-opacity-40 px-5 py-2 rounded-full">
                     <i data-lucide="user" class="w-4 h-4 mr-2"></i> Eligibility: 10th/12th Pass
                 </div>
             </div>
@@ -177,21 +200,7 @@
                     <p class="text-secondary">Through 100% practical training in our modern computer lab, students will gain real-world experience, preparing them for immediate employment.</p>
                 </div>
                 
-                <!-- Skills You Will Learn -->
-                <div class="content-card">
-                    <h2 class="text-2xl font-bold text-primary font-heading mb-5">Skills You Will Learn</h2>
-                    <div id="courseSkills" class="flex flex-wrap gap-4">
-                        <!-- Dynamically injected skills based on syllabus -->
-                    </div>
-                </div>
-                
-                <!-- Complete Syllabus -->
-                <div class="content-card">
-                    <h2 class="text-2xl font-bold text-primary font-heading mb-6">Complete Syllabus</h2>
-                    <div class="syllabus-grid" id="courseSyllabus">
-                        <!-- Dynamically injected syllabus items -->
-                    </div>
-                </div>
+                <!-- Complete Syllabus removed from here -->
                 
             </div>
             
@@ -201,7 +210,7 @@
                     <h3 class="text-xl font-bold text-primary font-heading mb-4">Ready to start your journey?</h3>
                     <div class="mb-6 pb-6 border-b border-gray-100">
                         <span class="text-sm text-secondary block mb-1">Total Course Fee</span>
-                        <span id="courseFee" class="text-4xl font-bold text-primary font-heading">ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¹0</span>
+                        <span id="courseFee" class="text-4xl font-bold text-primary font-heading">₹0</span>
                     </div>
                     
                     <ul class="text-left space-y-3 mb-8">
@@ -228,6 +237,14 @@
                 </div>
             </div>
             
+        </div>
+
+        <!-- Complete Syllabus (Full Width) -->
+        <div class="content-card mt-8">
+            <h2 class="text-2xl font-bold text-primary font-heading mb-6">Complete Syllabus</h2>
+            <div class="syllabus-grid" id="courseSyllabus">
+                <!-- Dynamically injected syllabus items -->
+            </div>
         </div>
     </div>
 
@@ -316,6 +333,12 @@
             document.getElementById('courseTitle').textContent = course.title;
             document.getElementById('courseDesc').textContent = course.overview;
             
+            // Update Hero Background Image
+            const courseHero = document.querySelector('.course-hero');
+            if (courseHero) {
+                courseHero.style.backgroundImage = `linear-gradient(rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.95)), url('${course.image}')`;
+            }
+            
             // Populate Dynamic Highlights & Meta
             document.getElementById('courseDuration').textContent = course.duration;
             document.getElementById('highlightDuration').textContent = course.duration;
@@ -329,15 +352,7 @@
             // Update Apply Now link
             document.getElementById('applyNowBtn').href = `admission.html?course=${course.id}`;
 
-            // Generate "Skills You Will Learn" from the first 4-5 items of the syllabus array
-            const skillsToExtract = Math.min(course.syllabus.length, 5);
-            const extractedSkills = course.syllabus.slice(0, skillsToExtract);
-            const skillsHTML = extractedSkills.map(skill => `
-                <span class="bg-blue-50 text-primary border border-blue-100 px-5 py-2.5 rounded-full shadow-sm" style="font-size: 15px; font-weight: 600;">
-                    ${skill}
-                </span>
-            `).join('');
-            document.getElementById('courseSkills').innerHTML = skillsHTML;
+
 
             // Generate Professional Structured Syllabus Grid
             const syllabusHTML = course.syllabus.map((topic, index) => `

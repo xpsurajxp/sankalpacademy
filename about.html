@@ -30,6 +30,12 @@
         }
 
         /* --- Custom Redesign Utilities --- */
+        .-mt-8 { margin-top: -2rem; }
+        .mx-4 { margin-left: 1rem; margin-right: 1rem; }
+        .px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+        .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+        .py-20 { padding-top: 5rem; padding-bottom: 5rem; }
+        
         @media (min-width: 768px) {
             .md\:grid-cols-3 { grid-template-columns: repeat(3, 1fr); }
             .md\:flex-row { flex-direction: row; }
@@ -40,11 +46,6 @@
             .md\:mt-0 { margin-top: 0; }
             .md\:text-4xl { font-size: 2.25rem; line-height: 2.5rem; }
         }
-        .-mt-8 { margin-top: -2rem; }
-        .mx-4 { margin-left: 1rem; margin-right: 1rem; }
-        .px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
-        .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
-        .py-20 { padding-top: 5rem; padding-bottom: 5rem; }
         
         .rounded-2xl { border-radius: 1rem; }
         .rounded-3xl { border-radius: 1.5rem; }
@@ -194,44 +195,27 @@
     </div>
 
     <!-- Story & Mission Section -->
-    <section class="py-12 bg-white relative z-10 -mt-8 mx-4 md:mx-auto max-w-6xl rounded-2xl shadow-xl border border-gray-100">
-        <div class="container mx-auto px-6 py-4">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-                <div>
-                    <span class="inline-block px-3 py-1 bg-blue-50 text-primary text-sm font-bold rounded-full mb-3">Our Story</span>
-                    <h2 class="text-3xl md:text-4xl font-bold text-primary font-heading mb-4">Empowering Youth Through Digital Education</h2>
-                    <p class="text-secondary mb-4 leading-relaxed">Sankalp Academy was founded with a singular focus: to bridge the digital divide and provide high-quality, practical computer education to the students of Hyderganj and surrounding areas.</p>
-                    <p class="text-secondary mb-6 leading-relaxed">Our approach focuses on practical skills that employers actually need. We provide a modern learning environment with dedicated lab systems for every student, ensuring you get hands-on experience from day one.</p>
-                    
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mt-8">
-                        <div class="bg-blue-50 p-6 rounded-xl border border-blue-100 shadow-sm relative overflow-hidden group">
-                            <div class="absolute top-0 right-0 w-24 h-24 bg-blue-100 rounded-bl-full opacity-50 group-hover:scale-110 transition-transform"></div>
-                            <i data-lucide="target" class="w-8 h-8 text-primary mb-3 relative z-10"></i>
-                            <h3 class="font-bold text-lg mb-2 text-primary font-heading relative z-10">Our Mission</h3>
-                            <p class="text-sm text-secondary relative z-10">To empower youth with digital skills and make them industry-ready for a brighter future.</p>
-                        </div>
-                        <div class="bg-green-50 p-6 rounded-xl border border-green-100 shadow-sm relative overflow-hidden group">
-                            <div class="absolute top-0 right-0 w-24 h-24 bg-green-100 rounded-bl-full opacity-50 group-hover:scale-110 transition-transform"></div>
-                            <i data-lucide="eye" class="w-8 h-8 text-success mb-3 relative z-10"></i>
-                            <h3 class="font-bold text-lg mb-2 text-primary font-heading relative z-10">Our Vision</h3>
-                            <p class="text-sm text-secondary relative z-10">To become the leading, most trusted computer training center in Uttar Pradesh.</p>
-                        </div>
-                    </div>
+    <section class="py-12 bg-white relative z-10 mt-8 mx-4 md:mx-auto max-w-5xl rounded-2xl shadow-xl border border-gray-100">
+        <div class="container mx-auto px-6 py-4 text-center">
+            <div class="max-w-3xl mx-auto mb-10">
+                <span class="inline-block px-4 py-1.5 bg-blue-50 text-primary text-sm font-bold rounded-full mb-3">Our Story</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-primary font-heading mb-4">Empowering Youth Through Digital Education</h2>
+                <p class="text-secondary mb-4 leading-relaxed">Sankalp Academy was founded with a singular focus: to bridge the digital divide and provide high-quality, practical computer education to the students of Hyderganj and surrounding areas.</p>
+                <p class="text-secondary leading-relaxed">Our approach focuses on practical skills that employers actually need. We provide a modern learning environment with dedicated lab systems for every student, ensuring you get hands-on experience from day one.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto text-left">
+                <div class="bg-blue-50 p-6 rounded-xl border border-blue-100 shadow-sm relative overflow-hidden group hover:shadow-md transition-shadow">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-blue-100 rounded-bl-full opacity-50 group-hover:scale-110 transition-transform duration-500"></div>
+                    <i data-lucide="target" class="w-8 h-8 text-primary mb-3 relative z-10"></i>
+                    <h3 class="font-bold text-lg mb-2 text-primary font-heading relative z-10">Our Mission</h3>
+                    <p class="text-sm text-secondary relative z-10">To empower youth with digital skills and make them industry-ready for a brighter future.</p>
                 </div>
-                <div class="relative mt-8 md:mt-0">
-                    <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Students learning" class="w-full h-auto rounded-[1rem] shadow-lg relative z-10">
-                    <div class="absolute -bottom-6 -left-6 w-48 h-48 bg-blue-100 rounded-full z-0 opacity-50 blur-2xl"></div>
-                    <div class="absolute -top-6 -right-6 w-32 h-32 bg-primary rounded-full z-0 opacity-20 blur-xl"></div>
-                    
-                    <div class="absolute -bottom-4 right-4 bg-white p-4 rounded-xl shadow-xl z-20 flex items-center gap-3 border border-gray-100" style="animation: float 6s ease-in-out infinite;">
-                        <div class="w-12 h-12 bg-green-100 text-success rounded-full flex items-center justify-center">
-                            <i data-lucide="check-circle" class="w-6 h-6"></i>
-                        </div>
-                        <div>
-                            <p class="font-bold text-primary text-lg">100%</p>
-                            <p class="text-xs text-secondary font-medium">Practical Training</p>
-                        </div>
-                    </div>
+                <div class="bg-green-50 p-6 rounded-xl border border-green-100 shadow-sm relative overflow-hidden group hover:shadow-md transition-shadow">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-green-100 rounded-bl-full opacity-50 group-hover:scale-110 transition-transform duration-500"></div>
+                    <i data-lucide="eye" class="w-8 h-8 text-success mb-3 relative z-10"></i>
+                    <h3 class="font-bold text-lg mb-2 text-primary font-heading relative z-10">Our Vision</h3>
+                    <p class="text-sm text-secondary relative z-10">To become the leading, most trusted computer training center in Uttar Pradesh.</p>
                 </div>
             </div>
         </div>
@@ -279,15 +263,15 @@
         <div class="container max-w-5xl mx-auto px-4">
             <div class="bg-primary rounded-3xl overflow-hidden shadow-2xl flex flex-col md:flex-row">
                 <div class="md:w-2/5">
-                    <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Director" class="w-full h-full object-cover">
+                    <img src="assets/suraj-sir.jpg" alt="Suraj Sir - Director" class="w-full h-full object-cover">
                 </div>
                 <div class="md:w-3/5 p-10 md:p-14 text-white flex flex-col justify-center relative">
                     <i data-lucide="quote" class="w-16 h-16 text-blue-400 opacity-30 absolute top-8 right-10"></i>
                     <h2 class="text-2xl font-bold font-heading mb-4">Director's Message</h2>
-                    <p class="text-blue-50 text-lg leading-relaxed mb-8 italic relative z-10">"Education is the most powerful weapon which you can use to change the world. At Sankalp Academy, our goal is to equip our youth with the digital tools they need to build successful careers and contribute to our society."</p>
+                    <p class="text-blue-50 text-lg leading-relaxed mb-8 italic relative z-10">"Welcome to Sankalp Academy. Our mission is to bridge the gap between imagination and technology. Whether it's cutting-edge AI, modern programming, or creative animation and VFX, we are dedicated to equipping our students with industry-ready skills to turn their creative visions into successful digital careers."</p>
                     <div class="relative z-10">
-                        <h4 class="font-bold text-xl">Director Name</h4>
-                        <p class="text-blue-200 text-sm mt-1">Founder & Director, Sankalp Academy</p>
+                        <h4 class="font-bold text-xl">Suraj Sir <span class="block md:inline text-base font-normal opacity-90">(BCA AIML, M-Tech)</span></h4>
+                        <p class="text-blue-200 text-sm mt-1">Founder & Director (Animation & VFX Artist)</p>
                     </div>
                 </div>
             </div>
@@ -298,7 +282,7 @@
     <section class="section-padding bg-background border-t border-gray-100" id="gallery">
         <div class="container max-w-6xl mx-auto">
             <div class="text-center mb-12">
-                <span class="inline-block px-3 py-1 bg-blue-50 text-primary text-sm font-bold rounded-full mb-3 shadow-sm border border-blue-100">Our Environment</span>
+                <span class="inline-block px-4 py-1.5 bg-blue-50 text-primary text-sm font-bold rounded-full mb-3 shadow-sm border border-blue-100">Our Environment</span>
                 <h2 class="text-3xl md:text-4xl font-bold text-primary font-heading mb-4">Academy Gallery</h2>
                 <p class="text-secondary max-w-2xl mx-auto">Explore our computer lab, classroom environment, student activities and learning experience at Sankalp Academy.</p>
             </div>
@@ -307,7 +291,7 @@
                 
                 <!-- Image 1 -->
                 <a href="#img1" class="relative overflow-hidden rounded-[1rem] shadow-sm group span-row-2 span-col-2">
-                    <img src="https://images.unsplash.com/photo-1573164713988-8665fc963095?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Sankalp Academy computer lab training" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                    <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Sankalp Academy computer lab training" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
                     <div class="absolute inset-0 bg-primary/80 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
                         <span class="text-white font-bold font-heading border-2 border-white px-5 py-2 rounded-lg">View Image</span>
                     </div>
@@ -323,7 +307,7 @@
                 
                 <!-- Image 3 -->
                 <a href="#img3" class="relative overflow-hidden rounded-[1rem] shadow-sm group span-row-2">
-                    <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Practical coding session at Sankalp Academy" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                    <img src="https://images.unsplash.com/photo-1515162816999-a0c47dc192f7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Practical coding session at Sankalp Academy" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
                     <div class="absolute inset-0 bg-primary/80 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
                         <span class="text-white font-bold font-heading border-2 border-white px-5 py-2 rounded-lg">View Image</span>
                     </div>
@@ -331,7 +315,7 @@
                 
                 <!-- Image 4 -->
                 <a href="#img4" class="relative overflow-hidden rounded-[1rem] shadow-sm group">
-                    <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Group study and collaboration" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                    <img src="https://images.unsplash.com/photo-1516321497487-e288fb19713f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Group study and collaboration" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
                     <div class="absolute inset-0 bg-primary/80 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
                         <span class="text-white font-bold font-heading border-2 border-white px-5 py-2 rounded-lg">View Image</span>
                     </div>
@@ -339,7 +323,7 @@
                 
                 <!-- Image 5 -->
                 <a href="#img5" class="relative overflow-hidden rounded-[1rem] shadow-sm group span-col-2">
-                    <img src="assets/cert1.png" alt="Certificate distribution ceremony" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                    <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Certificate distribution ceremony" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
                     <div class="absolute inset-0 bg-primary/80 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
                         <span class="text-white font-bold font-heading border-2 border-white px-5 py-2 rounded-lg">View Image</span>
                     </div>
@@ -347,7 +331,7 @@
                 
                 <!-- Image 6 -->
                 <a href="#img6" class="relative overflow-hidden rounded-[1rem] shadow-sm group">
-                    <img src="https://images.unsplash.com/photo-1515162816999-a0c47dc192f7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Tech events and activities" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                    <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Tech events and activities" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
                     <div class="absolute inset-0 bg-primary/80 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
                         <span class="text-white font-bold font-heading border-2 border-white px-5 py-2 rounded-lg">View Image</span>
                     </div>
@@ -355,7 +339,7 @@
 
                 <!-- Image 7 -->
                 <a href="#img7" class="relative overflow-hidden rounded-[1rem] shadow-sm group">
-                    <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Web development practice" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                    <img src="https://images.unsplash.com/photo-1544111717-1b369c0d9a6c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Web development practice" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
                     <div class="absolute inset-0 bg-primary/80 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
                         <span class="text-white font-bold font-heading border-2 border-white px-5 py-2 rounded-lg">View Image</span>
                     </div>
@@ -363,7 +347,7 @@
                 
                 <!-- Image 8 -->
                 <a href="#img8" class="relative overflow-hidden rounded-[1rem] shadow-sm group span-row-2">
-                    <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Advanced programming students" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                    <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Advanced programming students" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
                     <div class="absolute inset-0 bg-primary/80 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
                         <span class="text-white font-bold font-heading border-2 border-white px-5 py-2 rounded-lg">View Image</span>
                     </div>
@@ -371,7 +355,7 @@
                 
                 <!-- Image 9 -->
                 <a href="#img9" class="relative overflow-hidden rounded-[1rem] shadow-sm group">
-                    <img src="https://images.unsplash.com/photo-1544111717-1b369c0d9a6c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Faculty explaining concepts" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                    <img src="https://images.unsplash.com/photo-1517048676732-d61dea0d0825?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Faculty explaining concepts" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
                     <div class="absolute inset-0 bg-primary/80 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
                         <span class="text-white font-bold font-heading border-2 border-white px-5 py-2 rounded-lg">View Image</span>
                     </div>
@@ -379,7 +363,7 @@
                 
                 <!-- Image 10 -->
                 <a href="#img10" class="relative overflow-hidden rounded-[1rem] shadow-sm group span-col-2">
-                    <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Students engaging in tech discussion" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                    <img src="https://images.unsplash.com/photo-1501504905252-473c47e087f8?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Students engaging in tech discussion" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
                     <div class="absolute inset-0 bg-primary/80 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
                         <span class="text-white font-bold font-heading border-2 border-white px-5 py-2 rounded-lg">View Image</span>
                     </div>
@@ -387,7 +371,7 @@
                 
                 <!-- Image 11 -->
                 <a href="#img11" class="relative overflow-hidden rounded-[1rem] shadow-sm group">
-                    <img src="https://images.unsplash.com/photo-1516321497487-e288fb19713f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Computer hardware and lab" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                    <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Computer hardware and lab" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
                     <div class="absolute inset-0 bg-primary/80 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
                         <span class="text-white font-bold font-heading border-2 border-white px-5 py-2 rounded-lg">View Image</span>
                     </div>
@@ -395,7 +379,7 @@
                 
                 <!-- Image 12 -->
                 <a href="#img12" class="relative overflow-hidden rounded-[1rem] shadow-sm group">
-                    <img src="assets/cert2.png" alt="Group coding sessions" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                    <img src="https://images.unsplash.com/photo-1532619675605-1ede6c2ed7be?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Group coding sessions" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
                     <div class="absolute inset-0 bg-primary/80 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
                         <span class="text-white font-bold font-heading border-2 border-white px-5 py-2 rounded-lg">View Image</span>
                     </div>
@@ -403,7 +387,7 @@
                 
                 <!-- Image 13 -->
                 <a href="#img13" class="relative overflow-hidden rounded-[1rem] shadow-sm group span-row-2">
-                    <img src="https://images.unsplash.com/photo-1517048676732-d61dea0d0825?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Student focusing on assignments" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                    <img src="https://images.unsplash.com/photo-1542744173-8e8e53415bb0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Student focusing on assignments" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
                     <div class="absolute inset-0 bg-primary/80 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
                         <span class="text-white font-bold font-heading border-2 border-white px-5 py-2 rounded-lg">View Image</span>
                     </div>
@@ -411,7 +395,7 @@
                 
                 <!-- Image 14 -->
                 <a href="#img14" class="relative overflow-hidden rounded-[1rem] shadow-sm group">
-                    <img src="https://images.unsplash.com/photo-1501504905252-473c47e087f8?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Modern computer setup" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                    <img src="https://images.unsplash.com/photo-1573164713988-8665fc963095?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Modern computer setup" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
                     <div class="absolute inset-0 bg-primary/80 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
                         <span class="text-white font-bold font-heading border-2 border-white px-5 py-2 rounded-lg">View Image</span>
                     </div>
@@ -419,7 +403,7 @@
                 
                 <!-- Image 15 -->
                 <a href="#img15" class="relative overflow-hidden rounded-[1rem] shadow-sm group">
-                    <img src="assets/cert3.png" alt="Students achieving success" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                    <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Students achieving success" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
                     <div class="absolute inset-0 bg-primary/80 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
                         <span class="text-white font-bold font-heading border-2 border-white px-5 py-2 rounded-lg">View Image</span>
                     </div>
@@ -427,7 +411,7 @@
                 
                 <!-- Image 16 -->
                 <a href="#img16" class="relative overflow-hidden rounded-[1rem] shadow-sm group span-col-2">
-                    <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Classroom instruction at Sankalp" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                    <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Classroom instruction at Sankalp" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
                     <div class="absolute inset-0 bg-primary/80 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
                         <span class="text-white font-bold font-heading border-2 border-white px-5 py-2 rounded-lg">View Image</span>
                     </div>
@@ -435,7 +419,7 @@
                 
                 <!-- Image 17 -->
                 <a href="#img17" class="relative overflow-hidden rounded-[1rem] shadow-sm group">
-                    <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Student working in lab" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                    <img src="https://images.unsplash.com/photo-1542831371-29b0f74f9713?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Student working in lab" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
                     <div class="absolute inset-0 bg-primary/80 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
                         <span class="text-white font-bold font-heading border-2 border-white px-5 py-2 rounded-lg">View Image</span>
                     </div>
@@ -443,7 +427,7 @@
                 
                 <!-- Image 18 -->
                 <a href="#img18" class="relative overflow-hidden rounded-[1rem] shadow-sm group">
-                    <img src="https://images.unsplash.com/photo-1532619675605-1ede6c2ed7be?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Training environment" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                    <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Training environment" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
                     <div class="absolute inset-0 bg-primary/80 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
                         <span class="text-white font-bold font-heading border-2 border-white px-5 py-2 rounded-lg">View Image</span>
                     </div>
@@ -451,7 +435,7 @@
                 
                 <!-- Image 19 -->
                 <a href="#img19" class="relative overflow-hidden rounded-[1rem] shadow-sm group">
-                    <img src="https://images.unsplash.com/photo-1542744173-8e8e53415bb0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Advanced tech training" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                    <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Advanced tech training" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
                     <div class="absolute inset-0 bg-primary/80 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
                         <span class="text-white font-bold font-heading border-2 border-white px-5 py-2 rounded-lg">View Image</span>
                     </div>
@@ -459,7 +443,7 @@
                 
                 <!-- Image 20 -->
                 <a href="#img20" class="relative overflow-hidden rounded-[1rem] shadow-sm group span-row-2">
-                    <img src="https://images.unsplash.com/photo-1573164713988-8665fc963095?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Computer lab view" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Computer lab view" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
                     <div class="absolute inset-0 bg-primary/80 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
                         <span class="text-white font-bold font-heading border-2 border-white px-5 py-2 rounded-lg">View Image</span>
                     </div>
@@ -467,7 +451,7 @@
                 
                 <!-- Image 21 -->
                 <a href="#img21" class="relative overflow-hidden rounded-[1rem] shadow-sm group">
-                    <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Classroom atmosphere" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                    <img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Classroom atmosphere" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
                     <div class="absolute inset-0 bg-primary/80 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
                         <span class="text-white font-bold font-heading border-2 border-white px-5 py-2 rounded-lg">View Image</span>
                     </div>
@@ -475,7 +459,7 @@
                 
                 <!-- Image 22 -->
                 <a href="#img22" class="relative overflow-hidden rounded-[1rem] shadow-sm group">
-                    <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Student collaboration" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                    <img src="https://images.unsplash.com/photo-1616469829581-73993eb86b02?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Student collaboration" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
                     <div class="absolute inset-0 bg-primary/80 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
                         <span class="text-white font-bold font-heading border-2 border-white px-5 py-2 rounded-lg">View Image</span>
                     </div>
@@ -483,7 +467,7 @@
                 
                 <!-- Image 23 -->
                 <a href="#img23" class="relative overflow-hidden rounded-[1rem] shadow-sm group span-col-2">
-                    <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Group project work" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                    <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Group project work" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
                     <div class="absolute inset-0 bg-primary/80 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
                         <span class="text-white font-bold font-heading border-2 border-white px-5 py-2 rounded-lg">View Image</span>
                     </div>
@@ -491,7 +475,7 @@
                 
                 <!-- Image 24 -->
                 <a href="#img24" class="relative overflow-hidden rounded-[1rem] shadow-sm group">
-                    <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Celebrating success at Sankalp Academy" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                    <img src="https://images.unsplash.com/photo-1626785774573-4b799315345d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Celebrating success at Sankalp Academy" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
                     <div class="absolute inset-0 bg-primary/80 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
                         <span class="text-white font-bold font-heading border-2 border-white px-5 py-2 rounded-lg">View Image</span>
                     </div>
@@ -501,30 +485,30 @@
         </div>
         
         <!-- Lightboxes -->
-        <a href="#_" class="lightbox-target" id="img1"><img src="https://images.unsplash.com/photo-1573164713988-8665fc963095?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="max-w-4xl max-h-[90vh] rounded-xl shadow-2xl"></a>
+        <a href="#_" class="lightbox-target" id="img1"><img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="max-w-4xl max-h-[90vh] rounded-xl shadow-2xl"></a>
         <a href="#_" class="lightbox-target" id="img2"><img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="max-w-4xl max-h-[90vh] rounded-xl shadow-2xl"></a>
-        <a href="#_" class="lightbox-target" id="img3"><img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="max-w-4xl max-h-[90vh] rounded-xl shadow-2xl"></a>
-        <a href="#_" class="lightbox-target" id="img4"><img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="max-w-4xl max-h-[90vh] rounded-xl shadow-2xl"></a>
-        <a href="#_" class="lightbox-target" id="img5"><img src="assets/cert1.png" class="max-w-4xl max-h-[90vh] rounded-xl shadow-2xl"></a>
-        <a href="#_" class="lightbox-target" id="img6"><img src="https://images.unsplash.com/photo-1515162816999-a0c47dc192f7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="max-w-4xl max-h-[90vh] rounded-xl shadow-2xl"></a>
-        <a href="#_" class="lightbox-target" id="img7"><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="max-w-4xl max-h-[90vh] rounded-xl shadow-2xl"></a>
-        <a href="#_" class="lightbox-target" id="img8"><img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="max-w-4xl max-h-[90vh] rounded-xl shadow-2xl"></a>
-        <a href="#_" class="lightbox-target" id="img9"><img src="https://images.unsplash.com/photo-1544111717-1b369c0d9a6c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="max-w-4xl max-h-[90vh] rounded-xl shadow-2xl"></a>
-        <a href="#_" class="lightbox-target" id="img10"><img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="max-w-4xl max-h-[90vh] rounded-xl shadow-2xl"></a>
-        <a href="#_" class="lightbox-target" id="img11"><img src="https://images.unsplash.com/photo-1516321497487-e288fb19713f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="max-w-4xl max-h-[90vh] rounded-xl shadow-2xl"></a>
-        <a href="#_" class="lightbox-target" id="img12"><img src="assets/cert2.png" class="max-w-4xl max-h-[90vh] rounded-xl shadow-2xl"></a>
-        <a href="#_" class="lightbox-target" id="img13"><img src="https://images.unsplash.com/photo-1517048676732-d61dea0d0825?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="max-w-4xl max-h-[90vh] rounded-xl shadow-2xl"></a>
-        <a href="#_" class="lightbox-target" id="img14"><img src="https://images.unsplash.com/photo-1501504905252-473c47e087f8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="max-w-4xl max-h-[90vh] rounded-xl shadow-2xl"></a>
-        <a href="#_" class="lightbox-target" id="img15"><img src="assets/cert3.png" class="max-w-4xl max-h-[90vh] rounded-xl shadow-2xl"></a>
-        <a href="#_" class="lightbox-target" id="img16"><img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="max-w-4xl max-h-[90vh] rounded-xl shadow-2xl"></a>
-        <a href="#_" class="lightbox-target" id="img17"><img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="max-w-4xl max-h-[90vh] rounded-xl shadow-2xl"></a>
-        <a href="#_" class="lightbox-target" id="img18"><img src="https://images.unsplash.com/photo-1532619675605-1ede6c2ed7be?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="max-w-4xl max-h-[90vh] rounded-xl shadow-2xl"></a>
-        <a href="#_" class="lightbox-target" id="img19"><img src="https://images.unsplash.com/photo-1542744173-8e8e53415bb0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="max-w-4xl max-h-[90vh] rounded-xl shadow-2xl"></a>
-        <a href="#_" class="lightbox-target" id="img20"><img src="https://images.unsplash.com/photo-1573164713988-8665fc963095?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="max-w-4xl max-h-[90vh] rounded-xl shadow-2xl"></a>
-        <a href="#_" class="lightbox-target" id="img21"><img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="max-w-4xl max-h-[90vh] rounded-xl shadow-2xl"></a>
-        <a href="#_" class="lightbox-target" id="img22"><img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="max-w-4xl max-h-[90vh] rounded-xl shadow-2xl"></a>
-        <a href="#_" class="lightbox-target" id="img23"><img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="max-w-4xl max-h-[90vh] rounded-xl shadow-2xl"></a>
-        <a href="#_" class="lightbox-target" id="img24"><img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="max-w-4xl max-h-[90vh] rounded-xl shadow-2xl"></a>
+        <a href="#_" class="lightbox-target" id="img3"><img src="https://images.unsplash.com/photo-1515162816999-a0c47dc192f7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="max-w-4xl max-h-[90vh] rounded-xl shadow-2xl"></a>
+        <a href="#_" class="lightbox-target" id="img4"><img src="https://images.unsplash.com/photo-1516321497487-e288fb19713f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="max-w-4xl max-h-[90vh] rounded-xl shadow-2xl"></a>
+        <a href="#_" class="lightbox-target" id="img5"><img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="max-w-4xl max-h-[90vh] rounded-xl shadow-2xl"></a>
+        <a href="#_" class="lightbox-target" id="img6"><img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="max-w-4xl max-h-[90vh] rounded-xl shadow-2xl"></a>
+        <a href="#_" class="lightbox-target" id="img7"><img src="https://images.unsplash.com/photo-1544111717-1b369c0d9a6c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="max-w-4xl max-h-[90vh] rounded-xl shadow-2xl"></a>
+        <a href="#_" class="lightbox-target" id="img8"><img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="max-w-4xl max-h-[90vh] rounded-xl shadow-2xl"></a>
+        <a href="#_" class="lightbox-target" id="img9"><img src="https://images.unsplash.com/photo-1517048676732-d61dea0d0825?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="max-w-4xl max-h-[90vh] rounded-xl shadow-2xl"></a>
+        <a href="#_" class="lightbox-target" id="img10"><img src="https://images.unsplash.com/photo-1501504905252-473c47e087f8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="max-w-4xl max-h-[90vh] rounded-xl shadow-2xl"></a>
+        <a href="#_" class="lightbox-target" id="img11"><img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="max-w-4xl max-h-[90vh] rounded-xl shadow-2xl"></a>
+        <a href="#_" class="lightbox-target" id="img12"><img src="https://images.unsplash.com/photo-1532619675605-1ede6c2ed7be?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="max-w-4xl max-h-[90vh] rounded-xl shadow-2xl"></a>
+        <a href="#_" class="lightbox-target" id="img13"><img src="https://images.unsplash.com/photo-1542744173-8e8e53415bb0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="max-w-4xl max-h-[90vh] rounded-xl shadow-2xl"></a>
+        <a href="#_" class="lightbox-target" id="img14"><img src="https://images.unsplash.com/photo-1573164713988-8665fc963095?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="max-w-4xl max-h-[90vh] rounded-xl shadow-2xl"></a>
+        <a href="#_" class="lightbox-target" id="img15"><img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="max-w-4xl max-h-[90vh] rounded-xl shadow-2xl"></a>
+        <a href="#_" class="lightbox-target" id="img16"><img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="max-w-4xl max-h-[90vh] rounded-xl shadow-2xl"></a>
+        <a href="#_" class="lightbox-target" id="img17"><img src="https://images.unsplash.com/photo-1542831371-29b0f74f9713?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="max-w-4xl max-h-[90vh] rounded-xl shadow-2xl"></a>
+        <a href="#_" class="lightbox-target" id="img18"><img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="max-w-4xl max-h-[90vh] rounded-xl shadow-2xl"></a>
+        <a href="#_" class="lightbox-target" id="img19"><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="max-w-4xl max-h-[90vh] rounded-xl shadow-2xl"></a>
+        <a href="#_" class="lightbox-target" id="img20"><img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="max-w-4xl max-h-[90vh] rounded-xl shadow-2xl"></a>
+        <a href="#_" class="lightbox-target" id="img21"><img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="max-w-4xl max-h-[90vh] rounded-xl shadow-2xl"></a>
+        <a href="#_" class="lightbox-target" id="img22"><img src="https://images.unsplash.com/photo-1616469829581-73993eb86b02?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="max-w-4xl max-h-[90vh] rounded-xl shadow-2xl"></a>
+        <a href="#_" class="lightbox-target" id="img23"><img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="max-w-4xl max-h-[90vh] rounded-xl shadow-2xl"></a>
+        <a href="#_" class="lightbox-target" id="img24"><img src="https://images.unsplash.com/photo-1626785774573-4b799315345d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="max-w-4xl max-h-[90vh] rounded-xl shadow-2xl"></a>
     </section>
 
         <!-- Footer -->
@@ -589,3 +573,11 @@
     </script>
 </body>
 </html>
+
+
+
+
+
+
+
+

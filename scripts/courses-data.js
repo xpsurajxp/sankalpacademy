@@ -6,7 +6,7 @@ const coursesData = [
     category: 'Computer Fundamentals',
     duration: '12 Months',
     fee: '6500₹',
-    image: 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
+    image: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
     overview: 'Advance Diploma in Computer Applications is a comprehensive course covering everything from basics to programming, designed to make you proficient in modern office operations.',
     exams: [
       'Self Center',
@@ -28,7 +28,7 @@ const coursesData = [
     category: 'Computer Fundamentals',
     duration: '06 Months',
     fee: '3500₹',
-    image: 'assets/dca.png',
+    image: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
     overview: 'Diploma in Computer Applications is a foundational course to get you started with basic computer operations and Microsoft Office tools.',
     exams: [
       'Self Center', 'Theory Exam', 'Practical Exam', 'Project Work'
@@ -45,7 +45,7 @@ const coursesData = [
     category: 'Accounting & Office',
     duration: '12 Months',
     fee: '8500₹',
-    image: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
+    image: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
     overview: 'A complete package for aspiring accountants, combining computer fundamentals with advanced financial accounting using Tally Prime and web technologies.',
     exams: [
       'Self Center', 'Theory Exam', 'Practical Exam', 'Project Work'
@@ -63,7 +63,7 @@ const coursesData = [
     category: 'Accounting & Office',
     duration: '06 Months',
     fee: '4500₹',
-    image: 'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
+    image: 'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
     overview: 'Learn the essentials of financial accounting and computer operations, specifically focused on Tally Prime.',
     exams: [
       'Self Center', 'Theory Exam', 'Practical Exam', 'Project Work'
@@ -80,7 +80,7 @@ const coursesData = [
     category: 'Advanced Professional Courses',
     duration: '15 Months',
     fee: '8500₹',
-    image: 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
+    image: 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
     overview: 'An extensive 15-month program that combines basic computer operations, financial accounting, graphic designing, and full-stack web development.',
     exams: [
       'Self Center', 'Theory Exam', 'Practical Exam', 'Project Work'
@@ -101,7 +101,7 @@ const coursesData = [
     category: 'Accounting & Office',
     duration: '03 Months',
     fee: '3500₹',
-    image: 'https://images.unsplash.com/photo-1543286386-2e659306cd6c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
+    image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
     overview: 'Master digital accounting, inventory management, taxation, and payroll with the industry-standard software, Tally Prime.',
     exams: [
       'Self Center', 'Theory Exam', 'Practical Exam'
@@ -119,7 +119,7 @@ const coursesData = [
     category: 'Computer Fundamentals',
     duration: '03 Months',
     fee: '2500₹',
-    image: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
+    image: 'https://images.unsplash.com/photo-1531482615713-2afd69097998?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
     overview: 'Government recognized basic IT literacy program for foundational computer skills required for many government jobs.',
     exams: [
       'Center - Sultanpur, Ayodhya (Own Choice, Many Centers)', 'Theory Exam'
@@ -138,7 +138,7 @@ const coursesData = [
     category: 'Advanced Professional Courses',
     duration: '1 Year',
     fee: '15000₹',
-    image: 'assets/olevel_course_image_1782745505337.png',
+    image: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
     overview: 'NIELIT O-Level certification is a highly reputed program for a successful career in Information Technology.',
     exams: [
       'Theory Exam', 'Practical Exam', 'Project'
@@ -156,7 +156,7 @@ const coursesData = [
     category: 'Programming & Development',
     duration: '03 Months',
     fee: '3500₹',
-    image: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
+    image: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
     overview: 'Learn one of the most popular programming languages globally. From basic syntax to advanced libraries.',
     exams: [
       'Self Center', 'Theory Exam', 'Practical Exam', 'Project Work'
@@ -174,7 +174,7 @@ const coursesData = [
     category: 'Accounting & Office',
     duration: '3 Months',
     fee: '3000₹',
-    image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
+    image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
     overview: 'Master complex data analysis, pivot tables, and dashboard creation with Advanced Microsoft Excel.',
     exams: [
       'Self Center', 'Theory Exam', 'Practical Exam'
@@ -195,7 +195,7 @@ const coursesData = [
     category: 'Design & Multimedia',
     duration: '03 Months',
     fee: '5000₹',
-    image: 'https://images.unsplash.com/photo-1626785774573-4b799315345d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
+    image: 'https://images.unsplash.com/photo-1626785774573-4b799315345d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
     overview: 'Learn the core software for creating beautiful print and digital media, including Photoshop and CorelDraw.',
     exams: [
       'Self Center', 'Theory Exam', 'Practical Exam', 'Project Work'
@@ -213,7 +213,7 @@ const coursesData = [
     category: 'Design & Multimedia',
     duration: '06 Months',
     fee: '8500₹',
-    image: 'https://images.unsplash.com/photo-1561070791-2526d30994b5?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
+    image: 'https://images.unsplash.com/photo-1561070791-2526d30994b5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
     overview: 'Comprehensive graphic design training using industry-standard tools for UI/UX, branding, and print.',
     exams: [
       'Self Center', 'Theory Exam', 'Practical Exam', 'Project Work'
@@ -232,7 +232,7 @@ const coursesData = [
     category: 'Design & Multimedia',
     duration: '06 Months',
     fee: '9000₹',
-    image: 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
+    image: 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
     overview: 'Bring static designs to life with professional animation and motion graphics techniques using Adobe After Effects.',
     exams: [
       'Self Center', 'Project Work'
@@ -250,7 +250,7 @@ const coursesData = [
     category: 'AI & Modern Technology',
     duration: '2 Months',
     fee: '2500₹',
-    image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
+    image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
     overview: 'Stay ahead of the curve by learning how to prompt, build, and integrate Generative AI technologies into daily workflows.',
     exams: [
       'Self Center', 'Project Work'
@@ -270,7 +270,7 @@ const coursesData = [
     category: 'Programming & Development',
     duration: '3 Months',
     fee: '4500₹',
-    image: 'https://images.unsplash.com/photo-1616469829581-73993eb86b02?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
+    image: 'https://images.unsplash.com/photo-1616469829581-73993eb86b02?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
     overview: 'Learn to build professional, fully-functional websites and e-commerce stores without writing code.',
     exams: [
       'Self Center', 'Project Work'
@@ -289,7 +289,7 @@ const coursesData = [
     category: 'Programming & Development',
     duration: '06 Months',
     fee: '15000₹',
-    image: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
+    image: 'https://images.unsplash.com/photo-1542831371-29b0f74f9713?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
     overview: 'A complete full-stack web development program teaching HTML, CSS, JavaScript, and popular frontend frameworks.',
     exams: [
       'Self Center', 'Theory Exam', 'Practical Exam', 'Project Work'
@@ -307,7 +307,7 @@ const coursesData = [
     category: 'Design & Multimedia',
     duration: '06 Months',
     fee: '6000₹',
-    image: 'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
+    image: 'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
     overview: 'A foundational course for editing videos, adding transitions, and managing tracks using Filmora X.',
     exams: [
       'Self Center', 'Theory Exam', 'Practical Exam', 'Project Work'
@@ -325,7 +325,7 @@ const coursesData = [
     category: 'Design & Multimedia',
     duration: '03 Months',
     fee: '6000₹',
-    image: 'https://images.unsplash.com/photo-1524253482453-3fed8d2fe12b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
+    image: 'https://images.unsplash.com/photo-1524253482453-3fed8d2fe12b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
     overview: 'Professional video editing techniques, creative visualization, and audio sync using Adobe Premiere Pro.',
     exams: [
       'Self Center', 'Theory Exam', 'Practical Exam', 'Project Work'
@@ -341,3 +341,4 @@ const coursesData = [
 
 // Exporting to window for static site usage without module loaders
 window.coursesData = coursesData;
+
