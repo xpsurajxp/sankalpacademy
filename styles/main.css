@@ -489,14 +489,23 @@ img {
 }
 
 .hero-image-wrapper {
-  position: relative;
+    position: relative;
+    display: none;
+}
+
+@media (min-width: 768px) {
+    .hero-image-wrapper {
+        display: block;
+    }
 }
 
 .hero-image {
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-lg);
-  position: relative;
-  z-index: 2;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    position: relative;
+    z-index: 2;
+    max-width: 85%;
+    margin: 0 auto;
 }
 
 .hero-stats-card {
