@@ -122,10 +122,53 @@
   }
 }
 
-@media (max-width: 600px) {
-  .process-grid {
-    grid-template-columns: 1fr;
-  }
+
+  @media (max-width: 767px) {
+    .process-grid {
+      display: flex !important;
+      flex-direction: row !important;
+      justify-content: space-between !important;
+      align-items: flex-start !important;
+      gap: 0.5rem !important;
+    }
+    
+    .process-card {
+      padding: 0 !important;
+      border: none !important;
+      box-shadow: none !important;
+      background: transparent !important;
+      flex: 1 !important;
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+    }
+    
+    .process-card:hover {
+      transform: none !important;
+      box-shadow: none !important;
+    }
+
+    .process-icon {
+      width: 40px !important;
+      height: 40px !important;
+      font-size: 1.1rem !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      margin: 0 auto 0.5rem auto !important;
+    }
+
+    .process-card h3 {
+      font-size: 0.75rem !important;
+      line-height: 1.2 !important;
+      margin-bottom: 0 !important;
+      text-align: center !important;
+    }
+
+    .process-card p {
+      display: none !important;
+    }
+
   
   .enquiry-container {
     grid-template-columns: 1fr !important;
