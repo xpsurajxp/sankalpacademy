@@ -2,135 +2,108 @@
 document.addEventListener('contextmenu', event => event.preventDefault());
 
 document.addEventListener('DOMContentLoaded', () => {
-    // Mobile Menu Toggle
+    // =========================================================
+    // Responsive Header Navigation & Sticky Scroll State
+    // =========================================================
+    const mainHeader = document.getElementById('mainHeader');
     const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-    const navLinks = document.querySelector('.nav-links');
-    const headerActions = document.querySelector('.header-actions');
+    const siteNav = document.getElementById('siteNav');
 
-    if (mobileMenuBtn) {
-        mobileMenuBtn.addEventListener('click', () => {
-            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
-            navLinks.style.flexDirection = 'column';
-            navLinks.style.position = 'absolute';
-            navLinks.style.top = '100%';
-            navLinks.style.left = '0';
-            navLinks.style.width = '100%';
-            navLinks.style.backgroundColor = 'var(--surface)';
-            navLinks.style.padding = '1rem';
-            navLinks.style.boxShadow = 'var(--shadow-md)';
-            navLinks.style.zIndex = '999';
-            
-            // Dropdown menus in mobile
-            const dropdowns = document.querySelectorAll('.dropdown-menu');
-            dropdowns.forEach(menu => {
-                menu.style.position = 'static';
-                menu.style.boxShadow = 'none';
-                menu.style.paddingLeft = '1rem';
-                menu.style.display = 'none';
-                menu.style.opacity = '1';
-                menu.style.visibility = 'visible';
-            });
+    const syncNavAccessibility = () => {
+        if (!siteNav) return;
+        if (window.innerWidth >= 768) {
+            siteNav.removeAttribute('aria-hidden');
+        } else {
+            siteNav.setAttribute('aria-hidden', String(!siteNav.classList.contains('is-open')));
+        }
+    };
 
-            const dropdownToggles = document.querySelectorAll('.dropdown > a');
-            dropdownToggles.forEach(toggle => {
-                toggle.addEventListener('click', (e) => {
-                    e.preventDefault();
-                    const menu = toggle.nextElementSibling;
-                    menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
-                });
+    const closeMobileMenu = () => {
+        if (!siteNav || !mobileMenuBtn) return;
+        siteNav.classList.remove('is-open');
+        mobileMenuBtn.classList.remove('is-open');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        syncNavAccessibility();
+    };
+
+    const toggleMobileMenu = () => {
+        if (!siteNav || !mobileMenuBtn) return;
+        const willOpen = !siteNav.classList.contains('is-open');
+        siteNav.classList.toggle('is-open', willOpen);
+        mobileMenuBtn.classList.toggle('is-open', willOpen);
+        mobileMenuBtn.setAttribute('aria-expanded', String(willOpen));
+        syncNavAccessibility();
+    };
+
+    if (mobileMenuBtn && siteNav) {
+        syncNavAccessibility();
+
+        mobileMenuBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            toggleMobileMenu();
+        });
+
+        siteNav.querySelectorAll('a.nav-link, .mobile-nav-cta button, .mobile-nav-cta a').forEach(el => {
+            el.addEventListener('click', () => {
+                closeMobileMenu();
             });
         });
-        
-        // Reset inline styles on resize to prevent broken layout
+
+        document.addEventListener('click', (e) => {
+            if (siteNav.classList.contains('is-open') && mainHeader && !mainHeader.contains(e.target)) {
+                closeMobileMenu();
+            }
+        });
+
         window.addEventListener('resize', () => {
             if (window.innerWidth >= 768) {
-                navLinks.style.display = '';
-                navLinks.style.flexDirection = '';
-                navLinks.style.position = '';
-                navLinks.style.top = '';
-                navLinks.style.left = '';
-                navLinks.style.width = '';
-                navLinks.style.backgroundColor = '';
-                navLinks.style.padding = '';
-                navLinks.style.boxShadow = '';
-                navLinks.style.zIndex = '';
-                
-                const dropdowns = document.querySelectorAll('.dropdown-menu');
-                dropdowns.forEach(menu => {
-                    menu.style.position = '';
-                    menu.style.boxShadow = '';
-                    menu.style.paddingLeft = '';
-                    menu.style.display = '';
-                    menu.style.opacity = '';
-                    menu.style.visibility = '';
-                });
+                closeMobileMenu();
             } else {
-                if (navLinks.style.display === 'flex') {
-                    // It is open on mobile, ensure styles are correct
-                } else {
-                    navLinks.style.display = '';
-                }
+                syncNavAccessibility();
             }
         });
     }
 
-    // Active Link Highlight
-    const currentPath = window.location.pathname.split('/').pop() || 'index.html';
-    const navLinksList = document.querySelectorAll('.nav-link');
-    navLinksList.forEach(link => {
-        const linkPath = link.getAttribute('href').split('#')[0];
-        if (linkPath === currentPath) {
-            link.classList.add('active');
+    // Close menu or modal on Escape key
+    document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape') return;
+
+        if (siteNav && siteNav.classList.contains('is-open')) {
+            closeMobileMenu();
+            if (mobileMenuBtn) mobileMenuBtn.focus();
+        }
+
+        const modal = document.getElementById('globalApplyModal');
+        if (modal && modal.classList.contains('active')) {
+            window.closeApplyModal();
         }
     });
 
-    // Sticky Header
-    const mainHeader = document.getElementById('mainHeader');
+    // Active Link Highlight
+    const rawPath = window.location.pathname.split('/').pop();
+    const currentPath = rawPath && rawPath.length > 0 ? rawPath : 'index.html';
+    document.querySelectorAll('.nav-link').forEach(link => {
+        const href = link.getAttribute('href') || '';
+        const linkPath = href.split('#')[0];
+        if (linkPath === currentPath || (currentPath === 'course-details.html' && linkPath === 'courses.html')) {
+            link.classList.add('active');
+            link.setAttribute('aria-current', 'page');
+        } else {
+            link.classList.remove('active');
+            link.removeAttribute('aria-current');
+        }
+    });
+
+    // Sticky Header Scroll Elevation
+    const updateHeaderScrollState = () => {
+        if (!mainHeader) return;
+        mainHeader.classList.toggle('is-scrolled', window.scrollY > 10);
+    };
+
     if (mainHeader) {
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 50) {
-                mainHeader.style.padding = '0';
-                mainHeader.style.boxShadow = 'var(--shadow-md)';
-            } else {
-                mainHeader.style.padding = '0';
-                mainHeader.style.boxShadow = 'var(--shadow-sm)';
-            }
-        });
+        updateHeaderScrollState();
+        window.addEventListener('scroll', updateHeaderScrollState, { passive: true });
     }
-
-    // Animated Counters
-    const counters = document.querySelectorAll('.counter');
-    
-    const animateCounters = () => {
-        counters.forEach(counter => {
-            const target = +counter.getAttribute('data-target');
-            const speed = 200; // lower is faster
-            
-            const updateCount = () => {
-                const count = +counter.innerText;
-                const inc = target / speed;
-                
-                if (count < target) {
-                    counter.innerText = Math.ceil(count + inc);
-                    setTimeout(updateCount, 10);
-                } else {
-                    counter.innerText = target + (target > 100 ? '+' : '');
-                }
-            };
-            
-            // Trigger animation when in view
-            const observer = new IntersectionObserver((entries) => {
-                if(entries[0].isIntersecting) {
-                    updateCount();
-                    observer.disconnect();
-                }
-            });
-            
-            observer.observe(counter);
-        });
-    }
-
-    animateCounters();
 });
 
 
@@ -138,22 +111,22 @@ document.addEventListener('DOMContentLoaded', () => {
 document.addEventListener('DOMContentLoaded', () => {
     if (!document.getElementById('globalApplyModal')) {
         const modalHtml = `
-            <div id="globalApplyModal" class="modal-overlay">
+            <div id="globalApplyModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitleHeading">
                 <div class="modal-content">
-                    <button class="modal-close" onclick="closeApplyModal()" type="button"><i data-lucide="x"></i></button>
-                    <h2 class="modal-title">Admission Enquiry</h2>
+                    <button class="modal-close" onclick="closeApplyModal()" type="button" aria-label="Close modal"><i data-lucide="x"></i></button>
+                    <h2 id="modalTitleHeading" class="modal-title">Admission Enquiry</h2>
                     <p class="modal-subtitle">Please fill in your details for admission at Sankalp Academy.</p>
                     <form id="globalApplyForm" onsubmit="submitApplyModal(event)">
                         <div class="form-group">
-                            <label>Student Name</label>
-                            <input type="text" id="modalStudentName" class="form-input" placeholder="Enter your full name" required>
+                            <label for="modalStudentName">Student Name</label>
+                            <input type="text" id="modalStudentName" class="form-input" placeholder="Enter your full name" autocomplete="name" required>
                         </div>
                         <div class="form-group">
-                            <label>Mobile Number</label>
-                            <input type="tel" id="modalMobile" class="form-input" placeholder="Enter your mobile number" required>
+                            <label for="modalMobile">Mobile Number</label>
+                            <input type="tel" id="modalMobile" class="form-input" placeholder="10-digit mobile number" inputmode="numeric" maxlength="14" autocomplete="tel" required>
                         </div>
                         <div class="form-group">
-                            <label>Select Course</label>
+                            <label for="modalCourse">Select Course</label>
                             <select id="modalCourse" class="form-input" required>
                                 <option value="" disabled selected>Select a course</option>
                                 <option value="ADCA">ADCA</option>
@@ -178,7 +151,7 @@ document.addEventListener('DOMContentLoaded', () => {
                             </select>
                         </div>
                         <div class="form-group">
-                            <label>Message (optional)</label>
+                            <label for="modalMessage">Message (optional)</label>
                             <textarea id="modalMessage" class="form-textarea" placeholder="Write any questions you have"></textarea>
                         </div>
                         <button type="submit" class="btn-whatsapp-submit">
@@ -189,7 +162,17 @@ document.addEventListener('DOMContentLoaded', () => {
             </div>
         `;
         document.body.insertAdjacentHTML('beforeend', modalHtml);
-        if(window.lucide) {
+
+        const modalEl = document.getElementById('globalApplyModal');
+        if (modalEl) {
+            modalEl.addEventListener('click', (e) => {
+                if (e.target === modalEl) {
+                    window.closeApplyModal();
+                }
+            });
+        }
+
+        if (window.lucide) {
             lucide.createIcons();
         }
     }
@@ -197,10 +180,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
 window.openApplyModal = function() {
     const modal = document.getElementById('globalApplyModal');
-    if(modal) {
-        // Reset animations by removing and re-adding active class
+    if (modal) {
         modal.classList.remove('active');
-        // Force reflow
         void modal.offsetWidth;
         modal.classList.add('active');
         document.body.style.overflow = 'hidden';
@@ -209,7 +190,7 @@ window.openApplyModal = function() {
 
 window.closeApplyModal = function() {
     const modal = document.getElementById('globalApplyModal');
-    if(modal) {
+    if (modal) {
         modal.classList.remove('active');
         document.body.style.overflow = '';
     }
@@ -221,17 +202,16 @@ window.submitApplyModal = function(e) {
     const phone = document.getElementById('modalMobile').value.trim();
     const course = document.getElementById('modalCourse').value;
     const message = document.getElementById('modalMessage').value.trim();
-    
-    let whatsappText = `Hello Sankalp Academy,%0A%0AStudent Name: ${name}%0A%0AI would like to make an admission enquiry for the ${course} course.%0A%0APlease provide me with the course details, fees, and admission process.`;
-    
+
+    let whatsappText = `Hello Sankalp Academy,\n\nStudent Name: ${name}\nMobile: ${phone}\n\nI would like to make an admission enquiry for the ${course} course.\n\nPlease provide me with the course details, fees, and admission process.`;
+
     if (message) {
-        whatsappText += `%0A%0AMy Question: ${message}`;
+        whatsappText += `\n\nMy Question: ${message}`;
     }
-    
-    whatsappText += `%0A%0AThank you.`;
-    
-    window.open(`https://wa.me/918808800266?text=${whatsappText}`, '_blank');
+
+    whatsappText += `\n\nThank you.`;
+
+    window.open(`https://wa.me/918808800266?text=${encodeURIComponent(whatsappText)}`, '_blank', 'noopener,noreferrer');
     window.closeApplyModal();
     document.getElementById('globalApplyForm').reset();
 };
-

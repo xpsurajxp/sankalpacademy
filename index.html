@@ -17,308 +17,192 @@
     <script src="https://unpkg.com/lucide@latest"></script>
     
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="styles/utilities.css">
-    <link rel="stylesheet" href="styles/main.css?v=5">
-    <link rel="stylesheet" href="styles/home-extras.css?v=5">
+    <link rel="stylesheet" href="styles/utilities.css?v=12">
+    <link rel="stylesheet" href="styles/main.css?v=14">
+    <link rel="stylesheet" href="styles/home-extras.css?v=14">
 </head>
 <body>
-    
-        <!-- Main Header -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Main Header -->
     <header class="main-header" id="mainHeader">
         <div class="container header-container">
-            <a href="index.html" class="logo">
-                <img src="assets/logo.png" alt="Sankalp Computer Academy Logo" class="h-12 w-auto">
+            <a href="index.html" class="logo" aria-label="Sankalp Computer Academy Home">
+                <picture>
+                    <source srcset="assets/logo.webp" type="image/webp">
+                    <img src="assets/logo.png" alt="Sankalp Computer Academy Logo" width="560" height="159" decoding="async" class="logo-img">
+                </picture>
             </a>
 
-            <nav class="nav-links">
-                <div class="nav-item"><a href="index.html" class="nav-link active">Home</a></div>
-                <div class="nav-item"><a href="courses.html" class="nav-link">Courses</a></div>
-                <div class="nav-item"><a href="contact.html" class="nav-link">Contact</a></div>
-                <div class="nav-item"><a href="about.html" class="nav-link">About Academy</a></div>
+            <nav class="site-nav" id="siteNav" aria-label="Main Navigation">
+                <ul class="nav-links">
+                    <li class="nav-item"><a href="index.html" class="nav-link active" aria-current="page">Home</a></li>
+                    <li class="nav-item"><a href="courses.html" class="nav-link">Courses</a></li>
+                    <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+                    <li class="nav-item"><a href="about.html" class="nav-link">About Academy</a></li>
+                </ul>
+                <div class="mobile-nav-cta">
+                    <button type="button" onclick="openApplyModal()" class="btn btn-primary w-full">Admission Enquiry</button>
+                </div>
             </nav>
 
             <div class="header-actions">
-                <button onclick="openApplyModal()" class="btn btn-primary cursor-pointer">Enquiry</button>
+                <button type="button" onclick="openApplyModal()" class="btn btn-primary btn-nav-cta cursor-pointer">Admission Enquiry</button>
             </div>
 
-            <button class="mobile-menu-btn" id="mobileMenuBtn">
-                <i data-lucide="menu"></i>
+            <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="siteNav">
+                <span class="menu-icon-open"><i data-lucide="menu"></i></span>
+                <span class="menu-icon-close"><i data-lucide="x"></i></span>
             </button>
         </div>
     </header>
 
+    <main id="main-content">
     <!-- Hero Section -->
     <section class="hero">
         <div class="container">
             <div class="hero-content">
-                <h1>Hyderganj's <br><span class="text-primary">Trusted Computer Academy</span></h1>
-                <p style="color: #6B7280;">Learn job-ready computer skills with practical training in ADCA, Tally Prime, Web Development, Python Programming and Digital Skills under experienced faculty guidance.</p>
+                <p class="hero-eyebrow">Hyderganj's Trusted Computer Academy</p>
+                <h1 class="hero-title">Build Your Digital Skills. <br><span>Shape Your Future.</span></h1>
+                <p class="hero-description">Learn job-oriented computer skills with practical training in ADCA, O Level, Tally Prime, Web Development, Graphic Designing and other professional courses.</p>
                 
                 <div class="hero-buttons">
-                    <a href="tel:8808800266" class="btn btn-primary"><i data-lucide="phone" class="mr-2 w-5 h-5 inline"></i> Call Us</a>
-                    <a href="https://wa.me/918808800266?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20Sankalp%20Computer%20Academy%20%F0%9F%91%8B%0A%0A%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20%E0%A4%86%E0%A4%AA%E0%A4%95%E0%A5%87%20computer%20courses%20%E0%A4%94%E0%A4%B0%20admission%20%E0%A4%95%E0%A5%87%20%E0%A4%AC%E0%A4%BE%E0%A4%B0%E0%A5%87%20%E0%A4%AE%E0%A5%87%E0%A4%82%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%8F%E0%A5%A4%0A%0A%E0%A4%95%E0%A5%83%E0%A4%AA%E0%A4%AF%E0%A4%BE%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20courses%2C%20fees%20%E0%A4%94%E0%A4%B0%20admission%20process%20%E0%A4%95%E0%A5%80%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%A6%E0%A5%87%E0%A4%82%E0%A5%A4%0A%0A%E0%A4%A7%E0%A4%A8%E0%A5%8D%E0%A4%AF%E0%A4%B5%E0%A4%BE%E0%A4%A6%20%F0%9F%99%8F" target="_blank" class="btn btn-success"><i data-lucide="message-circle" class="mr-2 w-5 h-5 inline"></i> WhatsApp Now</a>
+                    <a href="courses.html" class="btn btn-primary btn-lg">
+                        Explore Courses <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                    </a>
+                    <a href="https://wa.me/918808800266?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20Sankalp%20Computer%20Academy%20%F0%9F%91%8B%0A%0A%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20%E0%A4%86%E0%A4%AA%E0%A4%95%E0%A5%87%20computer%20courses%20%E0%A4%94%E0%A4%B0%20admission%20%E0%A4%95%E0%A5%87%20%E0%A4%AC%E0%A4%BE%E0%A4%B0%E0%A5%87%20%E0%A4%AE%E0%A5%87%E0%A4%82%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%8F%E0%A5%A4%0A%0A%E0%A4%95%E0%A5%83%E0%A4%AA%E0%A4%AF%E0%A4%BE%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20courses%2C%20fees%20%E0%A4%94%E0%A4%B0%20admission%20process%20%E0%A4%95%E0%A5%80%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%A6%E0%A5%87%E0%A4%82%E0%A5%A4%0A%0A%E0%A4%A7%E0%A4%A8%E0%A5%8D%E0%A4%AF%E0%A4%B5%E0%A4%BE%E0%A4%A6%20%F0%9F%99%8F" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-lg">
+                        <i data-lucide="message-circle" class="w-5 h-5"></i> WhatsApp Enquiry
+                    </a>
+                </div>
+
+                <div class="hero-trust" aria-label="Academy details">
+                    <span class="hero-trust-item">
+                        <i data-lucide="map-pin" class="w-4 h-4"></i> Hyderganj Market, Ayodhya
+                    </span>
+                    <span class="hero-trust-item">
+                        <i data-lucide="monitor" class="w-4 h-4"></i> 100% Practical Lab Training
+                    </span>
+                    <span class="hero-trust-item">
+                        <i data-lucide="award" class="w-4 h-4"></i> Recognized Certificates
+                    </span>
                 </div>
             </div>
             
             <div class="hero-image-wrapper">
-                <img src="assets/hero-instructor.jpg" alt="Sankalp Academy Classroom" class="hero-image rounded-xl shadow-2xl object-cover">
+                <div class="hero-media-frame">
+                    <picture>
+                        <source srcset="assets/hero-instructor.webp" type="image/webp">
+                        <img src="assets/hero-instructor.jpg" alt="Faculty teaching at Sankalp Computer Academy classroom in Hyderganj" width="819" height="1024" fetchpriority="high" decoding="async" class="hero-image">
+                    </picture>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- Learning Process -->
-    <section class="section-padding">
+    <!-- Our Learning Process -->
+    <section class="section-padding bg-white border-b border-gray-200">
         <div class="container">
-            <div class="text-center mb-12">
+            <div class="section-header text-center">
+                <p class="section-eyebrow">How You Learn</p>
                 <h2 class="section-title">Our Learning Process</h2>
-                <p class="section-subtitle">A simple path to mastering digital skills</p>
+                <p class="section-subtitle">A simple, structured path from fundamentals to job-ready practical skills.</p>
             </div>
             
             <div class="process-grid">
                 <div class="process-card">
-                    <div class="process-icon">1</div>
-                    <h3 class="font-bold text-lg mb-2 text-primary">Join Course</h3>
-                    <p class="text-sm text-secondary">Enroll in the course that matches your career goals.</p>
+                    <div class="process-step-head">
+                        <span class="process-step-num">01</span>
+                        <span class="process-step-label">Step 1</span>
+                    </div>
+                    <h3 class="process-title">Join Course</h3>
+                    <p class="process-desc">Enroll in the program that aligns with your learning goals and career plans.</p>
                 </div>
                 <div class="process-card">
-                    <div class="process-icon">2</div>
-                    <h3 class="font-bold text-lg mb-2 text-primary">Learn Practical</h3>
-                    <p class="text-sm text-secondary">Get hands-on training from our expert teachers.</p>
+                    <div class="process-step-head">
+                        <span class="process-step-num">02</span>
+                        <span class="process-step-label">Step 2</span>
+                    </div>
+                    <h3 class="process-title">Learn Practical</h3>
+                    <p class="process-desc">Practice daily in our computer lab with dedicated systems and faculty guidance.</p>
                 </div>
                 <div class="process-card">
-                    <div class="process-icon">3</div>
-                    <h3 class="font-bold text-lg mb-2 text-primary">Live Projects</h3>
-                    <p class="text-sm text-secondary">Apply your skills by working on real-world assignments.</p>
+                    <div class="process-step-head">
+                        <span class="process-step-num">03</span>
+                        <span class="process-step-label">Step 3</span>
+                    </div>
+                    <h3 class="process-title">Live Projects</h3>
+                    <p class="process-desc">Apply concepts directly through structured lab exercises and real-world assignments.</p>
                 </div>
                 <div class="process-card">
-                    <div class="process-icon">4</div>
-                    <h3 class="font-bold text-lg mb-2 text-primary">Get Certificate</h3>
-                    <p class="text-sm text-secondary">Earn your recognized certificate and boost your career.</p>
+                    <div class="process-step-head">
+                        <span class="process-step-num">04</span>
+                        <span class="process-step-label">Step 4</span>
+                    </div>
+                    <h3 class="process-title">Get Certificate</h3>
+                    <p class="process-desc">Complete assessments and receive a recognized certificate to support your career.</p>
                 </div>
             </div>
         </div>
     </section>
 
-        <!-- Popular Courses Section -->
+    <!-- Popular Courses Section -->
     <section id="courses" class="section-padding bg-background">
         <div class="container">
-            <div class="section-header text-center mb-12">
+            <div class="section-header text-center">
+                <p class="section-eyebrow">Featured Courses</p>
                 <h2 class="section-title">Popular Courses</h2>
-                <p class="section-subtitle">Explore our highly demanded job-oriented courses.</p>
+                <p class="section-subtitle">Explore our most demanded career-focused programs with practical lab training.</p>
             </div>
             
-            <div class="card-grid">
-                <!-- ADCA Plus -->
-                <div class="card flex flex-col h-full bg-white rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition">
-                    <div class="card-img-wrapper relative h-48 overflow-hidden rounded-t-xl">
-                        <span class="card-badge absolute top-3 left-3 bg-primary text-white text-xs font-bold px-2 py-1 rounded shadow-sm z-10">Advanced Professional Courses</span>
-                        <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="ADCA Plus - Advance Diploma in Computer Application Plus" class="w-full h-full object-cover">
-                    </div>
-                    <div class="card-content p-6 flex-grow flex flex-col">
-                        <h3 class="card-title text-[18px] font-semibold text-primary mb-2 font-heading">ADCA Plus</h3>
-                        <p class="card-desc text-[14px] text-secondary mb-4 flex-grow">An extensive 15-month program that combines basic computer operations, financial accounting, graphic designing, and full-stack web development.</p>
-                        <div class="bg-gray-50 rounded-lg p-3 mb-4 flex flex-wrap gap-x-4 gap-y-2">
-                            <span class="text-sm font-medium text-primary flex items-center">
-                                <i data-lucide="clock" class="w-4 h-4 mr-1"></i> 15 Months
-                            </span>
-                            <span class="text-sm font-medium text-primary flex items-center">
-                                <i data-lucide="award" class="w-4 h-4 mr-1"></i> Certificate Available
-                            </span>
-                        </div>
-                        <div class="flex items-center justify-between mt-auto pt-2">
-                            <a href="https://wa.me/918808800266?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20Sankalp%20Computer%20Academy%20%F0%9F%91%8B%0A%0A%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20%E0%A4%86%E0%A4%AA%E0%A4%95%E0%A5%87%20computer%20courses%20%E0%A4%94%E0%A4%B0%20admission%20%E0%A4%95%E0%A5%87%20%E0%A4%AC%E0%A4%BE%E0%A4%B0%E0%A5%87%20%E0%A4%AE%E0%A5%87%E0%A4%82%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%8F%E0%A5%A4%0A%0A%E0%A4%95%E0%A5%83%E0%A4%AA%E0%A4%AF%E0%A4%BE%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20courses%2C%20fees%20%E0%A4%94%E0%A4%B0%20admission%20process%20%E0%A4%95%E0%A5%80%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%A6%E0%A5%87%E0%A4%82%E0%A5%A4%0A%0A%E0%A4%A7%E0%A4%A8%E0%A5%8D%E0%A4%AF%E0%A4%B5%E0%A4%BE%E0%A4%A6%20%F0%9F%99%8F" target="_blank" class="text-sm font-medium text-success hover:underline flex items-center">
-                                <i data-lucide="message-circle" class="w-4 h-4 mr-1"></i> Enquire Now
-                            </a>
-                            <a href="course-details.html?id=adca-plus" class="btn bg-primary text-white hover:bg-primary-hover text-sm px-4 py-2 flex items-center rounded transition">
-                                View Details &rarr;
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- O-Level -->
-                <div class="card flex flex-col h-full bg-white rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition">
-                    <div class="card-img-wrapper relative h-48 overflow-hidden rounded-t-xl">
-                        <span class="card-badge absolute top-3 left-3 bg-primary text-white text-xs font-bold px-2 py-1 rounded shadow-sm z-10">Advanced Professional Courses</span>
-                        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="O-Level (NIELIT)" class="w-full h-full object-cover">
-                    </div>
-                    <div class="card-content p-6 flex-grow flex flex-col">
-                        <h3 class="card-title text-[18px] font-semibold text-primary mb-2 font-heading">O-Level</h3>
-                        <p class="card-desc text-[14px] text-secondary mb-4 flex-grow">NIELIT O-Level certification is a highly reputed program for a successful career in Information Technology.</p>
-                        <div class="bg-gray-50 rounded-lg p-3 mb-4 flex flex-wrap gap-x-4 gap-y-2">
-                            <span class="text-sm font-medium text-primary flex items-center">
-                                <i data-lucide="clock" class="w-4 h-4 mr-1"></i> 1 Year
-                            </span>
-                            <span class="text-sm font-medium text-primary flex items-center">
-                                <i data-lucide="award" class="w-4 h-4 mr-1"></i> Certificate Available
-                            </span>
-                        </div>
-                        <div class="flex items-center justify-between mt-auto pt-2">
-                            <a href="https://wa.me/918808800266?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20Sankalp%20Computer%20Academy%20%F0%9F%91%8B%0A%0A%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20%E0%A4%86%E0%A4%AA%E0%A4%95%E0%A5%87%20computer%20courses%20%E0%A4%94%E0%A4%B0%20admission%20%E0%A4%95%E0%A5%87%20%E0%A4%AC%E0%A4%BE%E0%A4%B0%E0%A5%87%20%E0%A4%AE%E0%A5%87%E0%A4%82%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%8F%E0%A5%A4%0A%0A%E0%A4%95%E0%A5%83%E0%A4%AA%E0%A4%AF%E0%A4%BE%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20courses%2C%20fees%20%E0%A4%94%E0%A4%B0%20admission%20process%20%E0%A4%95%E0%A5%80%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%A6%E0%A5%87%E0%A4%82%E0%A5%A4%0A%0A%E0%A4%A7%E0%A4%A8%E0%A5%8D%E0%A4%AF%E0%A4%B5%E0%A4%BE%E0%A4%A6%20%F0%9F%99%8F" target="_blank" class="text-sm font-medium text-success hover:underline flex items-center">
-                                <i data-lucide="message-circle" class="w-4 h-4 mr-1"></i> Enquire Now
-                            </a>
-                            <a href="course-details.html?id=o-level" class="btn bg-primary text-white hover:bg-primary-hover text-sm px-4 py-2 flex items-center rounded transition">
-                                View Details &rarr;
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Video Editing -->
-                <div class="card flex flex-col h-full bg-white rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition">
-                    <div class="card-img-wrapper relative h-48 overflow-hidden rounded-t-xl">
-                        <span class="card-badge absolute top-3 left-3 bg-primary text-white text-xs font-bold px-2 py-1 rounded shadow-sm z-10">Design & Multimedia</span>
-                        <img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Video Editing - Basic" class="w-full h-full object-cover">
-                    </div>
-                    <div class="card-content p-6 flex-grow flex flex-col">
-                        <h3 class="card-title text-[18px] font-semibold text-primary mb-2 font-heading">Video Editing (Basic)</h3>
-                        <p class="card-desc text-[14px] text-secondary mb-4 flex-grow">A foundational course for editing videos, adding transitions, and managing tracks using Filmora X.</p>
-                        <div class="bg-gray-50 rounded-lg p-3 mb-4 flex flex-wrap gap-x-4 gap-y-2">
-                            <span class="text-sm font-medium text-primary flex items-center">
-                                <i data-lucide="clock" class="w-4 h-4 mr-1"></i> 06 Months
-                            </span>
-                            <span class="text-sm font-medium text-primary flex items-center">
-                                <i data-lucide="award" class="w-4 h-4 mr-1"></i> Certificate Available
-                            </span>
-                        </div>
-                        <div class="flex items-center justify-between mt-auto pt-2">
-                            <a href="https://wa.me/918808800266?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20Sankalp%20Computer%20Academy%20%F0%9F%91%8B%0A%0A%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20%E0%A4%86%E0%A4%AA%E0%A4%95%E0%A5%87%20computer%20courses%20%E0%A4%94%E0%A4%B0%20admission%20%E0%A4%95%E0%A5%87%20%E0%A4%AC%E0%A4%BE%E0%A4%B0%E0%A5%87%20%E0%A4%AE%E0%A5%87%E0%A4%82%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%8F%E0%A5%A4%0A%0A%E0%A4%95%E0%A5%83%E0%A4%AA%E0%A4%AF%E0%A4%BE%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20courses%2C%20fees%20%E0%A4%94%E0%A4%B0%20admission%20process%20%E0%A4%95%E0%A5%80%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%A6%E0%A5%87%E0%A4%82%E0%A5%A4%0A%0A%E0%A4%A7%E0%A4%A8%E0%A5%8D%E0%A4%AF%E0%A4%B5%E0%A4%BE%E0%A4%A6%20%F0%9F%99%8F" target="_blank" class="text-sm font-medium text-success hover:underline flex items-center">
-                                <i data-lucide="message-circle" class="w-4 h-4 mr-1"></i> Enquire Now
-                            </a>
-                            <a href="course-details.html?id=video-editing-basic" class="btn bg-primary text-white hover:bg-primary-hover text-sm px-4 py-2 flex items-center rounded transition">
-                                View Details &rarr;
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Tally Prime -->
-                <div class="card flex flex-col h-full bg-white rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition">
-                    <div class="card-img-wrapper relative h-48 overflow-hidden rounded-t-xl">
-                        <span class="card-badge absolute top-3 left-3 bg-primary text-white text-xs font-bold px-2 py-1 rounded shadow-sm z-10">Accounting & Office</span>
-                        <img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Tally Prime - Digital Accounting" class="w-full h-full object-cover">
-                    </div>
-                    <div class="card-content p-6 flex-grow flex flex-col">
-                        <h3 class="card-title text-[18px] font-semibold text-primary mb-2 font-heading">Tally Prime</h3>
-                        <p class="card-desc text-[14px] text-secondary mb-4 flex-grow">Master digital accounting, inventory management, taxation, and payroll with the industry-standard software, Tally Prime.</p>
-                        <div class="bg-gray-50 rounded-lg p-3 mb-4 flex flex-wrap gap-x-4 gap-y-2">
-                            <span class="text-sm font-medium text-primary flex items-center">
-                                <i data-lucide="clock" class="w-4 h-4 mr-1"></i> 03 Months
-                            </span>
-                            <span class="text-sm font-medium text-primary flex items-center">
-                                <i data-lucide="award" class="w-4 h-4 mr-1"></i> Certificate Available
-                            </span>
-                        </div>
-                        <div class="flex items-center justify-between mt-auto pt-2">
-                            <a href="https://wa.me/918808800266?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20Sankalp%20Computer%20Academy%20%F0%9F%91%8B%0A%0A%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20%E0%A4%86%E0%A4%AA%E0%A4%95%E0%A5%87%20computer%20courses%20%E0%A4%94%E0%A4%B0%20admission%20%E0%A4%95%E0%A5%87%20%E0%A4%AC%E0%A4%BE%E0%A4%B0%E0%A5%87%20%E0%A4%AE%E0%A5%87%E0%A4%82%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%8F%E0%A5%A4%0A%0A%E0%A4%95%E0%A5%83%E0%A4%AA%E0%A4%AF%E0%A4%BE%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20courses%2C%20fees%20%E0%A4%94%E0%A4%B0%20admission%20process%20%E0%A4%95%E0%A5%80%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%A6%E0%A5%87%E0%A4%82%E0%A5%A4%0A%0A%E0%A4%A7%E0%A4%A8%E0%A5%8D%E0%A4%AF%E0%A4%B5%E0%A4%BE%E0%A4%A6%20%F0%9F%99%8F" target="_blank" class="text-sm font-medium text-success hover:underline flex items-center">
-                                <i data-lucide="message-circle" class="w-4 h-4 mr-1"></i> Enquire Now
-                            </a>
-                            <a href="course-details.html?id=tally-prime" class="btn bg-primary text-white hover:bg-primary-hover text-sm px-4 py-2 flex items-center rounded transition">
-                                View Details &rarr;
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- CCC -->
-                <div class="card flex flex-col h-full bg-white rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition">
-                    <div class="card-img-wrapper relative h-48 overflow-hidden rounded-t-xl">
-                        <span class="card-badge absolute top-3 left-3 bg-primary text-white text-xs font-bold px-2 py-1 rounded shadow-sm z-10">Computer Fundamentals</span>
-                        <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="CCC - Course on Computer Concepts" class="w-full h-full object-cover">
-                    </div>
-                    <div class="card-content p-6 flex-grow flex flex-col">
-                        <h3 class="card-title text-[18px] font-semibold text-primary mb-2 font-heading">CCC</h3>
-                        <p class="card-desc text-[14px] text-secondary mb-4 flex-grow">Government recognized basic IT literacy program for foundational computer skills required for many government jobs.</p>
-                        <div class="bg-gray-50 rounded-lg p-3 mb-4 flex flex-wrap gap-x-4 gap-y-2">
-                            <span class="text-sm font-medium text-primary flex items-center">
-                                <i data-lucide="clock" class="w-4 h-4 mr-1"></i> 03 Months
-                            </span>
-                            <span class="text-sm font-medium text-primary flex items-center">
-                                <i data-lucide="award" class="w-4 h-4 mr-1"></i> Certificate Available
-                            </span>
-                        </div>
-                        <div class="flex items-center justify-between mt-auto pt-2">
-                            <a href="https://wa.me/918808800266?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20Sankalp%20Computer%20Academy%20%F0%9F%91%8B%0A%0A%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20%E0%A4%86%E0%A4%AA%E0%A4%95%E0%A5%87%20computer%20courses%20%E0%A4%94%E0%A4%B0%20admission%20%E0%A4%95%E0%A5%87%20%E0%A4%AC%E0%A4%BE%E0%A4%B0%E0%A5%87%20%E0%A4%AE%E0%A5%87%E0%A4%82%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%8F%E0%A5%A4%0A%0A%E0%A4%95%E0%A5%83%E0%A4%AA%E0%A4%AF%E0%A4%BE%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20courses%2C%20fees%20%E0%A4%94%E0%A4%B0%20admission%20process%20%E0%A4%95%E0%A5%80%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%A6%E0%A5%87%E0%A4%82%E0%A5%A4%0A%0A%E0%A4%A7%E0%A4%A8%E0%A5%8D%E0%A4%AF%E0%A4%B5%E0%A4%BE%E0%A4%A6%20%F0%9F%99%8F" target="_blank" class="text-sm font-medium text-success hover:underline flex items-center">
-                                <i data-lucide="message-circle" class="w-4 h-4 mr-1"></i> Enquire Now
-                            </a>
-                            <a href="course-details.html?id=ccc" class="btn bg-primary text-white hover:bg-primary-hover text-sm px-4 py-2 flex items-center rounded transition">
-                                View Details &rarr;
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Graphic Designing -->
-                <div class="card flex flex-col h-full bg-white rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition">
-                    <div class="card-img-wrapper relative h-48 overflow-hidden rounded-t-xl">
-                        <span class="card-badge absolute top-3 left-3 bg-primary text-white text-xs font-bold px-2 py-1 rounded shadow-sm z-10">Design & Multimedia</span>
-                        <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Graphic Designing - Creativity" class="w-full h-full object-cover">
-                    </div>
-                    <div class="card-content p-6 flex-grow flex flex-col">
-                        <h3 class="card-title text-[18px] font-semibold text-primary mb-2 font-heading">Graphic Designing</h3>
-                        <p class="card-desc text-[14px] text-secondary mb-4 flex-grow">Comprehensive graphic design training using industry-standard tools for UI/UX, branding, and print.</p>
-                        <div class="bg-gray-50 rounded-lg p-3 mb-4 flex flex-wrap gap-x-4 gap-y-2">
-                            <span class="text-sm font-medium text-primary flex items-center">
-                                <i data-lucide="clock" class="w-4 h-4 mr-1"></i> 06 Months
-                            </span>
-                            <span class="text-sm font-medium text-primary flex items-center">
-                                <i data-lucide="award" class="w-4 h-4 mr-1"></i> Certificate Available
-                            </span>
-                        </div>
-                        <div class="flex items-center justify-between mt-auto pt-2">
-                            <a href="https://wa.me/918808800266?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20Sankalp%20Computer%20Academy%20%F0%9F%91%8B%0A%0A%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20%E0%A4%86%E0%A4%AA%E0%A4%95%E0%A5%87%20computer%20courses%20%E0%A4%94%E0%A4%B0%20admission%20%E0%A4%95%E0%A5%87%20%E0%A4%AC%E0%A4%BE%E0%A4%B0%E0%A5%87%20%E0%A4%AE%E0%A5%87%E0%A4%82%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%8F%E0%A5%A4%0A%0A%E0%A4%95%E0%A5%83%E0%A4%AA%E0%A4%AF%E0%A4%BE%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20courses%2C%20fees%20%E0%A4%94%E0%A4%B0%20admission%20process%20%E0%A4%95%E0%A5%80%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%A6%E0%A5%87%E0%A4%82%E0%A5%A4%0A%0A%E0%A4%A7%E0%A4%A8%E0%A5%8D%E0%A4%AF%E0%A4%B5%E0%A4%BE%E0%A4%A6%20%F0%9F%99%8F" target="_blank" class="text-sm font-medium text-success hover:underline flex items-center">
-                                <i data-lucide="message-circle" class="w-4 h-4 mr-1"></i> Enquire Now
-                            </a>
-                            <a href="course-details.html?id=graphic-designing" class="btn bg-primary text-white hover:bg-primary-hover text-sm px-4 py-2 flex items-center rounded transition">
-                                View Details &rarr;
-                            </a>
-                        </div>
-                    </div>
-                </div>
+            <div id="popularCoursesGrid" class="popular-courses-grid">
+                <!-- Rendered dynamically from coursesData via AcademyCourseCards -->
             </div>
             
-            <div class="text-center" style="margin-top: 2rem;">
-                <a href="courses.html" class="btn bg-primary text-white hover:bg-primary-hover inline-flex items-center px-8 py-3 text-lg font-bold rounded shadow-md transition">Explore All Courses &rarr;</a>
+            <div class="section-cta text-center">
+                <a href="courses.html" class="btn btn-outline btn-lg">
+                    Explore All Courses <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                </a>
             </div>
         </div>
     </section>
 
     <!-- Why Choose Sankalp Academy -->
-    <section class="section-padding">
+    <section class="section-padding bg-white border-t border-b border-gray-200">
         <div class="container">
-            <div class="text-center mb-12">
+            <div class="section-header text-center">
+                <p class="section-eyebrow">Our Approach</p>
                 <h2 class="section-title">Why Choose Sankalp Academy?</h2>
-                <p class="section-subtitle">The preferred choice for computer education in Hyderganj</p>
+                <p class="section-subtitle">Practical computer training built around real skills and personal faculty support in Hyderganj.</p>
             </div>
             
             <div class="features-grid">
-                <div class="feature-card text-center p-6 border border-gray-100 rounded-lg shadow-sm hover:shadow-md transition bg-white">
-                    <div class="w-16 h-16 mx-auto bg-blue-50 text-primary rounded-full flex items-center justify-center mb-4">
-                        <i data-lucide="monitor-play" class="w-8 h-8"></i>
+                <div class="feature-card">
+                    <div class="feature-icon-box">
+                        <i data-lucide="monitor" class="w-6 h-6"></i>
                     </div>
-                    <h3 class="font-bold text-lg mb-2 text-primary">Practical Training</h3>
-                    <p class="text-sm text-secondary">Daily computer lab practice with dedicated systems for every student.</p>
+                    <h3 class="feature-title">Practical Computer Training</h3>
+                    <p class="feature-desc">Daily hands-on computer lab sessions with dedicated systems for every learner.</p>
                 </div>
-                <div class="feature-card text-center p-6 border border-gray-100 rounded-lg shadow-sm hover:shadow-md transition bg-white">
-                    <div class="w-16 h-16 mx-auto bg-green-50 text-secondary rounded-full flex items-center justify-center mb-4">
-                        <i data-lucide="users" class="w-8 h-8"></i>
+                <div class="feature-card">
+                    <div class="feature-icon-box">
+                        <i data-lucide="users" class="w-6 h-6"></i>
                     </div>
-                    <h3 class="font-bold text-lg mb-2 text-primary">Experienced Faculty</h3>
-                    <p class="text-sm text-secondary">Learn from expert teachers who provide personal guidance and support.</p>
+                    <h3 class="feature-title">Experienced Faculty</h3>
+                    <p class="feature-desc">Learn directly from dedicated instructors who provide clear explanations and personal support.</p>
                 </div>
-                <div class="feature-card text-center p-6 border border-gray-100 rounded-lg shadow-sm hover:shadow-md transition bg-white">
-                    <div class="w-16 h-16 mx-auto bg-orange-50 text-accent rounded-full flex items-center justify-center mb-4">
-                        <i data-lucide="wallet" class="w-8 h-8"></i>
+                <div class="feature-card">
+                    <div class="feature-icon-box">
+                        <i data-lucide="wallet" class="w-6 h-6"></i>
                     </div>
-                    <h3 class="font-bold text-lg mb-2 text-primary">Affordable Courses</h3>
-                    <p class="text-sm text-secondary">High-quality computer education at fees that fit your budget.</p>
+                    <h3 class="feature-title">Affordable Courses</h3>
+                    <p class="feature-desc">Transparent, student-friendly course fees with flexible installment options on long-term programs.</p>
                 </div>
-                <div class="feature-card text-center p-6 border border-gray-100 rounded-lg shadow-sm hover:shadow-md transition bg-white">
-                    <div class="w-16 h-16 mx-auto bg-purple-50 text-purple-600 rounded-full flex items-center justify-center mb-4">
-                        <i data-lucide="briefcase" class="w-8 h-8"></i>
+                <div class="feature-card">
+                    <div class="feature-icon-box">
+                        <i data-lucide="briefcase" class="w-6 h-6"></i>
                     </div>
-                    <h3 class="font-bold text-lg mb-2 text-primary">Career Support</h3>
-                    <p class="text-sm text-secondary">Skill development and guidance to help you land the right job.</p>
+                    <h3 class="feature-title">Career &amp; Skill Guidance</h3>
+                    <p class="feature-desc">Practical project assignments and guidance to help you build confidence for workplace roles.</p>
                 </div>
             </div>
         </div>
@@ -327,249 +211,524 @@
     <!-- Academy Gallery -->
     <section id="gallery" class="section-padding bg-background">
         <div class="container">
-            <div class="text-center mb-12">
+            <div class="section-header text-center">
+                <p class="section-eyebrow">Campus &amp; Learning Environment</p>
                 <h2 class="section-title">Academy Gallery</h2>
-                <p class="section-subtitle">Take a look inside our classrooms and computer lab</p>
+                <p class="section-subtitle">Take a look inside our classrooms, computer lab, and student activities.</p>
             </div>
             
-            <div class="gallery-grid grid grid-cols-2 md:grid-cols-4 gap-4 mt-8">
-                <div class="gallery-item group overflow-hidden rounded-lg">
-                    <img src="https://images.unsplash.com/photo-1516321497487-e288fb19713f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Computer Lab" class="shadow-sm w-full h-48 object-cover transition duration-500 group-hover:scale-110">
-                    <p class="text-center mt-2 font-medium text-primary mb-2">Computer Lab</p>
-                </div>
-                <div class="gallery-item group overflow-hidden rounded-lg">
-                    <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Classroom" class="shadow-sm w-full h-48 object-cover transition duration-500 group-hover:scale-110">
-                    <p class="text-center mt-2 font-medium text-primary mb-2">Classroom</p>
-                </div>
-                <div class="gallery-item group overflow-hidden rounded-lg">
-                    <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Students Practice" class="shadow-sm w-full h-48 object-cover transition duration-500 group-hover:scale-110">
-                    <p class="text-center mt-2 font-medium text-primary mb-2">Students Practicing</p>
-                </div>
-                <div class="gallery-item group overflow-hidden rounded-lg">
-                    <img src="assets/cert1.png" alt="Certificate Distribution" class="shadow-sm w-full h-48 object-cover transition duration-500 group-hover:scale-110">
-                    <p class="text-center mt-2 font-medium text-primary mb-2">Certificates</p>
-                </div>
+            <div class="gallery-grid">
+                <button type="button" class="gallery-card" data-lightbox-src="https://images.unsplash.com/photo-1516321497487-e288fb19713f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" data-lightbox-caption="Computer Lab — Hands-on Lab Training">
+                    <div class="gallery-card-media">
+                        <img src="https://images.unsplash.com/photo-1516321497487-e288fb19713f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Computer Lab at Sankalp Computer Academy" width="800" height="600" loading="lazy" decoding="async">
+                    </div>
+                    <div class="gallery-card-caption">
+                        <span class="gallery-card-title">Computer Lab</span>
+                        <span class="gallery-card-hint"><i data-lucide="maximize-2" class="w-4 h-4"></i></span>
+                    </div>
+                </button>
+
+                <button type="button" class="gallery-card" data-lightbox-src="https://images.unsplash.com/photo-1509062522246-3755977927d7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" data-lightbox-caption="Classroom — Guided Theory & Practical Sessions">
+                    <div class="gallery-card-media">
+                        <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Classroom at Sankalp Computer Academy" width="800" height="600" loading="lazy" decoding="async">
+                    </div>
+                    <div class="gallery-card-caption">
+                        <span class="gallery-card-title">Classroom</span>
+                        <span class="gallery-card-hint"><i data-lucide="maximize-2" class="w-4 h-4"></i></span>
+                    </div>
+                </button>
+
+                <button type="button" class="gallery-card" data-lightbox-src="https://images.unsplash.com/photo-1531482615713-2afd69097998?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" data-lightbox-caption="Students Practicing — Daily Practical Exercises">
+                    <div class="gallery-card-media">
+                        <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Students practicing computer skills" width="800" height="600" loading="lazy" decoding="async">
+                    </div>
+                    <div class="gallery-card-caption">
+                        <span class="gallery-card-title">Students Practicing</span>
+                        <span class="gallery-card-hint"><i data-lucide="maximize-2" class="w-4 h-4"></i></span>
+                    </div>
+                </button>
+
+                <button type="button" class="gallery-card" data-lightbox-src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" data-lightbox-caption="Certificates — Course Completion & Recognition">
+                    <div class="gallery-card-media">
+                        <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Students celebrating certificate completion" width="800" height="600" loading="lazy" decoding="async">
+                    </div>
+                    <div class="gallery-card-caption">
+                        <span class="gallery-card-title">Certificates</span>
+                        <span class="gallery-card-hint"><i data-lucide="maximize-2" class="w-4 h-4"></i></span>
+                    </div>
+                </button>
+            </div>
+
+            <div class="section-cta text-center">
+                <a href="about.html#gallery" class="btn btn-outline">
+                    View Full Gallery <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
             </div>
         </div>
     </section>
 
-    <!-- Student Reviews -->
-    <section id="reviews" class="section-padding">
+    <!-- Gallery Lightbox Modal -->
+    <div id="galleryLightbox" class="gallery-lightbox" role="dialog" aria-modal="true" aria-labelledby="galleryLightboxCaption">
+        <div class="gallery-lightbox-dialog">
+            <div class="gallery-lightbox-media">
+                <img id="galleryLightboxImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="">
+            </div>
+            <div class="gallery-lightbox-bar">
+                <p id="galleryLightboxCaption" class="gallery-lightbox-caption"></p>
+                <button type="button" id="galleryLightboxClose" class="gallery-lightbox-close" aria-label="Close image preview">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Student Testimonials -->
+    <section id="reviews" class="section-padding bg-white border-t border-b border-gray-200">
         <div class="container">
-            <div class="text-center mb-12">
+            <div class="section-header text-center">
+                <p class="section-eyebrow">Student Feedback</p>
                 <h2 class="section-title">What Our Students Say</h2>
-                <p class="section-subtitle">Real reviews from successful Sankalp Academy students</p>
+                <p class="section-subtitle">Reviews shared by students trained at Sankalp Computer Academy.</p>
             </div>
             
             <div class="reviews-grid">
                 <!-- Review 1 -->
-                <div class="review-card p-6 border border-gray-100 rounded-lg shadow-sm bg-white">
-                    <div class="flex items-center mb-4">
-                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" alt="Student" class="w-12 h-12 rounded-full mr-4 object-cover">
+                <article class="review-card">
+                    <i data-lucide="quote" class="w-7 h-7 review-quote-icon" aria-hidden="true"></i>
+                    <p class="review-text">"The teachers here are very supportive. The practical training in the lab helped me understand everything perfectly. Best academy in Hyderganj!"</p>
+                    <div class="review-author">
+                        <span class="review-avatar" aria-hidden="true">RV</span>
                         <div>
-                            <h4 class="font-bold text-primary">Rahul Verma</h4>
-                            <p class="text-xs text-secondary">ADCA Plus Student</p>
-                        </div>
-                        <div class="ml-auto text-yellow-400 flex">
-                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
-                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
-                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
-                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
-                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <h3 class="review-name">Rahul Verma</h3>
+                            <p class="review-course">ADCA Plus Student</p>
                         </div>
                     </div>
-                    <p class="text-sm text-secondary italic">"The teachers here are very supportive. The practical training in the lab helped me understand everything perfectly. Best academy in Hyderganj!"</p>
-                </div>
+                </article>
 
                 <!-- Review 2 -->
-                <div class="review-card p-6 border border-gray-100 rounded-lg shadow-sm bg-white">
-                    <div class="flex items-center mb-4">
-                        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" alt="Student" class="w-12 h-12 rounded-full mr-4 object-cover">
+                <article class="review-card">
+                    <i data-lucide="quote" class="w-7 h-7 review-quote-icon" aria-hidden="true"></i>
+                    <p class="review-text">"I joined for Tally and GST training. The faculty explained complex topics simply. Now I am confident in handling accounting work."</p>
+                    <div class="review-author">
+                        <span class="review-avatar" aria-hidden="true">NS</span>
                         <div>
-                            <h4 class="font-bold text-primary">Neha Singh</h4>
-                            <p class="text-xs text-secondary">Tally Prime Student</p>
-                        </div>
-                        <div class="ml-auto text-yellow-400 flex">
-                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
-                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
-                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
-                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
-                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <h3 class="review-name">Neha Singh</h3>
+                            <p class="review-course">Tally Prime Student</p>
                         </div>
                     </div>
-                    <p class="text-sm text-secondary italic">"I joined for Tally and GST training. The faculty explained complex topics simply. Now I am confident in handling accounting work."</p>
-                </div>
+                </article>
             </div>
         </div>
     </section>
 
-    <!-- Admission CTA Section -->
-    <section class="admission-cta bg-primary text-white py-12 text-center">
+    <!-- Admission CTA Banner -->
+    <section class="admission-cta">
         <div class="container">
-            <h2 class="text-3xl font-bold mb-4 font-heading">2026 Admission Open</h2>
-            <p class="text-lg mb-8 max-w-2xl mx-auto text-blue-100">Join Sankalp Academy today and build your digital skills for a brighter future. Limited seats available in new batches.</p>
-            <div class="flex flex-col sm:flex-row justify-center gap-4">
-                <button onclick="openApplyModal()" class="btn bg-white text-primary hover:bg-gray-100 cursor-pointer">Enquiry</button>
-                <a href="tel:8808800266" class="btn bg-transparent border-2 border-white text-white hover:bg-white hover:text-primary"><i data-lucide="phone" class="w-4 h-4 inline mr-2"></i> Call Now</a>
+            <div class="admission-cta-inner">
+                <h2 class="admission-cta-title">Admissions Open 2027</h2>
+                <p class="admission-cta-desc">Join Sankalp Computer Academy today and build your digital skills for a brighter future.</p>
+                <div class="admission-cta-actions">
+                    <button type="button" onclick="openApplyModal()" class="btn btn-cta-light btn-lg">
+                        Enquire Now <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                    </button>
+                    <a href="tel:8808800266" class="btn btn-cta-outline btn-lg">
+                        <i data-lucide="phone" class="w-5 h-5"></i> Call Now
+                    </a>
+                </div>
             </div>
         </div>
     </section>
 
     <!-- Local SEO Content Section -->
-    <section class="section-padding bg-background border-t border-gray-200">
+    <section class="section-padding bg-background border-b border-gray-200">
         <div class="container text-center max-w-4xl mx-auto">
-            <h2 class="text-2xl font-bold text-primary mb-4 font-heading">Leading Computer Education in Hyderganj</h2>
-            <p class="text-sm text-secondary mb-4">Sankalp Academy is a premier offline computer training institute located in the heart of Hyderganj. We specialize in providing high-quality, practical computer education to school students, college graduates, and working professionals in our local area.</p>
-            <p class="text-sm text-secondary">With state-of-the-art computer labs, experienced local faculty, and career-oriented courses like ADCA, Tally Prime, Web Development, and Python, we are committed to making Hyderganj digitally literate and job-ready.</p>
+            <h2 class="text-2xl font-bold mb-4 font-heading">Leading Computer Education in Hyderganj</h2>
+            <p class="text-base text-secondary mb-4 leading-relaxed">Sankalp Computer Academy is an offline computer training institute located in Hyderganj, Ayodhya, Uttar Pradesh. We focus on providing practical computer education to school students, college graduates, and working professionals in our local area.</p>
+            <p class="text-base text-secondary leading-relaxed">With structured computer lab sessions, experienced local faculty, and career-oriented programs like ADCA Plus, O-Level, Tally Prime, Web Development, and Python, we help learners build confident, job-ready digital skills.</p>
         </div>
     </section>
 
-    <!-- Contact & Enquiry Form -->
-    <section id="contact" class="enquiry-section py-16 bg-white border-t border-gray-100">
+    <!-- Contact & Quick Admission Enquiry -->
+    <section id="contact" class="section-padding bg-white">
         <div class="container">
-            <div class="enquiry-container grid md:grid-cols-2 gap-12 max-w-5xl mx-auto items-center">
+            <div class="enquiry-container max-w-5xl mx-auto">
                 <div class="enquiry-content">
-                    <h2 class="text-3xl font-bold text-primary mb-4 font-heading">Take the First Step</h2>
-                    <p class="text-secondary mb-6">Fill out the form to enquire about our courses, fees, and batch timings. Our team will contact you shortly.</p>
+                    <p class="section-eyebrow">Contact &amp; Enquiry</p>
+                    <h2 class="enquiry-content-title">Take the First Step</h2>
+                    <p class="enquiry-content-desc">Have questions about courses, fees, or new batch timings? Reach out directly or send a quick enquiry on WhatsApp and our team will respond promptly.</p>
                     
-                    <div class="contact-info space-y-4 mt-8">
-                        <div class="flex items-center">
-                            <div class="w-10 h-10 bg-blue-50 text-primary rounded-full flex items-center justify-center mr-4">
+                    <div class="contact-info-list">
+                        <div class="contact-info-item">
+                            <div class="contact-info-icon">
                                 <i data-lucide="map-pin" class="w-5 h-5"></i>
                             </div>
                             <div>
-                                <p class="font-bold text-primary">Visit Academy</p>
-                                <p class="text-sm text-secondary">Hyderganj (Local Address Here)</p>
+                                <p class="contact-info-label">Academy Address</p>
+                                <p class="contact-info-value">Hyderganj Market, Ayodhya, Uttar Pradesh</p>
                             </div>
                         </div>
-                        <div class="flex items-center">
-                            <div class="w-10 h-10 bg-green-50 text-secondary rounded-full flex items-center justify-center mr-4">
+
+                        <div class="contact-info-item">
+                            <div class="contact-info-icon">
                                 <i data-lucide="phone" class="w-5 h-5"></i>
                             </div>
                             <div>
-                                <p class="font-bold text-primary">Call Us</p>
-                                <p class="text-sm text-secondary"><a href="tel:8808800266">+91 8808800266</a></p>
+                                <p class="contact-info-label">Phone &amp; WhatsApp</p>
+                                <p class="contact-info-value"><a href="tel:8808800266">+91 8808800266</a></p>
+                            </div>
+                        </div>
+
+                        <div class="contact-info-item">
+                            <div class="contact-info-icon">
+                                <i data-lucide="mail" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <p class="contact-info-label">Email Address</p>
+                                <p class="contact-info-value"><a href="mailto:sankalpacademy.in@gmail.com">sankalpacademy.in@gmail.com</a></p>
+                            </div>
+                        </div>
+
+                        <div class="contact-info-item">
+                            <div class="contact-info-icon">
+                                <i data-lucide="clock" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <p class="contact-info-label">Academy Timings</p>
+                                <p class="contact-info-value">Monday – Saturday, 8:00 AM – 8:00 PM (Closed Sundays)</p>
                             </div>
                         </div>
                     </div>
                 </div>
                 
-                <div class="enquiry-form-wrapper bg-background p-8 rounded-xl shadow-lg border border-gray-100">
-                    <h3 class="text-2xl font-bold text-primary mb-6 text-center font-heading">Quick Admission Enquiry</h3>
-                    <form id="whatsappEnquiryForm" class="space-y-4">
-                        <div class="form-group">
-                            <label for="enquiryName" class="block text-sm font-medium text-secondary mb-1">Student Name</label>
-                            <input type="text" id="enquiryName" class="form-control w-full p-3 border border-gray-300 rounded focus:ring-2 focus:ring-primary focus:border-primary outline-none" placeholder="Enter your name" required>
+                <div class="enquiry-form-wrapper">
+                    <h3 class="enquiry-form-title">Quick Admission Enquiry</h3>
+                    <p class="enquiry-form-subtitle">Fill in your details below to start an enquiry directly on WhatsApp.</p>
+
+                    <form id="whatsappEnquiryForm" class="enquiry-form" novalidate>
+                        <div id="enquiryFormFeedback" class="form-feedback" role="alert" aria-live="polite"></div>
+
+                        <div class="enquiry-field">
+                            <label for="enquiryName" class="enquiry-label">Student Name</label>
+                            <input type="text" id="enquiryName" class="enquiry-input" placeholder="Enter your full name" autocomplete="name" required>
+                            <span id="enquiryNameError" class="field-error"></span>
                         </div>
-                        <div class="form-group">
-                            <label for="enquiryPhone" class="block text-sm font-medium text-secondary mb-1">Mobile Number</label>
-                            <input type="tel" id="enquiryPhone" class="form-control w-full p-3 border border-gray-300 rounded focus:ring-2 focus:ring-primary focus:border-primary outline-none" placeholder="Enter your mobile number" required>
+
+                        <div class="enquiry-field">
+                            <label for="enquiryPhone" class="enquiry-label">Mobile Number</label>
+                            <input type="tel" id="enquiryPhone" class="enquiry-input" placeholder="10-digit mobile number" inputmode="numeric" maxlength="14" autocomplete="tel" required>
+                            <span id="enquiryPhoneError" class="field-error"></span>
                         </div>
-                        <div class="form-group">
-                            <label for="enquiryCourse" class="block text-sm font-medium text-secondary mb-1">Select Course</label>
-                            <select id="enquiryCourse" class="form-control w-full p-3 border border-gray-300 rounded focus:ring-2 focus:ring-primary focus:border-primary outline-none" required>
+
+                        <div class="enquiry-field">
+                            <label for="enquiryCourse" class="enquiry-label">Select Course</label>
+                            <select id="enquiryCourse" class="enquiry-input" required>
                                 <option value="" disabled selected>Select a course</option>
                                 <option value="ADCA Plus">ADCA Plus</option>
-                                <option value="Tally Prime + GST">Tally Prime + GST</option>
+                                <option value="ADCA">ADCA</option>
+                                <option value="DCA">DCA</option>
+                                <option value="O-Level (NIELIT)">O-Level (NIELIT)</option>
+                                <option value="CCC">CCC</option>
+                                <option value="Tally Prime">Tally Prime</option>
+                                <option value="ADFA">ADFA</option>
+                                <option value="DFA">DFA</option>
+                                <option value="Advance Excel">Advance Excel</option>
+                                <option value="Graphic Designing">Graphic Designing</option>
+                                <option value="Video Editing (Basic)">Video Editing (Basic)</option>
+                                <option value="Video Editing (Advance)">Video Editing (Advance)</option>
+                                <option value="DTP">DTP</option>
+                                <option value="Animation & Motion Graphics">Animation &amp; Motion Graphics</option>
                                 <option value="Web Development">Web Development</option>
+                                <option value="WordPress Website Development">WordPress Website Development</option>
                                 <option value="Python Programming">Python Programming</option>
-                                <option value="Digital Skills">Digital Skills</option>
-                                <option value="Other">Other / Unsure</option>
+                                <option value="Generative AI">Generative AI</option>
+                                <option value="Other / Not Sure">Other / Not Sure</option>
                             </select>
+                            <span id="enquiryCourseError" class="field-error"></span>
                         </div>
-                        <button type="submit" class="btn btn-success w-full mt-4 flex items-center justify-center font-bold">
-                            <i data-lucide="message-circle" class="mr-2"></i> Send WhatsApp Enquiry
+
+                        <button type="submit" class="btn btn-secondary btn-lg w-full mt-2">
+                            <i data-lucide="message-circle" class="w-5 h-5"></i> Send WhatsApp Enquiry
                         </button>
                     </form>
                 </div>
             </div>
         </div>
     </section>
+    </main>
 
-        <!-- Footer -->
-    <footer class="bg-gray-900 text-gray-300 py-12 border-t border-gray-800">
-        <div class="container max-w-6xl mx-auto">
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
-                <div class="col-span-1 md:col-span-1">
-                    <img src="assets/logo.png" alt="Sankalp Computer Academy Logo" class="h-12 w-auto mb-4">
-                    <p class="text-sm mb-4">Hyderganj ki Trusted Computer Academy. Providing practical, job-ready digital education.</p>
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="site-footer-grid">
+                <div>
+                    <a href="index.html" class="footer-brand-badge" aria-label="Sankalp Computer Academy Home">
+                        <picture>
+                            <source srcset="assets/logo.webp" type="image/webp">
+                            <img src="assets/logo.png" alt="Sankalp Computer Academy Logo" width="560" height="159" loading="lazy" decoding="async" class="footer-brand-logo">
+                        </picture>
+                    </a>
+                    <p class="footer-brand-desc">Sankalp Computer Academy in Hyderganj, Ayodhya provides 100% practical computer education and job-oriented skill training with dedicated lab support.</p>
+                    <div class="footer-social-list" aria-label="Direct contact and social channels">
+                        <a href="https://wa.me/918808800266?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20Sankalp%20Computer%20Academy%20%F0%9F%91%8B%0A%0A%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20%E0%A4%86%E0%A4%AA%E0%A4%95%E0%A5%87%20computer%20courses%20%E0%A4%94%E0%A4%B0%20admission%20%E0%A4%95%E0%A5%87%20%E0%A4%AC%E0%A4%BE%E0%A4%B0%E0%A5%87%20%E0%A4%AE%E0%A5%87%E0%A4%82%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%8F%E0%A5%A4" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Chat on WhatsApp">
+                            <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
+                        </a>
+                        <a href="tel:8808800266" class="footer-social-link" aria-label="Call Sankalp Computer Academy">
+                            <i data-lucide="phone" class="w-4 h-4"></i> Call
+                        </a>
+                        <a href="mailto:sankalpacademy.in@gmail.com" class="footer-social-link" aria-label="Email Sankalp Computer Academy">
+                            <i data-lucide="mail" class="w-4 h-4"></i> Email
+                        </a>
+                    </div>
                 </div>
                 
                 <div>
-                    <h4 class="text-white font-bold font-heading mb-4">Quick Links</h4>
-                    <ul class="space-y-2 text-sm">
-                        <li><a href="index.html" class="hover:text-white transition">Home</a></li>
-                        <li><a href="courses.html" class="hover:text-white transition">Courses</a></li>
-                        <li><a href="about.html" class="hover:text-white transition">About Academy</a></li>
-                        <li><a href="contact.html" class="hover:text-white transition">Contact Us</a></li>
+                    <h2 class="site-footer-title">Quick Links</h2>
+                    <ul class="site-footer-list">
+                        <li><a href="index.html" class="site-footer-link">Home</a></li>
+                        <li><a href="courses.html" class="site-footer-link">Courses</a></li>
+                        <li><a href="about.html" class="site-footer-link">About Academy</a></li>
+                        <li><a href="contact.html" class="site-footer-link">Contact Us</a></li>
+                        <li><a href="admission.html" class="site-footer-link">Online Admission</a></li>
+                        <li><a href="notebook.html" class="site-footer-link">Study Notebooks</a></li>
                     </ul>
                 </div>
                 
                 <div>
-                    <h4 class="text-white font-bold font-heading mb-4">Popular Courses</h4>
-                    <ul class="space-y-2 text-sm">
-                        <li><a href="course-details.html?id=adca-plus" class="hover:text-white transition">ADCA Plus</a></li>
-                        <li><a href="course-details.html?id=tally-prime" class="hover:text-white transition">Tally Prime</a></li>
-                        <li><a href="course-details.html?id=web-development" class="hover:text-white transition">Web Development</a></li>
-                        <li><a href="course-details.html?id=python" class="hover:text-white transition">Python Programming</a></li>
+                    <h2 class="site-footer-title">Popular Courses</h2>
+                    <ul class="site-footer-list">
+                        <li><a href="course-details.html?id=adca-plus" class="site-footer-link">ADCA Plus</a></li>
+                        <li><a href="course-details.html?id=o-level" class="site-footer-link">O-Level (NIELIT)</a></li>
+                        <li><a href="course-details.html?id=tally-prime" class="site-footer-link">Tally Prime</a></li>
+                        <li><a href="course-details.html?id=ccc" class="site-footer-link">CCC</a></li>
+                        <li><a href="course-details.html?id=web-development" class="site-footer-link">Web Development</a></li>
+                        <li><a href="course-details.html?id=graphic-designing" class="site-footer-link">Graphic Designing</a></li>
                     </ul>
                 </div>
                 
                 <div>
-                    <h4 class="text-white font-bold font-heading mb-4">Contact</h4>
-                    <ul class="space-y-2 text-sm">
-                        <li class="flex items-start"><i data-lucide="map-pin" class="w-4 h-4 mr-2 mt-1 flex-shrink-0"></i> Hyderganj, UP</li>
-                        <li class="flex items-center"><i data-lucide="phone" class="w-4 h-4 mr-2 flex-shrink-0"></i> <a href="tel:8808800266" class="hover:text-white">+91 8808800266</a></li>
-                        <li class="flex items-center"><i data-lucide="mail" class="w-4 h-4 mr-2 flex-shrink-0"></i> <a href="mailto:sankalpacademy.in@gmail.com" class="hover:text-white">sankalpacademy.in@gmail.com</a></li>
+                    <h2 class="site-footer-title">Contact Information</h2>
+                    <ul class="site-footer-contact">
+                        <li class="site-footer-contact-item">
+                            <i data-lucide="map-pin" class="w-4 h-4"></i>
+                            <span>Hyderganj Market, Ayodhya, Uttar Pradesh</span>
+                        </li>
+                        <li class="site-footer-contact-item">
+                            <i data-lucide="phone" class="w-4 h-4"></i>
+                            <a href="tel:8808800266">+91 8808800266</a>
+                        </li>
+                        <li class="site-footer-contact-item">
+                            <i data-lucide="mail" class="w-4 h-4"></i>
+                            <a href="mailto:sankalpacademy.in@gmail.com">sankalpacademy.in@gmail.com</a>
+                        </li>
+                        <li class="site-footer-contact-item">
+                            <i data-lucide="clock" class="w-4 h-4"></i>
+                            <span>Mon – Sat, 8:00 AM – 8:00 PM</span>
+                        </li>
                     </ul>
                 </div>
             </div>
             
-            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-sm">
+            <div class="site-footer-bottom">
                 <p>&copy; 2027 Sankalp Computer Academy. All Rights Reserved.</p>
+                <p>Hyderganj, Ayodhya, Uttar Pradesh</p>
             </div>
         </div>
     </footer>
 
     <!-- Floating WhatsApp Button -->
-    <a href="https://wa.me/918808800266?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20Sankalp%20Computer%20Academy%20%F0%9F%91%8B%0A%0A%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20%E0%A4%86%E0%A4%AA%E0%A4%95%E0%A5%87%20computer%20courses%20%E0%A4%94%E0%A4%B0%20admission%20%E0%A4%95%E0%A5%87%20%E0%A4%AC%E0%A4%BE%E0%A4%B0%E0%A5%87%20%E0%A4%AE%E0%A5%87%E0%A4%82%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%8F%E0%A5%A4%0A%0A%E0%A4%95%E0%A5%83%E0%A4%AA%E0%A4%AF%E0%A4%BE%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20courses%2C%20fees%20%E0%A4%94%E0%A4%B0%20admission%20process%20%E0%A4%95%E0%A5%80%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%A6%E0%A5%87%E0%A4%82%E0%A5%A4%0A%0A%E0%A4%A7%E0%A4%A8%E0%A5%8D%E0%A4%AF%E0%A4%B5%E0%A4%BE%E0%A4%A6%20%F0%9F%99%8F" target="_blank" class="fixed bottom-6 right-6 bg-green-500 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-lg hover:bg-green-600 transition z-50 animate-bounce-slow" aria-label="WhatsApp Us">
-        <i data-lucide="message-circle" class="w-8 h-8"></i>
+    <a href="https://wa.me/918808800266?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20Sankalp%20Computer%20Academy%20%F0%9F%91%8B%0A%0A%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20%E0%A4%86%E0%A4%AA%E0%A4%95%E0%A5%87%20computer%20courses%20%E0%A4%94%E0%A4%B0%20admission%20%E0%A4%95%E0%A5%87%20%E0%A4%AC%E0%A4%BE%E0%A4%B0%E0%A5%87%20%E0%A4%AE%E0%A5%87%E0%A4%82%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%8F%E0%A5%A4%0A%0A%E0%A4%95%E0%A5%83%E0%A4%AA%E0%A4%AF%E0%A4%BE%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20courses%2C%20fees%20%E0%A4%94%E0%A4%B0%20admission%20process%20%E0%A4%95%E0%A5%80%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%A6%E0%A5%87%E0%A4%82%E0%A5%A4%0A%0A%E0%A4%A7%E0%A4%A8%E0%A5%8D%E0%A4%AF%E0%A4%B5%E0%A4%BE%E0%A4%A6%20%F0%9F%99%8F" target="_blank" rel="noopener noreferrer" class="floating-cta-btn floating-wa-btn" aria-label="WhatsApp Us">
+        <i data-lucide="message-circle" class="w-6 h-6"></i>
     </a>
     
     <!-- Floating Mobile Call Button (Visible only on mobile) -->
-    <a href="tel:8808800266" class="fixed bottom-6 left-6 bg-primary text-white w-14 h-14 rounded-full flex items-center justify-center shadow-lg hover:bg-primary-hover transition z-50 md:hidden" aria-label="Call Us">
-        <i data-lucide="phone" class="w-6 h-6"></i>
+    <a href="tel:8808800266" class="floating-cta-btn floating-call-btn" aria-label="Call Us">
+        <i data-lucide="phone" class="w-5 h-5"></i>
     </a>
 
+    <script src="scripts/courses-data.js"></script>
+    <script src="scripts/course-card.js"></script>
     <script src="scripts/main.js"></script>
     <script>
-        // Initialize Lucide icons
         lucide.createIcons();
 
-        // WhatsApp Enquiry Form Logic (Conversion Focused)
-        document.getElementById('whatsappEnquiryForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            
-            const name = document.getElementById('enquiryName').value.trim();
-            const phone = document.getElementById('enquiryPhone').value.trim();
-            const course = document.getElementById('enquiryCourse').value;
-            
-            // Format the message for high conversion
-            let whatsappText = `*New Admission Enquiry (Website)* %0A%0A`;
-            whatsappText += `*Name:* ${name} %0A`;
-            whatsappText += `*Mobile:* ${phone} %0A`;
-            whatsappText += `*Interested Course:* ${course} %0A%0A`;
-            whatsappText += `_Please share details regarding fees and new batch timings._`;
-            
-            // WhatsApp Number
-            const targetWhatsAppNumber = "918808800266";
-            
-            // Open WhatsApp link in new tab
-            window.open(`https://wa.me/${targetWhatsAppNumber}?text=${whatsappText}`, '_blank');
-            
-            // Optional: reset form
-            this.reset();
+        // Render Homepage Popular Courses via shared component
+        document.addEventListener('DOMContentLoaded', () => {
+            const popularGrid = document.getElementById('popularCoursesGrid');
+            if (popularGrid && window.coursesData && window.AcademyCourseCards) {
+                window.AcademyCourseCards.renderCourseGrid({
+                    container: popularGrid,
+                    courses: window.AcademyCourseCards.getPopularCourses(window.coursesData)
+                });
+            }
         });
+
+        // Gallery Lightbox Logic
+        (() => {
+            const lightbox = document.getElementById('galleryLightbox');
+            const lightboxImg = document.getElementById('galleryLightboxImg');
+            const lightboxCaption = document.getElementById('galleryLightboxCaption');
+            const lightboxClose = document.getElementById('galleryLightboxClose');
+            const galleryTriggers = document.querySelectorAll('.gallery-card[data-lightbox-src]');
+            let lastTrigger = null;
+
+            const closeLightbox = () => {
+                if (!lightbox) return;
+                lightbox.classList.remove('is-open');
+                document.body.style.overflow = '';
+                if (lastTrigger) {
+                    lastTrigger.focus();
+                    lastTrigger = null;
+                }
+            };
+
+            if (lightbox && lightboxImg && lightboxCaption) {
+                galleryTriggers.forEach(trigger => {
+                    trigger.addEventListener('click', () => {
+                        lastTrigger = trigger;
+                        lightboxImg.src = trigger.dataset.lightboxSrc;
+                        const imgEl = trigger.querySelector('img');
+                        lightboxImg.alt = imgEl ? imgEl.alt : (trigger.dataset.lightboxCaption || 'Academy gallery photo');
+                        lightboxCaption.textContent = trigger.dataset.lightboxCaption || '';
+                        lightbox.classList.add('is-open');
+                        document.body.style.overflow = 'hidden';
+                        if (lightboxClose) lightboxClose.focus();
+                    });
+                });
+
+                if (lightboxClose) {
+                    lightboxClose.addEventListener('click', closeLightbox);
+                }
+
+                lightbox.addEventListener('click', (e) => {
+                    if (e.target === lightbox) {
+                        closeLightbox();
+                    }
+                });
+
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape' && lightbox.classList.contains('is-open')) {
+                        closeLightbox();
+                    }
+                });
+            }
+        })();
+
+        // Quick Admission Enquiry Form Validation & WhatsApp Integration
+        (() => {
+            const form = document.getElementById('whatsappEnquiryForm');
+            if (!form) return;
+
+            const nameInput = document.getElementById('enquiryName');
+            const phoneInput = document.getElementById('enquiryPhone');
+            const courseInput = document.getElementById('enquiryCourse');
+
+            const nameError = document.getElementById('enquiryNameError');
+            const phoneError = document.getElementById('enquiryPhoneError');
+            const courseError = document.getElementById('enquiryCourseError');
+            const feedbackBox = document.getElementById('enquiryFormFeedback');
+
+            const setFieldError = (input, errorEl, message) => {
+                if (message) {
+                    input.classList.add('is-invalid');
+                    input.setAttribute('aria-invalid', 'true');
+                    errorEl.textContent = message;
+                    errorEl.classList.add('is-visible');
+                } else {
+                    input.classList.remove('is-invalid');
+                    input.removeAttribute('aria-invalid');
+                    errorEl.textContent = '';
+                    errorEl.classList.remove('is-visible');
+                }
+            };
+
+            const showFeedback = (type, htmlMessage) => {
+                feedbackBox.className = `form-feedback is-visible is-${type}`;
+                feedbackBox.innerHTML = htmlMessage;
+            };
+
+            const normalizeIndianMobile = (raw) => {
+                let digits = raw.replace(/[\s\-().+]/g, '');
+                if (digits.startsWith('91') && digits.length === 12) {
+                    digits = digits.slice(2);
+                } else if (digits.startsWith('0') && digits.length === 11) {
+                    digits = digits.slice(1);
+                }
+                return digits;
+            };
+
+            nameInput.addEventListener('input', () => setFieldError(nameInput, nameError, ''));
+            phoneInput.addEventListener('input', () => setFieldError(phoneInput, phoneError, ''));
+            courseInput.addEventListener('change', () => setFieldError(courseInput, courseError, ''));
+
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+
+                const name = nameInput.value.trim();
+                const rawPhone = phoneInput.value.trim();
+                const normalizedPhone = normalizeIndianMobile(rawPhone);
+                const course = courseInput.value;
+
+                let hasError = false;
+                let firstInvalid = null;
+
+                if (name.length < 2) {
+                    setFieldError(nameInput, nameError, 'Please enter the student name (at least 2 characters).');
+                    hasError = true;
+                    if (!firstInvalid) firstInvalid = nameInput;
+                } else {
+                    setFieldError(nameInput, nameError, '');
+                }
+
+                if (!rawPhone) {
+                    setFieldError(phoneInput, phoneError, 'Please enter a mobile number.');
+                    hasError = true;
+                    if (!firstInvalid) firstInvalid = phoneInput;
+                } else if (!/^[6-9]\d{9}$/.test(normalizedPhone)) {
+                    setFieldError(phoneInput, phoneError, 'Please enter a valid 10-digit Indian mobile number (starting with 6, 7, 8, or 9).');
+                    hasError = true;
+                    if (!firstInvalid) firstInvalid = phoneInput;
+                } else {
+                    setFieldError(phoneInput, phoneError, '');
+                }
+
+                if (!course) {
+                    setFieldError(courseInput, courseError, 'Please select a course.');
+                    hasError = true;
+                    if (!firstInvalid) firstInvalid = courseInput;
+                } else {
+                    setFieldError(courseInput, courseError, '');
+                }
+
+                if (hasError) {
+                    showFeedback('error', 'Please fill in all required fields with valid details before submitting.');
+                    if (firstInvalid) firstInvalid.focus();
+                    return;
+                }
+
+                const messageLines = [
+                    'Hello Sankalp Computer Academy,',
+                    '',
+                    'New Admission Enquiry (Website)',
+                    `Student Name: ${name}`,
+                    `Mobile Number: +91 ${normalizedPhone}`,
+                    `Interested Course: ${course}`,
+                    '',
+                    'Please share the course details, fees, and upcoming batch timings. Thank you.'
+                ].join('\n');
+
+                const targetWhatsAppNumber = '918808800266';
+                const whatsappUrl = `https://wa.me/${targetWhatsAppNumber}?text=${encodeURIComponent(messageLines)}`;
+
+                window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+
+                showFeedback(
+                    'success',
+                    `Enquiry prepared for <strong>${course}</strong>. <a href="${whatsappUrl}" target="_blank" rel="noopener noreferrer">Click here if WhatsApp did not open</a>.`
+                );
+
+                this.reset();
+            });
+        })();
     </script>
 </body>
 </html>

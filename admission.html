@@ -1,5 +1,4 @@
-<!DOCTYPE html>
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
@@ -13,7 +12,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
-    <link rel="stylesheet" href="styles/main.css?v=3">
+    <link rel="stylesheet" href="styles/utilities.css?v=12">
+    <link rel="stylesheet" href="styles/main.css?v=12">
+    <link rel="stylesheet" href="styles/home-extras.css?v=12">
     
     <style>
         .form-container {
@@ -94,6 +95,9 @@
         }
         
         @media (max-width: 640px) {
+            .form-container {
+                padding: 1.25rem;
+            }
             .form-grid {
                 grid-template-columns: 1fr;
             }
@@ -101,30 +105,41 @@
     </style>
 </head>
 <body class="bg-background">
-            <!-- Main Header -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <!-- Main Header -->
     <header class="main-header" id="mainHeader">
         <div class="container header-container">
-            <a href="index.html" class="logo">
-                <img src="assets/logo.png" alt="Sankalp Computer Academy Logo" class="h-12 w-auto">
+            <a href="index.html" class="logo" aria-label="Sankalp Computer Academy Home">
+                <picture>
+                    <source srcset="assets/logo.webp" type="image/webp">
+                    <img src="assets/logo.png" alt="Sankalp Computer Academy Logo" class="logo-img" width="560" height="159">
+                </picture>
             </a>
 
-            <nav class="nav-links">
-                <div class="nav-item"><a href="index.html" class="nav-link">Home</a></div>
-                <div class="nav-item"><a href="courses.html" class="nav-link">Courses</a></div>
-                <div class="nav-item"><a href="contact.html" class="nav-link">Contact</a></div>
-                <div class="nav-item"><a href="about.html" class="nav-link">About Academy</a></div>
+            <nav class="site-nav" id="siteNav" aria-label="Main Navigation">
+                <ul class="nav-links">
+                    <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                    <li class="nav-item"><a href="courses.html" class="nav-link">Courses</a></li>
+                    <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+                    <li class="nav-item"><a href="about.html" class="nav-link">About Academy</a></li>
+                </ul>
+                <div class="mobile-nav-cta">
+                    <button type="button" onclick="openApplyModal()" class="btn btn-primary w-full">Admission Enquiry</button>
+                </div>
             </nav>
 
             <div class="header-actions">
-                <button onclick="openApplyModal()" class="btn btn-primary cursor-pointer">Enquiry</button>
+                <button type="button" onclick="openApplyModal()" class="btn btn-primary btn-nav-cta cursor-pointer">Admission Enquiry</button>
             </div>
 
-            <button class="mobile-menu-btn" id="mobileMenuBtn">
-                <i data-lucide="menu"></i>
+            <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="siteNav">
+                <span class="menu-icon-open"><i data-lucide="menu"></i></span>
+                <span class="menu-icon-close"><i data-lucide="x"></i></span>
             </button>
         </div>
     </header>
 
+    <main id="main-content">
     <section class="section-padding">
         <div class="container">
             <div class="text-center mb-8">
@@ -133,128 +148,130 @@
             </div>
             
             <div class="form-container">
-                <form action="#" method="POST" enctype="multipart/form-data">
+                <form id="admissionForm" novalidate>
                     
                     <!-- Section 1: Course Details -->
                     <div class="form-section">
-                        <h3 class="form-section-title"><i data-lucide="book-open"></i> Course Selection</h3>
+                        <h2 class="form-section-title"><i data-lucide="book-open"></i> Course Selection</h2>
                         <div class="form-grid">
                             <div class="form-group full-width">
-                                <label class="form-label">Select Course</label>
-                                <select class="form-select" required>
-<option value="" disabled selected>Select a course</option>
-                                <option value="ADCA - Advance Diploma in Computer Applications">ADCA - Advance Diploma in Computer Applications</option>
-                                <option value="DCA - Diploma in Computer Applications">DCA - Diploma in Computer Applications</option>
-                                <option value="ADFA - Advance Diploma in Financial Accounting">ADFA - Advance Diploma in Financial Accounting</option>
-                                <option value="DFA - Diploma in Financial Accounting">DFA - Diploma in Financial Accounting</option>
-                                <option value="ADCA Plus - Advance Diploma in Computer Application Plus">ADCA Plus - Advance Diploma in Computer Application Plus</option>
-                                <option value="Tally Prime - Digital Accounting">Tally Prime - Digital Accounting</option>
-                                <option value="CCC - Course on Computer Concepts">CCC - Course on Computer Concepts</option>
-                                <option value="O-Level (NIELIT)">O-Level (NIELIT)</option>
-                                <option value="Python - Programming Language">Python - Programming Language</option>
-                                <option value="Advance Excel">Advance Excel</option>
-                                <option value="DTP - Desktop Publishing">DTP - Desktop Publishing</option>
-                                <option value="Graphic Designing - Creativity">Graphic Designing - Creativity</option>
-                                <option value="Diploma in Animation & Motion Graphics">Diploma in Animation & Motion Graphics</option>
-                                <option value="Artificial Intelligence & Generative AI">Artificial Intelligence & Generative AI</option>
-                                <option value="WordPress Website Development">WordPress Website Development</option>
-                                <option value="Web Development">Web Development</option>
-                                <option value="Video Editing - Basic">Video Editing - Basic</option>
-                                <option value="Video Editing - Advance">Video Editing - Advance</option>
-                            </select>
+                                <label for="admissionCourse" class="form-label">Select Course</label>
+                                <select id="admissionCourse" name="course" class="form-select" required>
+                                    <option value="" disabled selected>Select a course</option>
+                                    <option value="ADCA - Advance Diploma in Computer Applications" data-course-id="adca">ADCA - Advance Diploma in Computer Applications</option>
+                                    <option value="DCA - Diploma in Computer Applications" data-course-id="dca">DCA - Diploma in Computer Applications</option>
+                                    <option value="ADFA - Advance Diploma in Financial Accounting" data-course-id="adfa">ADFA - Advance Diploma in Financial Accounting</option>
+                                    <option value="DFA - Diploma in Financial Accounting" data-course-id="dfa">DFA - Diploma in Financial Accounting</option>
+                                    <option value="ADCA Plus - Advance Diploma in Computer Application Plus" data-course-id="adca-plus">ADCA Plus - Advance Diploma in Computer Application Plus</option>
+                                    <option value="Tally Prime - Digital Accounting" data-course-id="tally-prime">Tally Prime - Digital Accounting</option>
+                                    <option value="CCC - Course on Computer Concepts" data-course-id="ccc">CCC - Course on Computer Concepts</option>
+                                    <option value="O-Level (NIELIT)" data-course-id="o-level">O-Level (NIELIT)</option>
+                                    <option value="Python - Programming Language" data-course-id="python">Python - Programming Language</option>
+                                    <option value="Advance Excel" data-course-id="advance-excel">Advance Excel</option>
+                                    <option value="DTP - Desktop Publishing" data-course-id="dtp">DTP - Desktop Publishing</option>
+                                    <option value="Graphic Designing - Creativity" data-course-id="graphic-designing">Graphic Designing - Creativity</option>
+                                    <option value="Diploma in Animation & Motion Graphics" data-course-id="animation-motion-graphics">Diploma in Animation &amp; Motion Graphics</option>
+                                    <option value="Artificial Intelligence & Generative AI" data-course-id="ai-generative">Artificial Intelligence &amp; Generative AI</option>
+                                    <option value="WordPress Website Development" data-course-id="wordpress">WordPress Website Development</option>
+                                    <option value="Web Development" data-course-id="web-development">Web Development</option>
+                                    <option value="Video Editing - Basic" data-course-id="video-editing-basic">Video Editing - Basic</option>
+                                    <option value="Video Editing - Advance" data-course-id="video-editing-advance">Video Editing - Advance</option>
+                                </select>
                             </div>
                         </div>
                     </div>
                     
                     <!-- Section 2: Personal Details -->
                     <div class="form-section">
-                        <h3 class="form-section-title"><i data-lucide="user"></i> Personal Details</h3>
+                        <h2 class="form-section-title"><i data-lucide="user"></i> Personal Details</h2>
                         <div class="form-grid">
                             <div class="form-group">
-                                <label class="form-label">Student Name</label>
-                                <input type="text" class="form-input" placeholder="Enter full name" required>
+                                <label for="studentName" class="form-label">Student Name</label>
+                                <input id="studentName" name="studentName" type="text" class="form-input" placeholder="Enter full name" required>
                             </div>
                             <div class="form-group">
-                                <label class="form-label">Date of Birth</label>
-                                <input type="date" class="form-input" required>
+                                <label for="dob" class="form-label">Date of Birth</label>
+                                <input id="dob" name="dob" type="date" class="form-input" required>
                             </div>
                             <div class="form-group">
-                                <label class="form-label">Father's Name</label>
-                                <input type="text" class="form-input" placeholder="Father's full name" required>
+                                <label for="fatherName" class="form-label">Father's Name</label>
+                                <input id="fatherName" name="fatherName" type="text" class="form-input" placeholder="Father's full name" required>
                             </div>
                             <div class="form-group">
-                                <label class="form-label">Mother's Name</label>
-                                <input type="text" class="form-input" placeholder="Mother's full name" required>
+                                <label for="motherName" class="form-label">Mother's Name</label>
+                                <input id="motherName" name="motherName" type="text" class="form-input" placeholder="Mother's full name" required>
                             </div>
                             <div class="form-group">
-                                <label class="form-label">Gender</label>
-                                <select class="form-select" required>
+                                <label for="gender" class="form-label">Gender</label>
+                                <select id="gender" name="gender" class="form-select" required>
                                     <option value="" disabled selected>Select gender...</option>
-                                    <option value="male">Male</option>
-                                    <option value="female">Female</option>
-                                    <option value="other">Other</option>
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                    <option value="Other">Other</option>
                                 </select>
                             </div>
                             <div class="form-group">
-                                <label class="form-label">Highest Qualification</label>
-                                <input type="text" class="form-input" placeholder="e.g., 10th, 12th, Graduate" required>
+                                <label for="qualification" class="form-label">Highest Qualification</label>
+                                <input id="qualification" name="qualification" type="text" class="form-input" placeholder="e.g., 10th, 12th, Graduate" required>
                             </div>
                         </div>
                     </div>
                     
                     <!-- Section 3: Contact Details -->
                     <div class="form-section">
-                        <h3 class="form-section-title"><i data-lucide="phone"></i> Contact Information</h3>
+                        <h2 class="form-section-title"><i data-lucide="phone"></i> Contact Information</h2>
                         <div class="form-grid">
                             <div class="form-group">
-                                <label class="form-label">Mobile Number</label>
-                                <input type="tel" class="form-input" placeholder="10-digit mobile number" required>
+                                <label for="mobileNumber" class="form-label">Mobile Number</label>
+                                <input id="mobileNumber" name="mobileNumber" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" class="form-input" placeholder="10-digit mobile number" required>
                             </div>
                             <div class="form-group">
-                                <label class="form-label">Email Address</label>
-                                <input type="email" class="form-input" placeholder="example@email.com" required>
+                                <label for="emailAddress" class="form-label">Email Address</label>
+                                <input id="emailAddress" name="emailAddress" type="email" class="form-input" placeholder="example@email.com" required>
                             </div>
                             <div class="form-group full-width">
-                                <label class="form-label">Full Address</label>
-                                <input type="text" class="form-input" placeholder="Street address, locality" required>
+                                <label for="fullAddress" class="form-label">Full Address</label>
+                                <input id="fullAddress" name="fullAddress" type="text" class="form-input" placeholder="Street address, locality" required>
                             </div>
                             <div class="form-group">
-                                <label class="form-label">City</label>
-                                <input type="text" class="form-input" placeholder="e.g., Ayodhya" required>
+                                <label for="city" class="form-label">City</label>
+                                <input id="city" name="city" type="text" class="form-input" placeholder="e.g., Ayodhya" required>
                             </div>
                             <div class="form-group">
-                                <label class="form-label">PIN Code</label>
-                                <input type="text" class="form-input" placeholder="e.g., 224001" required>
+                                <label for="pinCode" class="form-label">PIN Code</label>
+                                <input id="pinCode" name="pinCode" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" class="form-input" placeholder="e.g., 224001" required>
                             </div>
                         </div>
                     </div>
                     
                     <!-- Section 4: Documents Upload -->
                     <div class="form-section" style="border-bottom: none;">
-                        <h3 class="form-section-title"><i data-lucide="upload"></i> Upload Documents</h3>
+                        <h2 class="form-section-title"><i data-lucide="upload"></i> Upload Documents</h2>
                         <div class="form-grid">
                             <div class="form-group">
-                                <label class="form-label">Passport Size Photo</label>
-                                <div class="file-upload">
+                                <label for="studentPhoto" class="form-label">Passport Size Photo (Optional for WhatsApp)</label>
+                                <label for="studentPhoto" class="file-upload block cursor-pointer" style="display: block;">
                                     <i data-lucide="image" class="w-8 h-8 text-secondary mb-2 mx-auto"></i>
-                                    <p class="text-sm text-secondary">Click to upload photo</p>
-                                    <input type="file" style="display: none;" accept="image/*">
-                                </div>
+                                    <span id="studentPhotoText" class="text-sm text-secondary block">Click to select photo (attach on WhatsApp)</span>
+                                    <input id="studentPhoto" name="studentPhoto" type="file" class="sr-only" accept="image/*">
+                                </label>
                             </div>
                             <div class="form-group">
-                                <label class="form-label">Aadhaar Card</label>
-                                <div class="file-upload">
+                                <label for="aadhaarDoc" class="form-label">Aadhaar Card (Optional for WhatsApp)</label>
+                                <label for="aadhaarDoc" class="file-upload block cursor-pointer" style="display: block;">
                                     <i data-lucide="file-text" class="w-8 h-8 text-secondary mb-2 mx-auto"></i>
-                                    <p class="text-sm text-secondary">Click to upload Aadhaar</p>
-                                    <input type="file" style="display: none;" accept="image/*,.pdf">
-                                </div>
+                                    <span id="aadhaarDocText" class="text-sm text-secondary block">Click to select Aadhaar (attach on WhatsApp)</span>
+                                    <input id="aadhaarDoc" name="aadhaarDoc" type="file" class="sr-only" accept="image/*,.pdf">
+                                </label>
                             </div>
                         </div>
                     </div>
+
+                    <div id="admissionFeedback" class="hidden mt-4 p-4 rounded-xl text-sm" role="status" aria-live="polite"></div>
                     
                     <div class="text-center mt-8">
-                        <button type="submit" class="btn btn-primary" style="width: 100%; max-width: 300px; padding: 1rem; font-size: 1.125rem;">
-                            Submit Application <i data-lucide="arrow-right"></i>
+                        <button type="submit" class="btn btn-primary" style="width: 100%; max-width: 320px; padding: 0.875rem 1.25rem; font-size: 1rem;">
+                            Apply via WhatsApp <i data-lucide="arrow-right"></i>
                         </button>
                     </div>
                     
@@ -263,62 +280,230 @@
         </div>
     </section>
 
-            <!-- Footer -->
-    <footer class="bg-gray-900 text-gray-300 py-12 border-t border-gray-800">
-        <div class="container max-w-6xl mx-auto">
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
-                <div class="col-span-1 md:col-span-1">
-                    <img src="assets/logo.png" alt="Sankalp Computer Academy Logo" class="h-12 w-auto mb-4">
-                    <p class="text-sm mb-4">Hyderganj ki Trusted Computer Academy. Providing practical, job-ready digital education.</p>
+    <!-- Footer -->
+    </main>
+    <footer class="site-footer">
+        <div class="container">
+            <div class="site-footer-grid">
+                <div>
+                    <a href="index.html" class="footer-brand-badge" aria-label="Sankalp Computer Academy Home">
+                        <picture>
+                            <source srcset="assets/logo.webp" type="image/webp">
+                            <img src="assets/logo.png" alt="Sankalp Computer Academy Logo" class="footer-brand-logo" width="560" height="159" loading="lazy" decoding="async">
+                        </picture>
+                    </a>
+                    <p class="footer-brand-desc">Sankalp Computer Academy in Hyderganj, Ayodhya provides 100% practical computer education and job-oriented skill training with dedicated lab support.</p>
+                    <div class="footer-social-list" aria-label="Direct contact and social channels">
+                        <a href="https://wa.me/918808800266?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20Sankalp%20Computer%20Academy%20%F0%9F%91%8B%0A%0A%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20%E0%A4%86%E0%A4%AA%E0%A4%95%E0%A5%87%20computer%20courses%20%E0%A4%94%E0%A4%B0%20admission%20%E0%A4%95%E0%A5%87%20%E0%A4%AC%E0%A4%BE%E0%A4%B0%E0%A5%87%20%E0%A4%AE%E0%A5%87%E0%A4%82%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%8F%E0%A5%A4" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Chat on WhatsApp">
+                            <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
+                        </a>
+                        <a href="tel:8808800266" class="footer-social-link" aria-label="Call Sankalp Computer Academy">
+                            <i data-lucide="phone" class="w-4 h-4"></i> Call
+                        </a>
+                        <a href="mailto:sankalpacademy.in@gmail.com" class="footer-social-link" aria-label="Email Sankalp Computer Academy">
+                            <i data-lucide="mail" class="w-4 h-4"></i> Email
+                        </a>
+                    </div>
                 </div>
                 
                 <div>
-                    <h4 class="text-white font-bold font-heading mb-4">Quick Links</h4>
-                    <ul class="space-y-2 text-sm">
-                        <li><a href="index.html" class="hover:text-white transition">Home</a></li>
-                        <li><a href="courses.html" class="hover:text-white transition">Courses</a></li>
-                        <li><a href="about.html" class="hover:text-white transition">About Academy</a></li>
-                        <li><a href="contact.html" class="hover:text-white transition">Contact Us</a></li>
+                    <h2 class="site-footer-title">Quick Links</h2>
+                    <ul class="site-footer-list">
+                        <li><a href="index.html" class="site-footer-link">Home</a></li>
+                        <li><a href="courses.html" class="site-footer-link">Courses</a></li>
+                        <li><a href="about.html" class="site-footer-link">About Academy</a></li>
+                        <li><a href="contact.html" class="site-footer-link">Contact Us</a></li>
+                        <li><a href="admission.html" class="site-footer-link">Online Admission</a></li>
+                        <li><a href="notebook.html" class="site-footer-link">Study Notebooks</a></li>
                     </ul>
                 </div>
                 
                 <div>
-                    <h4 class="text-white font-bold font-heading mb-4">Popular Courses</h4>
-                    <ul class="space-y-2 text-sm">
-                        <li><a href="course-details.html?id=adca-plus" class="hover:text-white transition">ADCA Plus</a></li>
-                        <li><a href="course-details.html?id=tally-prime" class="hover:text-white transition">Tally Prime</a></li>
-                        <li><a href="course-details.html?id=web-development" class="hover:text-white transition">Web Development</a></li>
-                        <li><a href="course-details.html?id=python" class="hover:text-white transition">Python Programming</a></li>
+                    <h2 class="site-footer-title">Popular Courses</h2>
+                    <ul class="site-footer-list">
+                        <li><a href="course-details.html?id=adca-plus" class="site-footer-link">ADCA Plus</a></li>
+                        <li><a href="course-details.html?id=o-level" class="site-footer-link">O-Level (NIELIT)</a></li>
+                        <li><a href="course-details.html?id=tally-prime" class="site-footer-link">Tally Prime</a></li>
+                        <li><a href="course-details.html?id=ccc" class="site-footer-link">CCC</a></li>
+                        <li><a href="course-details.html?id=web-development" class="site-footer-link">Web Development</a></li>
+                        <li><a href="course-details.html?id=graphic-designing" class="site-footer-link">Graphic Designing</a></li>
                     </ul>
                 </div>
                 
                 <div>
-                    <h4 class="text-white font-bold font-heading mb-4">Contact</h4>
-                    <ul class="space-y-2 text-sm">
-                        <li class="flex items-start"><i data-lucide="map-pin" class="w-4 h-4 mr-2 mt-1 flex-shrink-0"></i> Hyderganj, UP</li>
-                        <li class="flex items-center"><i data-lucide="phone" class="w-4 h-4 mr-2 flex-shrink-0"></i> <a href="tel:8808800266" class="hover:text-white">+91 8808800266</a></li>
-                        <li class="flex items-center"><i data-lucide="mail" class="w-4 h-4 mr-2 flex-shrink-0"></i> <a href="mailto:sankalpacademy.in@gmail.com" class="hover:text-white">sankalpacademy.in@gmail.com</a></li>
+                    <h2 class="site-footer-title">Contact Information</h2>
+                    <ul class="site-footer-contact">
+                        <li class="site-footer-contact-item">
+                            <i data-lucide="map-pin" class="w-4 h-4"></i>
+                            <span>Hyderganj Market, Ayodhya, Uttar Pradesh</span>
+                        </li>
+                        <li class="site-footer-contact-item">
+                            <i data-lucide="phone" class="w-4 h-4"></i>
+                            <a href="tel:8808800266">+91 8808800266</a>
+                        </li>
+                        <li class="site-footer-contact-item">
+                            <i data-lucide="mail" class="w-4 h-4"></i>
+                            <a href="mailto:sankalpacademy.in@gmail.com">sankalpacademy.in@gmail.com</a>
+                        </li>
+                        <li class="site-footer-contact-item">
+                            <i data-lucide="clock" class="w-4 h-4"></i>
+                            <span>Mon – Sat, 8:00 AM – 8:00 PM</span>
+                        </li>
                     </ul>
                 </div>
             </div>
             
-            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-sm">
+            <div class="site-footer-bottom">
                 <p>&copy; 2027 Sankalp Computer Academy. All Rights Reserved.</p>
+                <p>Hyderganj, Ayodhya, Uttar Pradesh</p>
             </div>
         </div>
     </footer>
 
     <!-- Floating WhatsApp Button -->
-    <a href="https://wa.me/918808800266?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20Sankalp%20Computer%20Academy%20%F0%9F%91%8B%0A%0A%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20%E0%A4%86%E0%A4%AA%E0%A4%95%E0%A5%87%20computer%20courses%20%E0%A4%94%E0%A4%B0%20admission%20%E0%A4%95%E0%A5%87%20%E0%A4%AC%E0%A4%BE%E0%A4%B0%E0%A5%87%20%E0%A4%AE%E0%A5%87%E0%A4%82%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%8F%E0%A5%A4%0A%0A%E0%A4%95%E0%A5%83%E0%A4%AA%E0%A4%AF%E0%A4%BE%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20courses%2C%20fees%20%E0%A4%94%E0%A4%B0%20admission%20process%20%E0%A4%95%E0%A5%80%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%A6%E0%A5%87%E0%A4%82%E0%A5%A4%0A%0A%E0%A4%A7%E0%A4%A8%E0%A5%8D%E0%A4%AF%E0%A4%B5%E0%A4%BE%E0%A4%A6%20%F0%9F%99%8F" target="_blank" class="fixed bottom-6 right-6 bg-green-500 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-lg hover:bg-green-600 transition z-50 animate-bounce-slow" aria-label="WhatsApp Us">
+    <a href="https://wa.me/918808800266?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20Sankalp%20Computer%20Academy%20%F0%9F%91%8B%0A%0A%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20%E0%A4%86%E0%A4%AA%E0%A4%95%E0%A5%87%20computer%20courses%20%E0%A4%94%E0%A4%B0%20admission%20%E0%A4%95%E0%A5%87%20%E0%A4%AC%E0%A4%BE%E0%A4%B0%E0%A5%87%20%E0%A4%AE%E0%A5%87%E0%A4%82%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%8F%E0%A5%A4%0A%0A%E0%A4%95%E0%A5%83%E0%A4%AA%E0%A4%AF%E0%A4%BE%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20courses%2C%20fees%20%E0%A4%94%E0%A4%B0%20admission%20process%20%E0%A4%95%E0%A5%80%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%A6%E0%A5%87%E0%A4%82%E0%A5%A4%0A%0A%E0%A4%A7%E0%A4%A8%E0%A5%8D%E0%A4%AF%E0%A4%B5%E0%A4%BE%E0%A4%A6%20%F0%9F%99%8F" target="_blank" rel="noopener noreferrer" class="floating-cta-btn floating-wa-btn" aria-label="WhatsApp Us">
         <i data-lucide="message-circle" class="w-8 h-8"></i>
     </a>
     
     <!-- Floating Mobile Call Button (Visible only on mobile) -->
-    <a href="tel:8808800266" class="fixed bottom-6 left-6 bg-primary text-white w-14 h-14 rounded-full flex items-center justify-center shadow-lg hover:bg-primary-hover transition z-50 md:hidden" aria-label="Call Us">
+    <a href="tel:8808800266" class="floating-cta-btn floating-call-btn md:hidden" aria-label="Call Us">
         <i data-lucide="phone" class="w-6 h-6"></i>
     </a>
 
     <script src="scripts/main.js"></script>
-    <script>lucide.createIcons();</script>
+    <script>
+        lucide.createIcons();
+
+        (function () {
+            const form = document.getElementById('admissionForm');
+            const courseSelect = document.getElementById('admissionCourse');
+            const feedback = document.getElementById('admissionFeedback');
+            const photoInput = document.getElementById('studentPhoto');
+            const photoText = document.getElementById('studentPhotoText');
+            const aadhaarInput = document.getElementById('aadhaarDoc');
+            const aadhaarText = document.getElementById('aadhaarDocText');
+
+            if (courseSelect) {
+                const params = new URLSearchParams(window.location.search);
+                const courseQuery = params.get('course');
+                if (courseQuery) {
+                    const q = courseQuery.trim().toLowerCase();
+                    const opts = Array.from(courseSelect.options).filter(o => o.value);
+                    const match =
+                        opts.find(o => o.dataset.courseId && o.dataset.courseId.toLowerCase() === q) ||
+                        opts.find(o => o.value.toLowerCase() === q) ||
+                        opts.find(o => o.value.toLowerCase().includes(q));
+                    if (match) match.selected = true;
+                }
+            }
+
+            if (photoInput && photoText) {
+                photoInput.addEventListener('change', () => {
+                    const file = photoInput.files && photoInput.files[0];
+                    photoText.textContent = file
+                        ? `Selected: ${file.name} (attach in WhatsApp chat)`
+                        : 'Click to select photo (attach on WhatsApp)';
+                });
+            }
+
+            if (aadhaarInput && aadhaarText) {
+                aadhaarInput.addEventListener('change', () => {
+                    const file = aadhaarInput.files && aadhaarInput.files[0];
+                    aadhaarText.textContent = file
+                        ? `Selected: ${file.name} (attach in WhatsApp chat)`
+                        : 'Click to select Aadhaar (attach on WhatsApp)';
+                });
+            }
+
+            function showFeedback(isError, htmlMessage) {
+                if (!feedback) return;
+                feedback.classList.remove('hidden');
+                feedback.style.background = isError ? '#FEF2F2' : '#ECFDF5';
+                feedback.style.border = isError ? '1px solid #FECACA' : '1px solid #A7F3D0';
+                feedback.style.color = isError ? '#991B1B' : '#065F46';
+                feedback.innerHTML = htmlMessage;
+            }
+
+            if (form) {
+                form.addEventListener('submit', function (e) {
+                    e.preventDefault();
+
+                    const requiredIds = [
+                        'admissionCourse', 'studentName', 'dob', 'fatherName',
+                        'motherName', 'gender', 'qualification', 'mobileNumber',
+                        'emailAddress', 'fullAddress', 'city', 'pinCode'
+                    ];
+
+                    for (const id of requiredIds) {
+                        const el = document.getElementById(id);
+                        if (!el || !el.value.trim()) {
+                            showFeedback(true, 'Please fill in all required admission details.');
+                            if (el) el.focus();
+                            return;
+                        }
+                    }
+
+                    const mobileEl = document.getElementById('mobileNumber');
+                    const mobileDigits = mobileEl.value.replace(/\D/g, '');
+                    if (!/^[6-9]\d{9}$/.test(mobileDigits)) {
+                        showFeedback(true, 'Please enter a valid 10-digit Indian mobile number starting with 6–9.');
+                        mobileEl.focus();
+                        return;
+                    }
+
+                    const emailEl = document.getElementById('emailAddress');
+                    if (!emailEl.checkValidity()) {
+                        showFeedback(true, 'Please enter a valid email address.');
+                        emailEl.focus();
+                        return;
+                    }
+
+                    const pinEl = document.getElementById('pinCode');
+                    const pinDigits = pinEl.value.replace(/\D/g, '');
+                    if (!/^\d{6}$/.test(pinDigits)) {
+                        showFeedback(true, 'Please enter a valid 6-digit PIN code.');
+                        pinEl.focus();
+                        return;
+                    }
+
+                    const val = (id) => document.getElementById(id).value.trim();
+                    const lines = [
+                        'Namaste Sankalp Computer Academy,',
+                        'I would like to submit an Online Admission Application:',
+                        '',
+                        'Course: ' + val('admissionCourse'),
+                        'Student Name: ' + val('studentName'),
+                        'Date of Birth: ' + val('dob'),
+                        'Father\'s Name: ' + val('fatherName'),
+                        'Mother\'s Name: ' + val('motherName'),
+                        'Gender: ' + val('gender'),
+                        'Qualification: ' + val('qualification'),
+                        'Mobile: ' + mobileDigits,
+                        'Email: ' + val('emailAddress'),
+                        'Address: ' + val('fullAddress') + ', ' + val('city') + ' - ' + pinDigits
+                    ];
+
+                    const docs = [];
+                    if (photoInput && photoInput.files && photoInput.files[0]) {
+                        docs.push('Photo (' + photoInput.files[0].name + ')');
+                    }
+                    if (aadhaarInput && aadhaarInput.files && aadhaarInput.files[0]) {
+                        docs.push('Aadhaar (' + aadhaarInput.files[0].name + ')');
+                    }
+                    if (docs.length > 0) {
+                        lines.push('Documents Selected: ' + docs.join(', ') + ' (attaching in WhatsApp chat)');
+                    }
+
+                    const waUrl = 'https://wa.me/918808800266?text=' + encodeURIComponent(lines.join('\n'));
+                    showFeedback(
+                        false,
+                        '<p style="font-weight:600;margin-bottom:0.5rem;">Application details ready! Opening WhatsApp...</p>' +
+                        '<a href="' + waUrl + '" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="display:inline-flex;padding:0.5rem 1rem;font-size:0.875rem;">Open WhatsApp Chat</a>'
+                    );
+                    window.open(waUrl, '_blank', 'noopener,noreferrer');
+                });
+            }
+        })();
+    </script>
 </body>
 </html>

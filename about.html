@@ -17,9 +17,9 @@
     <script src="https://unpkg.com/lucide@latest"></script>
     
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="styles/utilities.css">
-    <link rel="stylesheet" href="styles/main.css?v=8">
-    <link rel="stylesheet" href="styles/home-extras.css?v=8">
+    <link rel="stylesheet" href="styles/utilities.css?v=12">
+    <link rel="stylesheet" href="styles/main.css?v=12">
+    <link rel="stylesheet" href="styles/home-extras.css?v=12">
     
     <style>
         .page-hero {
@@ -29,16 +29,12 @@
             text-align: center;
         }
 
-        /* --- Custom Redesign Utilities --- */
         .-mt-8 { margin-top: -2rem; }
         .mx-4 { margin-left: 1rem; margin-right: 1rem; }
-        .px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
         .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
         .py-20 { padding-top: 5rem; padding-bottom: 5rem; }
         
         @media (min-width: 768px) {
-            .md\:grid-cols-3 { grid-template-columns: repeat(3, 1fr); }
-            .md\:flex-row { flex-direction: row; }
             .md\:w-2\/5 { width: 40%; }
             .md\:w-3\/5 { width: 60%; }
             .md\:p-14 { padding: 3.5rem; }
@@ -76,80 +72,89 @@
         .group:hover .group-hover\:opacity-100 { opacity: 1; }
         
         .overflow-hidden { overflow: hidden; }
-        
-        .blur-xl { filter: blur(24px); }
-        .blur-2xl { filter: blur(40px); }
-        
-        .transform { transform: translate(var(--tw-translate-x, 0), var(--tw-translate-y, 0)) rotate(var(--tw-rotate, 0)) skewX(var(--tw-skew-x, 0)) skewY(var(--tw-skew-y, 0)) scaleX(var(--tw-scale-x, 1)) scaleY(var(--tw-scale-y, 1)); }
-        .-rotate-6 { --tw-rotate: -6deg; transform: rotate(-6deg); }
-        .rotate-3 { --tw-rotate: 3deg; transform: rotate(3deg); }
-        .-rotate-3 { --tw-rotate: -3deg; transform: rotate(-3deg); }
-        .group:hover .group-hover\:scale-110 { transform: scale(1.1); }
+        .-rotate-6 { transform: rotate(-6deg); }
+        .rotate-3 { transform: rotate(3deg); }
+        .-rotate-3 { transform: rotate(-3deg); }
+        .group:hover .group-hover\:scale-110 { transform: scale(1.06); }
         .transition-transform { transition-property: transform; transition-duration: 300ms; }
         .transition-shadow { transition-property: box-shadow; transition-duration: 300ms; }
         .duration-300 { transition-duration: 300ms; }
         .duration-500 { transition-duration: 500ms; }
-        .duration-700 { transition-duration: 700ms; }
+        .duration-700 { transition-duration: 500ms; }
         
         .w-24 { width: 6rem; } .h-24 { height: 6rem; }
-        .w-32 { width: 8rem; } .h-32 { height: 8rem; }
-        .w-48 { width: 12rem; } .h-48 { height: 12rem; }
-        
         .text-blue-50 { color: #eff6ff; }
         .text-blue-200 { color: #bfdbfe; }
-        .text-blue-300 { color: #93c5fd; }
         .text-blue-400 { color: #60a5fa; }
         .border-blue-100 { border-color: #dbeafe; }
         .border-green-100 { border-color: #dcfce3; }
         .bg-primary\/80 { background-color: rgba(79, 70, 229, 0.8); }
-        
-        @keyframes float {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-10px); }
-        }
-        .animate-float { animation: float 6s ease-in-out infinite; }
-
-        .max-w-4xl { max-width: 56rem; }
-        .max-w-5xl { max-width: 64rem; }
-        .max-h-\[90vh\] { max-height: 90vh; }
-
 
         /* 24-Image Masonry Grid */
         .gallery-grid {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            grid-auto-rows: 180px;
-            gap: 1rem;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            grid-auto-rows: 170px;
+            gap: 0.875rem;
             grid-auto-flow: dense;
         }
         @media (min-width: 768px) {
             .gallery-grid {
-                grid-template-columns: repeat(3, 1fr);
+                grid-template-columns: repeat(3, minmax(0, 1fr));
                 grid-auto-rows: 200px;
+                gap: 1rem;
             }
         }
         @media (min-width: 1024px) {
             .gallery-grid {
-                grid-template-columns: repeat(4, 1fr);
+                grid-template-columns: repeat(4, minmax(0, 1fr));
                 grid-auto-rows: 220px;
             }
         }
         
         .span-row-2 { grid-row: span 2; }
         .span-col-2 { grid-column: span 2; }
+        @media (min-width: 768px) and (max-width: 1023px) {
+            .md-span-col-1 { grid-column: span 1 !important; }
+        }
+        @media (min-width: 1024px) {
+            .lg-span-col-2 { grid-column: span 2; }
+        }
         
-        /* Optional Lightbox */
+        /* Accessible Responsive Lightbox */
         .lightbox-target {
             display: none;
         }
         .lightbox-target:target {
             display: flex;
             position: fixed;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background: rgba(0,0,0,0.9);
-            z-index: 1000;
+            inset: 0;
+            padding: 1.25rem;
+            background: rgba(17, 24, 39, 0.92);
+            z-index: 1200;
             align-items: center;
             justify-content: center;
+        }
+        .lightbox-target img {
+            max-width: min(100%, 56rem);
+            max-height: 85vh;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+        }
+        .lightbox-target::after {
+            content: 'Close ×';
+            position: fixed;
+            top: 1rem;
+            right: 1rem;
+            background: #ffffff;
+            color: #111827;
+            font-family: var(--font-heading);
+            font-size: 0.875rem;
+            font-weight: 600;
+            padding: 0.5rem 0.875rem;
+            border-radius: 0.5rem;
+            box-shadow: var(--shadow-md);
         }
         
         /* Fix for Safari grid item overflow (prevents blowouts without causing overlap) */
@@ -161,31 +166,42 @@
     </style>
 </head>
 <body class="bg-background">
+    <a href="#main-content" class="skip-link">Skip to main content</a>
     
-        <!-- Main Header -->
+    <!-- Main Header -->
     <header class="main-header" id="mainHeader">
         <div class="container header-container">
-            <a href="index.html" class="logo">
-                <img src="assets/logo.png" alt="Sankalp Computer Academy Logo" class="h-12 w-auto">
+            <a href="index.html" class="logo" aria-label="Sankalp Computer Academy Home">
+                <picture>
+                    <source srcset="assets/logo.webp" type="image/webp">
+                    <img src="assets/logo.png" alt="Sankalp Computer Academy Logo" width="560" height="159" decoding="async" class="logo-img">
+                </picture>
             </a>
 
-            <nav class="nav-links">
-                <div class="nav-item"><a href="index.html" class="nav-link">Home</a></div>
-                <div class="nav-item"><a href="courses.html" class="nav-link">Courses</a></div>
-                <div class="nav-item"><a href="contact.html" class="nav-link">Contact</a></div>
-                <div class="nav-item"><a href="about.html" class="nav-link active">About Academy</a></div>
+            <nav class="site-nav" id="siteNav" aria-label="Main Navigation">
+                <ul class="nav-links">
+                    <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                    <li class="nav-item"><a href="courses.html" class="nav-link">Courses</a></li>
+                    <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+                    <li class="nav-item"><a href="about.html" class="nav-link active" aria-current="page">About Academy</a></li>
+                </ul>
+                <div class="mobile-nav-cta">
+                    <button type="button" onclick="openApplyModal()" class="btn btn-primary w-full">Admission Enquiry</button>
+                </div>
             </nav>
 
             <div class="header-actions">
-                <button onclick="openApplyModal()" class="btn btn-primary cursor-pointer">Enquiry</button>
+                <button type="button" onclick="openApplyModal()" class="btn btn-primary btn-nav-cta cursor-pointer">Admission Enquiry</button>
             </div>
 
-            <button class="mobile-menu-btn" id="mobileMenuBtn">
-                <i data-lucide="menu"></i>
+            <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="siteNav">
+                <span class="menu-icon-open"><i data-lucide="menu"></i></span>
+                <span class="menu-icon-close"><i data-lucide="x"></i></span>
             </button>
         </div>
     </header>
 
+    <main id="main-content">
     <!-- Page Hero -->
     <div class="page-hero">
         <div class="container max-w-4xl mx-auto">
@@ -263,15 +279,18 @@
         <div class="container max-w-5xl mx-auto px-4">
             <div class="bg-primary rounded-3xl overflow-hidden shadow-2xl flex flex-col md:flex-row">
                 <div class="md:w-2/5">
-                    <img src="assets/suraj-sir.jpg" alt="Suraj Sir - Director" class="w-full h-full object-cover">
+                    <picture>
+                        <source srcset="assets/suraj-sir.webp" type="image/webp">
+                        <img src="assets/suraj-sir.jpg" alt="Suraj Sir - Director" width="819" height="1024" loading="lazy" decoding="async" class="w-full h-full object-cover">
+                    </picture>
                 </div>
                 <div class="md:w-3/5 p-10 md:p-14 text-white flex flex-col justify-center relative">
-                    <i data-lucide="quote" class="w-16 h-16 text-blue-400 opacity-30 absolute top-8 right-10"></i>
+                    <i data-lucide="quote" class="w-16 h-16 text-blue-400 opacity-30 absolute top-8 right-10" aria-hidden="true"></i>
                     <h2 class="text-2xl font-bold font-heading mb-4">Director's Message</h2>
                     <p class="text-blue-50 text-lg leading-relaxed mb-8 italic relative z-10">"Welcome to Sankalp Academy. Our mission is to bridge the gap between imagination and technology. Whether it's cutting-edge AI, modern programming, or creative animation and VFX, we are dedicated to equipping our students with industry-ready skills to turn their creative visions into successful digital careers."</p>
                     <div class="relative z-10">
-                        <h4 class="font-bold text-xl">Suraj Sir <span class="block md:inline text-base font-normal opacity-90">(BCA AIML, M-Tech), (Animator & VFX Artist)</span></h4>
-                        <p class="text-blue-200 text-sm mt-1">Founder & Director </p>
+                        <h3 class="font-bold text-xl">Suraj Sir <span class="block md:inline text-base font-normal opacity-90">(BCA AIML, M-Tech), (Animator &amp; VFX Artist)</span></h3>
+                        <p class="text-blue-200 text-sm mt-1">Founder &amp; Director </p>
                     </div>
                 </div>
             </div>
@@ -291,7 +310,7 @@
                 
                 <!-- Image 1 -->
                 <a href="#img1" class="relative overflow-hidden rounded-[1rem] shadow-sm group span-row-2 span-col-2">
-                    <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Sankalp Academy computer lab training" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                    <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Sankalp Academy computer lab training" loading="lazy" decoding="async" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
                     <div class="absolute inset-0 bg-primary/80 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
                         <span class="text-white font-bold font-heading border-2 border-white px-5 py-2 rounded-lg">View Image</span>
                     </div>
@@ -299,7 +318,7 @@
                 
                 <!-- Image 2 -->
                 <a href="#img2" class="relative overflow-hidden rounded-[1rem] shadow-sm group">
-                    <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Students learning computer course at Sankalp Academy" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                    <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Students learning computer course at Sankalp Academy" loading="lazy" decoding="async" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
                     <div class="absolute inset-0 bg-primary/80 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
                         <span class="text-white font-bold font-heading border-2 border-white px-5 py-2 rounded-lg">View Image</span>
                     </div>
@@ -307,7 +326,7 @@
                 
                 <!-- Image 3 -->
                 <a href="#img3" class="relative overflow-hidden rounded-[1rem] shadow-sm group span-row-2">
-                    <img src="https://images.unsplash.com/photo-1515162816999-a0c47dc192f7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Practical coding session at Sankalp Academy" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                    <img src="https://images.unsplash.com/photo-1515162816999-a0c47dc192f7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Practical coding session at Sankalp Academy" loading="lazy" decoding="async" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
                     <div class="absolute inset-0 bg-primary/80 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
                         <span class="text-white font-bold font-heading border-2 border-white px-5 py-2 rounded-lg">View Image</span>
                     </div>
@@ -315,7 +334,7 @@
                 
                 <!-- Image 4 -->
                 <a href="#img4" class="relative overflow-hidden rounded-[1rem] shadow-sm group">
-                    <img src="https://images.unsplash.com/photo-1516321497487-e288fb19713f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Group study and collaboration" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                    <img src="https://images.unsplash.com/photo-1516321497487-e288fb19713f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Group study and collaboration" loading="lazy" decoding="async" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
                     <div class="absolute inset-0 bg-primary/80 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
                         <span class="text-white font-bold font-heading border-2 border-white px-5 py-2 rounded-lg">View Image</span>
                     </div>
@@ -323,7 +342,7 @@
                 
                 <!-- Image 5 -->
                 <a href="#img5" class="relative overflow-hidden rounded-[1rem] shadow-sm group span-col-2">
-                    <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Certificate distribution ceremony" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                    <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Certificate distribution ceremony" loading="lazy" decoding="async" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
                     <div class="absolute inset-0 bg-primary/80 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
                         <span class="text-white font-bold font-heading border-2 border-white px-5 py-2 rounded-lg">View Image</span>
                     </div>
@@ -331,7 +350,7 @@
                 
                 <!-- Image 6 -->
                 <a href="#img6" class="relative overflow-hidden rounded-[1rem] shadow-sm group">
-                    <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Tech events and activities" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                    <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Tech events and activities" loading="lazy" decoding="async" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
                     <div class="absolute inset-0 bg-primary/80 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
                         <span class="text-white font-bold font-heading border-2 border-white px-5 py-2 rounded-lg">View Image</span>
                     </div>
@@ -339,7 +358,7 @@
 
                 <!-- Image 7 -->
                 <a href="#img7" class="relative overflow-hidden rounded-[1rem] shadow-sm group">
-                    <img src="https://images.unsplash.com/photo-1544111717-1b369c0d9a6c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Web development practice" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                    <img src="https://images.unsplash.com/photo-1544111717-1b369c0d9a6c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Web development practice" loading="lazy" decoding="async" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
                     <div class="absolute inset-0 bg-primary/80 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
                         <span class="text-white font-bold font-heading border-2 border-white px-5 py-2 rounded-lg">View Image</span>
                     </div>
@@ -347,7 +366,7 @@
                 
                 <!-- Image 8 -->
                 <a href="#img8" class="relative overflow-hidden rounded-[1rem] shadow-sm group span-row-2">
-                    <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Advanced programming students" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                    <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Advanced programming students" loading="lazy" decoding="async" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
                     <div class="absolute inset-0 bg-primary/80 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
                         <span class="text-white font-bold font-heading border-2 border-white px-5 py-2 rounded-lg">View Image</span>
                     </div>
@@ -355,7 +374,7 @@
                 
                 <!-- Image 9 -->
                 <a href="#img9" class="relative overflow-hidden rounded-[1rem] shadow-sm group">
-                    <img src="https://images.unsplash.com/photo-1517048676732-d61dea0d0825?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Faculty explaining concepts" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                    <img src="https://images.unsplash.com/photo-1517048676732-d61dea0d0825?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Faculty explaining concepts" loading="lazy" decoding="async" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
                     <div class="absolute inset-0 bg-primary/80 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
                         <span class="text-white font-bold font-heading border-2 border-white px-5 py-2 rounded-lg">View Image</span>
                     </div>
@@ -363,7 +382,7 @@
                 
                 <!-- Image 10 -->
                 <a href="#img10" class="relative overflow-hidden rounded-[1rem] shadow-sm group span-col-2">
-                    <img src="https://images.unsplash.com/photo-1501504905252-473c47e087f8?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Students engaging in tech discussion" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                    <img src="https://images.unsplash.com/photo-1501504905252-473c47e087f8?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Students engaging in tech discussion" loading="lazy" decoding="async" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
                     <div class="absolute inset-0 bg-primary/80 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
                         <span class="text-white font-bold font-heading border-2 border-white px-5 py-2 rounded-lg">View Image</span>
                     </div>
@@ -371,7 +390,7 @@
                 
                 <!-- Image 11 -->
                 <a href="#img11" class="relative overflow-hidden rounded-[1rem] shadow-sm group">
-                    <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Computer hardware and lab" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                    <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Computer hardware and lab" loading="lazy" decoding="async" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
                     <div class="absolute inset-0 bg-primary/80 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
                         <span class="text-white font-bold font-heading border-2 border-white px-5 py-2 rounded-lg">View Image</span>
                     </div>
@@ -379,7 +398,7 @@
                 
                 <!-- Image 12 -->
                 <a href="#img12" class="relative overflow-hidden rounded-[1rem] shadow-sm group">
-                    <img src="https://images.unsplash.com/photo-1532619675605-1ede6c2ed7be?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Group coding sessions" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                    <img src="https://images.unsplash.com/photo-1532619675605-1ede6c2ed7be?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Group coding sessions" loading="lazy" decoding="async" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
                     <div class="absolute inset-0 bg-primary/80 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
                         <span class="text-white font-bold font-heading border-2 border-white px-5 py-2 rounded-lg">View Image</span>
                     </div>
@@ -387,7 +406,7 @@
                 
                 <!-- Image 13 -->
                 <a href="#img13" class="relative overflow-hidden rounded-[1rem] shadow-sm group span-row-2">
-                    <img src="https://images.unsplash.com/photo-1542744173-8e8e53415bb0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Student focusing on assignments" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                    <img src="https://images.unsplash.com/photo-1542744173-8e8e53415bb0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Student focusing on assignments" loading="lazy" decoding="async" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
                     <div class="absolute inset-0 bg-primary/80 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
                         <span class="text-white font-bold font-heading border-2 border-white px-5 py-2 rounded-lg">View Image</span>
                     </div>
@@ -395,7 +414,7 @@
                 
                 <!-- Image 14 -->
                 <a href="#img14" class="relative overflow-hidden rounded-[1rem] shadow-sm group">
-                    <img src="https://images.unsplash.com/photo-1573164713988-8665fc963095?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Modern computer setup" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                    <img src="https://images.unsplash.com/photo-1573164713988-8665fc963095?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Modern computer setup" loading="lazy" decoding="async" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
                     <div class="absolute inset-0 bg-primary/80 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
                         <span class="text-white font-bold font-heading border-2 border-white px-5 py-2 rounded-lg">View Image</span>
                     </div>
@@ -403,7 +422,7 @@
                 
                 <!-- Image 15 -->
                 <a href="#img15" class="relative overflow-hidden rounded-[1rem] shadow-sm group">
-                    <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Students achieving success" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                    <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Students achieving success" loading="lazy" decoding="async" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
                     <div class="absolute inset-0 bg-primary/80 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
                         <span class="text-white font-bold font-heading border-2 border-white px-5 py-2 rounded-lg">View Image</span>
                     </div>
@@ -411,7 +430,7 @@
                 
                 <!-- Image 16 -->
                 <a href="#img16" class="relative overflow-hidden rounded-[1rem] shadow-sm group span-col-2">
-                    <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Classroom instruction at Sankalp" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                    <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Classroom instruction at Sankalp" loading="lazy" decoding="async" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
                     <div class="absolute inset-0 bg-primary/80 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
                         <span class="text-white font-bold font-heading border-2 border-white px-5 py-2 rounded-lg">View Image</span>
                     </div>
@@ -419,7 +438,7 @@
                 
                 <!-- Image 17 -->
                 <a href="#img17" class="relative overflow-hidden rounded-[1rem] shadow-sm group">
-                    <img src="https://images.unsplash.com/photo-1542831371-29b0f74f9713?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Student working in lab" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                    <img src="https://images.unsplash.com/photo-1542831371-29b0f74f9713?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Student working in lab" loading="lazy" decoding="async" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
                     <div class="absolute inset-0 bg-primary/80 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
                         <span class="text-white font-bold font-heading border-2 border-white px-5 py-2 rounded-lg">View Image</span>
                     </div>
@@ -427,7 +446,7 @@
                 
                 <!-- Image 18 -->
                 <a href="#img18" class="relative overflow-hidden rounded-[1rem] shadow-sm group">
-                    <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Training environment" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                    <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Training environment" loading="lazy" decoding="async" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
                     <div class="absolute inset-0 bg-primary/80 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
                         <span class="text-white font-bold font-heading border-2 border-white px-5 py-2 rounded-lg">View Image</span>
                     </div>
@@ -435,15 +454,15 @@
                 
                 <!-- Image 19 -->
                 <a href="#img19" class="relative overflow-hidden rounded-[1rem] shadow-sm group">
-                    <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Advanced tech training" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                    <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Advanced tech training" loading="lazy" decoding="async" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
                     <div class="absolute inset-0 bg-primary/80 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
                         <span class="text-white font-bold font-heading border-2 border-white px-5 py-2 rounded-lg">View Image</span>
                     </div>
                 </a>
                 
                 <!-- Image 20 -->
-                <a href="#img20" class="relative overflow-hidden rounded-[1rem] shadow-sm group span-row-2">
-                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Computer lab view" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                <a href="#img20" class="relative overflow-hidden rounded-[1rem] shadow-sm group">
+                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Computer lab view" loading="lazy" decoding="async" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
                     <div class="absolute inset-0 bg-primary/80 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
                         <span class="text-white font-bold font-heading border-2 border-white px-5 py-2 rounded-lg">View Image</span>
                     </div>
@@ -451,31 +470,31 @@
                 
                 <!-- Image 21 -->
                 <a href="#img21" class="relative overflow-hidden rounded-[1rem] shadow-sm group">
-                    <img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Classroom atmosphere" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                    <img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Classroom atmosphere" loading="lazy" decoding="async" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
                     <div class="absolute inset-0 bg-primary/80 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
                         <span class="text-white font-bold font-heading border-2 border-white px-5 py-2 rounded-lg">View Image</span>
                     </div>
                 </a>
                 
                 <!-- Image 22 -->
-                <a href="#img22" class="relative overflow-hidden rounded-[1rem] shadow-sm group">
-                    <img src="https://images.unsplash.com/photo-1616469829581-73993eb86b02?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Student collaboration" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                <a href="#img22" class="relative overflow-hidden rounded-[1rem] shadow-sm group lg-span-col-2">
+                    <img src="https://images.unsplash.com/photo-1616469829581-73993eb86b02?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Student collaboration" loading="lazy" decoding="async" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
                     <div class="absolute inset-0 bg-primary/80 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
                         <span class="text-white font-bold font-heading border-2 border-white px-5 py-2 rounded-lg">View Image</span>
                     </div>
                 </a>
                 
                 <!-- Image 23 -->
-                <a href="#img23" class="relative overflow-hidden rounded-[1rem] shadow-sm group span-col-2">
-                    <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Group project work" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                <a href="#img23" class="relative overflow-hidden rounded-[1rem] shadow-sm group lg-span-col-2">
+                    <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Group project work" loading="lazy" decoding="async" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
                     <div class="absolute inset-0 bg-primary/80 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
                         <span class="text-white font-bold font-heading border-2 border-white px-5 py-2 rounded-lg">View Image</span>
                     </div>
                 </a>
                 
-                <!-- Image 24 -->
-                <a href="#img24" class="relative overflow-hidden rounded-[1rem] shadow-sm group">
-                    <img src="https://images.unsplash.com/photo-1626785774573-4b799315345d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Celebrating success at Sankalp Academy" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                <!-- Image 24 (fills bottom row cleanly on 2-col, 3-col, and 4-col grids) -->
+                <a href="#img24" class="relative overflow-hidden rounded-[1rem] shadow-sm group span-col-2 md-span-col-1">
+                    <img src="https://images.unsplash.com/photo-1626785774573-4b799315345d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Celebrating success at Sankalp Academy" loading="lazy" decoding="async" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
                     <div class="absolute inset-0 bg-primary/80 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
                         <span class="text-white font-bold font-heading border-2 border-white px-5 py-2 rounded-lg">View Image</span>
                     </div>
@@ -485,91 +504,131 @@
         </div>
         
         <!-- Lightboxes -->
-        <a href="#_" class="lightbox-target" id="img1"><img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="max-w-4xl max-h-[90vh] rounded-xl shadow-2xl"></a>
-        <a href="#_" class="lightbox-target" id="img2"><img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="max-w-4xl max-h-[90vh] rounded-xl shadow-2xl"></a>
-        <a href="#_" class="lightbox-target" id="img3"><img src="https://images.unsplash.com/photo-1515162816999-a0c47dc192f7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="max-w-4xl max-h-[90vh] rounded-xl shadow-2xl"></a>
-        <a href="#_" class="lightbox-target" id="img4"><img src="https://images.unsplash.com/photo-1516321497487-e288fb19713f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="max-w-4xl max-h-[90vh] rounded-xl shadow-2xl"></a>
-        <a href="#_" class="lightbox-target" id="img5"><img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="max-w-4xl max-h-[90vh] rounded-xl shadow-2xl"></a>
-        <a href="#_" class="lightbox-target" id="img6"><img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="max-w-4xl max-h-[90vh] rounded-xl shadow-2xl"></a>
-        <a href="#_" class="lightbox-target" id="img7"><img src="https://images.unsplash.com/photo-1544111717-1b369c0d9a6c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="max-w-4xl max-h-[90vh] rounded-xl shadow-2xl"></a>
-        <a href="#_" class="lightbox-target" id="img8"><img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="max-w-4xl max-h-[90vh] rounded-xl shadow-2xl"></a>
-        <a href="#_" class="lightbox-target" id="img9"><img src="https://images.unsplash.com/photo-1517048676732-d61dea0d0825?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="max-w-4xl max-h-[90vh] rounded-xl shadow-2xl"></a>
-        <a href="#_" class="lightbox-target" id="img10"><img src="https://images.unsplash.com/photo-1501504905252-473c47e087f8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="max-w-4xl max-h-[90vh] rounded-xl shadow-2xl"></a>
-        <a href="#_" class="lightbox-target" id="img11"><img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="max-w-4xl max-h-[90vh] rounded-xl shadow-2xl"></a>
-        <a href="#_" class="lightbox-target" id="img12"><img src="https://images.unsplash.com/photo-1532619675605-1ede6c2ed7be?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="max-w-4xl max-h-[90vh] rounded-xl shadow-2xl"></a>
-        <a href="#_" class="lightbox-target" id="img13"><img src="https://images.unsplash.com/photo-1542744173-8e8e53415bb0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="max-w-4xl max-h-[90vh] rounded-xl shadow-2xl"></a>
-        <a href="#_" class="lightbox-target" id="img14"><img src="https://images.unsplash.com/photo-1573164713988-8665fc963095?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="max-w-4xl max-h-[90vh] rounded-xl shadow-2xl"></a>
-        <a href="#_" class="lightbox-target" id="img15"><img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="max-w-4xl max-h-[90vh] rounded-xl shadow-2xl"></a>
-        <a href="#_" class="lightbox-target" id="img16"><img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="max-w-4xl max-h-[90vh] rounded-xl shadow-2xl"></a>
-        <a href="#_" class="lightbox-target" id="img17"><img src="https://images.unsplash.com/photo-1542831371-29b0f74f9713?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="max-w-4xl max-h-[90vh] rounded-xl shadow-2xl"></a>
-        <a href="#_" class="lightbox-target" id="img18"><img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="max-w-4xl max-h-[90vh] rounded-xl shadow-2xl"></a>
-        <a href="#_" class="lightbox-target" id="img19"><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="max-w-4xl max-h-[90vh] rounded-xl shadow-2xl"></a>
-        <a href="#_" class="lightbox-target" id="img20"><img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="max-w-4xl max-h-[90vh] rounded-xl shadow-2xl"></a>
-        <a href="#_" class="lightbox-target" id="img21"><img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="max-w-4xl max-h-[90vh] rounded-xl shadow-2xl"></a>
-        <a href="#_" class="lightbox-target" id="img22"><img src="https://images.unsplash.com/photo-1616469829581-73993eb86b02?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="max-w-4xl max-h-[90vh] rounded-xl shadow-2xl"></a>
-        <a href="#_" class="lightbox-target" id="img23"><img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="max-w-4xl max-h-[90vh] rounded-xl shadow-2xl"></a>
-        <a href="#_" class="lightbox-target" id="img24"><img src="https://images.unsplash.com/photo-1626785774573-4b799315345d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="max-w-4xl max-h-[90vh] rounded-xl shadow-2xl"></a>
+        <a href="#gallery" class="lightbox-target" id="img1" aria-label="Close image preview"><img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Sankalp Academy computer lab training" loading="lazy" decoding="async" class="rounded-xl shadow-2xl"></a>
+        <a href="#gallery" class="lightbox-target" id="img2" aria-label="Close image preview"><img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Students learning computer course at Sankalp Academy" loading="lazy" decoding="async" class="rounded-xl shadow-2xl"></a>
+        <a href="#gallery" class="lightbox-target" id="img3" aria-label="Close image preview"><img src="https://images.unsplash.com/photo-1515162816999-a0c47dc192f7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Practical coding session at Sankalp Academy" loading="lazy" decoding="async" class="rounded-xl shadow-2xl"></a>
+        <a href="#gallery" class="lightbox-target" id="img4" aria-label="Close image preview"><img src="https://images.unsplash.com/photo-1516321497487-e288fb19713f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Group study and collaboration" loading="lazy" decoding="async" class="rounded-xl shadow-2xl"></a>
+        <a href="#gallery" class="lightbox-target" id="img5" aria-label="Close image preview"><img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Certificate distribution ceremony" loading="lazy" decoding="async" class="rounded-xl shadow-2xl"></a>
+        <a href="#gallery" class="lightbox-target" id="img6" aria-label="Close image preview"><img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Tech events and activities" loading="lazy" decoding="async" class="rounded-xl shadow-2xl"></a>
+        <a href="#gallery" class="lightbox-target" id="img7" aria-label="Close image preview"><img src="https://images.unsplash.com/photo-1544111717-1b369c0d9a6c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Web development practice" loading="lazy" decoding="async" class="rounded-xl shadow-2xl"></a>
+        <a href="#gallery" class="lightbox-target" id="img8" aria-label="Close image preview"><img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Advanced programming students" loading="lazy" decoding="async" class="rounded-xl shadow-2xl"></a>
+        <a href="#gallery" class="lightbox-target" id="img9" aria-label="Close image preview"><img src="https://images.unsplash.com/photo-1517048676732-d61dea0d0825?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Faculty explaining concepts" loading="lazy" decoding="async" class="rounded-xl shadow-2xl"></a>
+        <a href="#gallery" class="lightbox-target" id="img10" aria-label="Close image preview"><img src="https://images.unsplash.com/photo-1501504905252-473c47e087f8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Students engaging in tech discussion" loading="lazy" decoding="async" class="rounded-xl shadow-2xl"></a>
+        <a href="#gallery" class="lightbox-target" id="img11" aria-label="Close image preview"><img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Computer hardware and lab" loading="lazy" decoding="async" class="rounded-xl shadow-2xl"></a>
+        <a href="#gallery" class="lightbox-target" id="img12" aria-label="Close image preview"><img src="https://images.unsplash.com/photo-1532619675605-1ede6c2ed7be?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Group coding sessions" loading="lazy" decoding="async" class="rounded-xl shadow-2xl"></a>
+        <a href="#gallery" class="lightbox-target" id="img13" aria-label="Close image preview"><img src="https://images.unsplash.com/photo-1542744173-8e8e53415bb0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Student focusing on assignments" loading="lazy" decoding="async" class="rounded-xl shadow-2xl"></a>
+        <a href="#gallery" class="lightbox-target" id="img14" aria-label="Close image preview"><img src="https://images.unsplash.com/photo-1573164713988-8665fc963095?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Modern computer setup" loading="lazy" decoding="async" class="rounded-xl shadow-2xl"></a>
+        <a href="#gallery" class="lightbox-target" id="img15" aria-label="Close image preview"><img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Students achieving success" loading="lazy" decoding="async" class="rounded-xl shadow-2xl"></a>
+        <a href="#gallery" class="lightbox-target" id="img16" aria-label="Close image preview"><img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Classroom instruction at Sankalp" loading="lazy" decoding="async" class="rounded-xl shadow-2xl"></a>
+        <a href="#gallery" class="lightbox-target" id="img17" aria-label="Close image preview"><img src="https://images.unsplash.com/photo-1542831371-29b0f74f9713?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Student working in lab" loading="lazy" decoding="async" class="rounded-xl shadow-2xl"></a>
+        <a href="#gallery" class="lightbox-target" id="img18" aria-label="Close image preview"><img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Training environment" loading="lazy" decoding="async" class="rounded-xl shadow-2xl"></a>
+        <a href="#gallery" class="lightbox-target" id="img19" aria-label="Close image preview"><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Advanced tech training" loading="lazy" decoding="async" class="rounded-xl shadow-2xl"></a>
+        <a href="#gallery" class="lightbox-target" id="img20" aria-label="Close image preview"><img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Computer lab view" loading="lazy" decoding="async" class="rounded-xl shadow-2xl"></a>
+        <a href="#gallery" class="lightbox-target" id="img21" aria-label="Close image preview"><img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Classroom atmosphere" loading="lazy" decoding="async" class="rounded-xl shadow-2xl"></a>
+        <a href="#gallery" class="lightbox-target" id="img22" aria-label="Close image preview"><img src="https://images.unsplash.com/photo-1616469829581-73993eb86b02?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Student collaboration" loading="lazy" decoding="async" class="rounded-xl shadow-2xl"></a>
+        <a href="#gallery" class="lightbox-target" id="img23" aria-label="Close image preview"><img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Group project work" loading="lazy" decoding="async" class="rounded-xl shadow-2xl"></a>
+        <a href="#gallery" class="lightbox-target" id="img24" aria-label="Close image preview"><img src="https://images.unsplash.com/photo-1626785774573-4b799315345d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Celebrating success at Sankalp Academy" loading="lazy" decoding="async" class="rounded-xl shadow-2xl"></a>
     </section>
+    </main>
 
-        <!-- Footer -->
-    <footer class="bg-gray-900 text-gray-300 py-12 border-t border-gray-800">
-        <div class="container max-w-6xl mx-auto">
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
-                <div class="col-span-1 md:col-span-1">
-                    <img src="assets/logo.png" alt="Sankalp Computer Academy Logo" class="h-12 w-auto mb-4">
-                    <p class="text-sm mb-4">Hyderganj ki Trusted Computer Academy. Providing practical, job-ready digital education.</p>
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="site-footer-grid">
+                <div>
+                    <a href="index.html" class="footer-brand-badge" aria-label="Sankalp Computer Academy Home">
+                        <picture>
+                            <source srcset="assets/logo.webp" type="image/webp">
+                            <img src="assets/logo.png" alt="Sankalp Computer Academy Logo" width="560" height="159" loading="lazy" decoding="async" class="footer-brand-logo">
+                        </picture>
+                    </a>
+                    <p class="footer-brand-desc">Sankalp Computer Academy in Hyderganj, Ayodhya provides 100% practical computer education and job-oriented skill training with dedicated lab support.</p>
+                    <div class="footer-social-list" aria-label="Direct contact and social channels">
+                        <a href="https://wa.me/918808800266?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20Sankalp%20Computer%20Academy%20%F0%9F%91%8B%0A%0A%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20%E0%A4%86%E0%A4%AA%E0%A4%95%E0%A5%87%20computer%20courses%20%E0%A4%94%E0%A4%B0%20admission%20%E0%A4%95%E0%A5%87%20%E0%A4%AC%E0%A4%BE%E0%A4%B0%E0%A5%87%20%E0%A4%AE%E0%A5%87%E0%A4%82%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%8F%E0%A5%A4" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Chat on WhatsApp">
+                            <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
+                        </a>
+                        <a href="tel:8808800266" class="footer-social-link" aria-label="Call Sankalp Computer Academy">
+                            <i data-lucide="phone" class="w-4 h-4"></i> Call
+                        </a>
+                        <a href="mailto:sankalpacademy.in@gmail.com" class="footer-social-link" aria-label="Email Sankalp Computer Academy">
+                            <i data-lucide="mail" class="w-4 h-4"></i> Email
+                        </a>
+                    </div>
                 </div>
                 
                 <div>
-                    <h4 class="text-white font-bold font-heading mb-4">Quick Links</h4>
-                    <ul class="space-y-2 text-sm">
-                        <li><a href="index.html" class="hover:text-white transition">Home</a></li>
-                        <li><a href="courses.html" class="hover:text-white transition">Courses</a></li>
-                        <li><a href="about.html" class="hover:text-white transition">About Academy</a></li>
-                        <li><a href="contact.html" class="hover:text-white transition">Contact Us</a></li>
+                    <h2 class="site-footer-title">Quick Links</h2>
+                    <ul class="site-footer-list">
+                        <li><a href="index.html" class="site-footer-link">Home</a></li>
+                        <li><a href="courses.html" class="site-footer-link">Courses</a></li>
+                        <li><a href="about.html" class="site-footer-link">About Academy</a></li>
+                        <li><a href="contact.html" class="site-footer-link">Contact Us</a></li>
+                        <li><a href="admission.html" class="site-footer-link">Online Admission</a></li>
+                        <li><a href="notebook.html" class="site-footer-link">Study Notebooks</a></li>
                     </ul>
                 </div>
                 
                 <div>
-                    <h4 class="text-white font-bold font-heading mb-4">Popular Courses</h4>
-                    <ul class="space-y-2 text-sm">
-                        <li><a href="course-details.html?id=adca-plus" class="hover:text-white transition">ADCA Plus</a></li>
-                        <li><a href="course-details.html?id=tally-prime" class="hover:text-white transition">Tally Prime</a></li>
-                        <li><a href="course-details.html?id=web-development" class="hover:text-white transition">Web Development</a></li>
-                        <li><a href="course-details.html?id=python" class="hover:text-white transition">Python Programming</a></li>
+                    <h2 class="site-footer-title">Popular Courses</h2>
+                    <ul class="site-footer-list">
+                        <li><a href="course-details.html?id=adca-plus" class="site-footer-link">ADCA Plus</a></li>
+                        <li><a href="course-details.html?id=o-level" class="site-footer-link">O-Level (NIELIT)</a></li>
+                        <li><a href="course-details.html?id=tally-prime" class="site-footer-link">Tally Prime</a></li>
+                        <li><a href="course-details.html?id=ccc" class="site-footer-link">CCC</a></li>
+                        <li><a href="course-details.html?id=web-development" class="site-footer-link">Web Development</a></li>
+                        <li><a href="course-details.html?id=graphic-designing" class="site-footer-link">Graphic Designing</a></li>
                     </ul>
                 </div>
                 
                 <div>
-                    <h4 class="text-white font-bold font-heading mb-4">Contact</h4>
-                    <ul class="space-y-2 text-sm">
-                        <li class="flex items-start"><i data-lucide="map-pin" class="w-4 h-4 mr-2 mt-1 flex-shrink-0"></i> Hyderganj, UP</li>
-                        <li class="flex items-center"><i data-lucide="phone" class="w-4 h-4 mr-2 flex-shrink-0"></i> <a href="tel:8808800266" class="hover:text-white">+91 8808800266</a></li>
-                        <li class="flex items-center"><i data-lucide="mail" class="w-4 h-4 mr-2 flex-shrink-0"></i> <a href="mailto:sankalpacademy.in@gmail.com" class="hover:text-white">sankalpacademy.in@gmail.com</a></li>
+                    <h2 class="site-footer-title">Contact Information</h2>
+                    <ul class="site-footer-contact">
+                        <li class="site-footer-contact-item">
+                            <i data-lucide="map-pin" class="w-4 h-4"></i>
+                            <span>Hyderganj Market, Ayodhya, Uttar Pradesh</span>
+                        </li>
+                        <li class="site-footer-contact-item">
+                            <i data-lucide="phone" class="w-4 h-4"></i>
+                            <a href="tel:8808800266">+91 8808800266</a>
+                        </li>
+                        <li class="site-footer-contact-item">
+                            <i data-lucide="mail" class="w-4 h-4"></i>
+                            <a href="mailto:sankalpacademy.in@gmail.com">sankalpacademy.in@gmail.com</a>
+                        </li>
+                        <li class="site-footer-contact-item">
+                            <i data-lucide="clock" class="w-4 h-4"></i>
+                            <span>Mon – Sat, 8:00 AM – 8:00 PM</span>
+                        </li>
                     </ul>
                 </div>
             </div>
             
-            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-sm">
+            <div class="site-footer-bottom">
                 <p>&copy; 2027 Sankalp Computer Academy. All Rights Reserved.</p>
+                <p>Hyderganj, Ayodhya, Uttar Pradesh</p>
             </div>
         </div>
     </footer>
 
     <!-- Floating WhatsApp Button -->
-    <a href="https://wa.me/918808800266?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20Sankalp%20Computer%20Academy%20%F0%9F%91%8B%0A%0A%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20%E0%A4%86%E0%A4%AA%E0%A4%95%E0%A5%87%20computer%20courses%20%E0%A4%94%E0%A4%B0%20admission%20%E0%A4%95%E0%A5%87%20%E0%A4%AC%E0%A4%BE%E0%A4%B0%E0%A5%87%20%E0%A4%AE%E0%A5%87%E0%A4%82%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%8F%E0%A5%A4%0A%0A%E0%A4%95%E0%A5%83%E0%A4%AA%E0%A4%AF%E0%A4%BE%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20courses%2C%20fees%20%E0%A4%94%E0%A4%B0%20admission%20process%20%E0%A4%95%E0%A5%80%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%A6%E0%A5%87%E0%A4%82%E0%A5%A4%0A%0A%E0%A4%A7%E0%A4%A8%E0%A5%8D%E0%A4%AF%E0%A4%B5%E0%A4%BE%E0%A4%A6%20%F0%9F%99%8F" target="_blank" class="fixed bottom-6 right-6 bg-green-500 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-lg hover:bg-green-600 transition z-50 animate-bounce-slow" aria-label="WhatsApp Us">
-        <i data-lucide="message-circle" class="w-8 h-8"></i>
+    <a href="https://wa.me/918808800266?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20Sankalp%20Computer%20Academy%20%F0%9F%91%8B%0A%0A%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20%E0%A4%86%E0%A4%AA%E0%A4%95%E0%A5%87%20computer%20courses%20%E0%A4%94%E0%A4%B0%20admission%20%E0%A4%95%E0%A5%87%20%E0%A4%AC%E0%A4%BE%E0%A4%B0%E0%A5%87%20%E0%A4%AE%E0%A5%87%E0%A4%82%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%8F%E0%A5%A4%0A%0A%E0%A4%95%E0%A5%83%E0%A4%AA%E0%A4%AF%E0%A4%BE%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20courses%2C%20fees%20%E0%A4%94%E0%A4%B0%20admission%20process%20%E0%A4%95%E0%A5%80%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%A6%E0%A5%87%E0%A4%82%E0%A5%A4%0A%0A%E0%A4%A7%E0%A4%A8%E0%A5%8D%E0%A4%AF%E0%A4%B5%E0%A4%BE%E0%A4%A6%20%F0%9F%99%8F" target="_blank" rel="noopener noreferrer" class="floating-cta-btn floating-wa-btn" aria-label="WhatsApp Us">
+        <i data-lucide="message-circle" class="w-6 h-6"></i>
     </a>
     
     <!-- Floating Mobile Call Button (Visible only on mobile) -->
-    <a href="tel:8808800266" class="fixed bottom-6 left-6 bg-primary text-white w-14 h-14 rounded-full flex items-center justify-center shadow-lg hover:bg-primary-hover transition z-50 md:hidden" aria-label="Call Us">
-        <i data-lucide="phone" class="w-6 h-6"></i>
+    <a href="tel:8808800266" class="floating-cta-btn floating-call-btn" aria-label="Call Us">
+        <i data-lucide="phone" class="w-5 h-5"></i>
     </a>
 
     <!-- Scripts -->
     <script src="scripts/main.js"></script>
     <script>
         lucide.createIcons();
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && /^#img\d+$/.test(window.location.hash)) {
+                window.location.hash = '#gallery';
+            }
+        });
     </script>
 </body>
 </html>
