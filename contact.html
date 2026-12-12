@@ -13,10 +13,9 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
     <link rel="stylesheet" href="styles/utilities.css?v=12">
-    <link rel="stylesheet" href="styles/main.css?v=12">
-    <link rel="stylesheet" href="styles/home-extras.css?v=12">
-    
-    
+    <link rel="stylesheet" href="styles/main.css?v=17">
+    <link rel="stylesheet" href="styles/home-extras.css?v=17">
+    <link rel="stylesheet" href="styles/contact.css?v=13">
 </head>
 <body class="bg-background">
     <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -26,7 +25,7 @@
             <a href="index.html" class="logo" aria-label="Sankalp Computer Academy Home">
                 <picture>
                     <source srcset="assets/logo.webp" type="image/webp">
-                    <img src="assets/logo.png" alt="Sankalp Computer Academy Logo" class="logo-img" width="560" height="159">
+                    <img src="assets/logo.png" alt="Sankalp Computer Academy Logo" class="logo-img" width="560" height="159" decoding="async">
                 </picture>
             </a>
 
@@ -39,6 +38,19 @@
                 </ul>
                 <div class="mobile-nav-cta">
                     <button type="button" onclick="openApplyModal()" class="btn btn-primary w-full">Admission Enquiry</button>
+                    <div class="mobile-nav-contacts">
+                        <div class="mobile-nav-contact-row">
+                            <span class="mobile-nav-contact-label">Primary WhatsApp &amp; Call</span>
+                            <span class="mobile-nav-contact-actions">
+                                <a href="tel:8808800266" class="mobile-nav-tel">+91 8808800266</a>
+                                <a href="https://wa.me/918808800266?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20Sankalp%20Computer%20Academy" target="_blank" rel="noopener noreferrer" class="mobile-nav-wa">WhatsApp</a>
+                            </span>
+                        </div>
+                        <div class="mobile-nav-contact-row mobile-nav-contact-row--secondary">
+                            <span class="mobile-nav-contact-label">Additional Contact</span>
+                            <a href="tel:8808807636" class="mobile-nav-tel-secondary">+91 8808807636</a>
+                        </div>
+                    </div>
                 </div>
             </nav>
 
@@ -53,257 +65,372 @@
         </div>
     </header>
 
-    <!-- Page Hero -->
     <main id="main-content">
-    <div class="page-hero text-white py-24 text-center relative overflow-hidden" style="background: linear-gradient(rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.95)), url('https://images.unsplash.com/photo-1516321497487-e288fb19713f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover;">
-        <div class="container max-w-4xl mx-auto relative z-10">
-            <span class="inline-block px-3 py-1 bg-white/10 text-blue-200 text-sm font-bold rounded-full mb-4 border border-white/20">Get In Touch</span>
-            <h1 class="text-4xl md:text-5xl font-bold font-heading mb-6">Contact Sankalp Academy</h1>
-            <p class="text-xl text-blue-100 max-w-2xl mx-auto">Have questions about courses, fees or admission? Our dedicated support team is here to help you start your journey.</p>
+    <!-- Contact Hero Section -->
+    <section class="contact-hero">
+        <div class="container">
+            <div class="contact-hero-inner">
+                <nav class="contact-breadcrumb" aria-label="Breadcrumb">
+                    <a href="index.html">Home</a>
+                    <span class="contact-breadcrumb-sep" aria-hidden="true">&gt;</span>
+                    <span aria-current="page">Contact</span>
+                </nav>
+                <h1 class="contact-hero-title">Get in Touch with Sankalp Academy</h1>
+                <p class="contact-hero-subtitle">Have questions about courses, fees or admission? Our team is here to guide you and help you choose the right computer course.</p>
+            </div>
         </div>
-    </div>
-
-    <style>
-        .contact-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 1.5rem;
-            margin-bottom: 4rem;
-        }
-        @media (min-width: 768px) {
-            .contact-grid {
-                grid-template-columns: repeat(3, 1fr);
-            }
-            .contact-split-grid {
-                display: grid;
-                grid-template-columns: 1fr 1fr;
-                gap: 2rem;
-                align-items: stretch;
-            }
-        }
-        @media (max-width: 767px) {
-            .contact-split-grid {
-                display: grid;
-                grid-template-columns: 1fr;
-                gap: 2rem;
-            }
-        }
-        .contact-info-card {
-            background-color: white;
-            border-radius: 1rem;
-            padding: 2rem;
-            text-align: center;
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-            border: 1px solid #f3f4f6;
-            transition: transform 0.3s, box-shadow 0.3s;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-        .contact-info-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
-        }
-        .icon-wrapper {
-            width: 4rem;
-            height: 4rem;
-            border-radius: 9999px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 1.5rem;
-            border: 4px solid white;
-            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-        }
-        
-        .whatsapp-card {
-            background: linear-gradient(to bottom right, #f0fdf4, #d1fae5);
-            padding: 2.5rem;
-            border-radius: 1.5rem;
-            border: 1px solid #bbf7d0;
-            position: relative;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
-        .whatsapp-bg-shape-1 {
-            position: absolute;
-            top: -2.5rem;
-            right: -2.5rem;
-            width: 10rem;
-            height: 10rem;
-            background-color: #22c55e;
-            border-radius: 9999px;
-            opacity: 0.1;
-        }
-        .whatsapp-bg-shape-2 {
-            position: absolute;
-            bottom: -2.5rem;
-            left: -2.5rem;
-            width: 8rem;
-            height: 8rem;
-            background-color: #10b981;
-            border-radius: 9999px;
-            opacity: 0.1;
-        }
-        .whatsapp-icon-box {
-            width: 5rem;
-            height: 5rem;
-            background-color: #22c55e;
-            color: white;
-            border-radius: 1rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 2rem;
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-            transform: rotate(3deg);
-            position: relative;
-            z-index: 10;
-        }
-        
-        .map-card {
-            background-color: white;
-            padding: 0.5rem;
-            border-radius: 1.5rem;
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-            border: 1px solid #f3f4f6;
-            min-height: 400px;
-        }
-        .map-card iframe {
-            width: 100%;
-            height: 100%;
-            border: 0;
-            border-radius: 1rem;
-        }
-        
-        .faq-card {
-            background-color: white;
-            padding: 1.5rem;
-            border-radius: 1rem;
-            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-            border: 1px solid #f3f4f6;
-            margin-bottom: 1rem;
-            transition: border-color 0.3s;
-        }
-        .faq-card:hover {
-            border-color: #bfdbfe;
-        }
-        .faq-title {
-            font-weight: 700;
-            font-size: 1.125rem;
-            color: var(--primary);
-            margin-bottom: 0.5rem;
-            display: flex;
-            align-items: center;
-        }
-        .faq-text {
-            color: var(--text-secondary);
-            padding-left: 1.75rem;
-        }
-        
-        .hero-badge {
-            display: inline-block;
-            padding: 0.25rem 0.75rem;
-            background-color: rgba(255, 255, 255, 0.1);
-            color: #bfdbfe;
-            font-size: 0.875rem;
-            font-weight: 700;
-            border-radius: 9999px;
-            margin-bottom: 1rem;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-        }
-        .page-hero-contact {
-            padding: 5rem 0;
-            text-align: center;
-            color: white;
-            position: relative;
-        }
-        .contact-content-wrapper {
-            padding: 4rem 0;
-            background-color: var(--background);
-        }
-    </style>
+    </section>
 
     <section class="contact-content-wrapper">
-        <div class="container mx-auto px-4 max-w-6xl">
+        <div class="container">
             <h2 class="sr-only">Contact Channels</h2>
-            <!-- 3 Info Cards -->
+            <!-- 3 Clickable Info Cards -->
             <div class="contact-grid">
-                <!-- Card 1 -->
-                <div class="contact-info-card">
-                    <div class="icon-wrapper bg-blue-50 text-primary">
+                <!-- Card 1: Visit Us -->
+                <a href="https://www.google.com/maps/search/?api=1&query=Hyderganj+Market%2C+Ayodhya%2C+Uttar+Pradesh%2C+India" target="_blank" rel="noopener noreferrer" class="contact-info-card">
+                    <div class="contact-info-icon">
                         <i data-lucide="map-pin" class="w-6 h-6"></i>
                     </div>
-                    <h3 class="text-xl font-bold font-heading text-primary mb-2">Visit Us</h3>
-                    <p class="text-secondary text-sm">Hyderganj Market, Ayodhya<br>Uttar Pradesh, India</p>
-                </div>
-                <!-- Card 2 -->
+                    <h3 class="contact-card-title">Visit Us</h3>
+                    <p class="contact-card-desc">
+                        Hyderganj Market, Ayodhya, Uttar Pradesh, India.
+                    </p>
+                    <div class="contact-card-footer">
+                        <span class="contact-card-action">
+                            Open in Google Maps <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Card 2: Call & WhatsApp (Both Official Numbers) -->
                 <div class="contact-info-card">
-                    <div class="icon-wrapper bg-green-50 text-success">
+                    <div class="contact-info-icon">
                         <i data-lucide="phone" class="w-6 h-6"></i>
                     </div>
-                    <h3 class="text-xl font-bold font-heading text-primary mb-2">Call & WhatsApp</h3>
-                    <p class="text-secondary text-sm">+91 8808800266<br>Available Mon-Sat, 8am-8pm</p>
+                    <h3 class="contact-card-title">Call &amp; WhatsApp</h3>
+                    <div class="contact-card-dual-links">
+                        <div class="contact-primary-box">
+                            <span class="contact-primary-label">Primary WhatsApp &amp; Call</span>
+                            <a href="tel:8808800266" class="contact-primary-tel">+91 8808800266</a>
+                            <div class="contact-primary-actions">
+                                <a href="tel:8808800266" class="contact-mini-btn" aria-label="Call Primary Number 8808800266">
+                                    <i data-lucide="phone-call" class="w-4 h-4"></i> Call Now
+                                </a>
+                                <a href="https://wa.me/918808800266?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20Sankalp%20Computer%20Academy%20%F0%9F%91%8B%0A%0A%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20%E0%A4%86%E0%A4%AA%E0%A4%95%E0%A5%87%20computer%20courses%20%E0%A4%94%E0%A4%B0%20admission%20%E0%A4%95%E0%A5%87%20%E0%A4%AC%E0%A4%BE%E0%A4%B0%E0%A5%87%20%E0%A4%AE%E0%A5%87%E0%A4%82%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%8F%E0%A5%A4" target="_blank" rel="noopener noreferrer" class="contact-mini-btn contact-mini-btn--wa" aria-label="WhatsApp Primary Number 8808800266">
+                                    <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
+                                </a>
+                            </div>
+                        </div>
+                        <div class="contact-secondary-line">
+                            <span class="contact-secondary-label">Additional Contact:</span>
+                            <a href="tel:8808807636" class="contact-secondary-tel">+91 8808807636</a>
+                        </div>
+                    </div>
                 </div>
-                <!-- Card 3 -->
-                <div class="contact-info-card">
-                    <div class="icon-wrapper bg-purple-50 text-purple-600">
+
+                <!-- Card 3: Email Us -->
+                <a href="mailto:sankalpacademy.in@gmail.com" class="contact-info-card">
+                    <div class="contact-info-icon">
                         <i data-lucide="mail" class="w-6 h-6"></i>
                     </div>
-                    <h3 class="text-xl font-bold font-heading text-primary mb-2">Email Us</h3>
-                    <p class="text-secondary text-sm">sankalpacademy.in@gmail.com<br>24/7 Email Support</p>
-                </div>
+                    <h3 class="contact-card-title">Email Us</h3>
+                    <p class="contact-card-desc">
+                        <span class="contact-email-address">sankalpacademy.in@gmail.com</span>
+                        <span class="contact-card-sub">For admission &amp; course queries</span>
+                    </p>
+                    <div class="contact-card-footer">
+                        <span class="contact-card-action">
+                            Send Email <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                        </span>
+                    </div>
+                </a>
             </div>
 
             <!-- WhatsApp & Map Split -->
-            <div class="contact-split-grid mb-12">
-                <!-- WhatsApp Block -->
+            <div class="contact-split-grid">
+                <!-- WhatsApp Contact Panel -->
                 <div class="whatsapp-card">
-                    <div class="whatsapp-bg-shape-1"></div>
-                    <div class="whatsapp-bg-shape-2"></div>
-                    
-                    <div class="whatsapp-icon-box">
-                        <i data-lucide="message-circle" class="w-8 h-8"></i>
+                    <div class="whatsapp-bg-shape-1" aria-hidden="true"></div>
+                    <div class="whatsapp-bg-shape-2" aria-hidden="true"></div>
+
+                    <div class="whatsapp-card-content">
+                        <div class="whatsapp-header-row">
+                            <div class="whatsapp-icon-box" aria-hidden="true">
+                                <i data-lucide="message-circle" class="w-6 h-6"></i>
+                            </div>
+                            <span class="whatsapp-badge">Direct WhatsApp Support</span>
+                        </div>
+
+                        <h2 class="whatsapp-title">Instant Answers via WhatsApp</h2>
+                        <p class="whatsapp-desc">Skip the long forms and emails! Send us a direct message on WhatsApp. Our admission team can help you choose the right course.</p>
                     </div>
-                    
-                    <h2 class="text-3xl font-bold font-heading text-primary mb-4 relative" style="z-index: 10;">Instant Answers via WhatsApp</h2>
-                    <p class="text-secondary mb-8 text-lg relative leading-relaxed" style="z-index: 10;">Skip the long forms and emails! Click the button below to send us a direct message on WhatsApp. Our admission counselors are ready to help you choose the right course instantly.</p>
-                    
-                    <a href="https://wa.me/918808800266?text=Hello" target="_blank" class="bg-green-500 hover:bg-green-600 text-white font-bold py-4 px-8 rounded-xl flex items-center justify-center text-lg transition shadow-md w-full" style="position: relative; z-index: 10;">
-                        <i data-lucide="message-circle" class="w-6 h-6 mr-2"></i> Chat with us Now
-                    </a>
+
+                    <div class="whatsapp-actions">
+                        <a href="https://wa.me/918808800266?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20Sankalp%20Computer%20Academy%20%F0%9F%91%8B%0A%0A%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20%E0%A4%86%E0%A4%AA%E0%A4%95%E0%A5%87%20computer%20courses%20%E0%A4%94%E0%A4%B0%20admission%20%E0%A4%95%E0%A5%87%20%E0%A4%AC%E0%A4%BE%E0%A4%B0%E0%A5%87%20%E0%A4%AE%E0%A5%87%E0%A4%82%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%8F%E0%A5%A4" target="_blank" rel="noopener noreferrer" class="whatsapp-cta-btn">
+                            <i data-lucide="message-circle" class="w-5 h-5"></i> Chat with Us Now
+                        </a>
+                        <p class="whatsapp-note">
+                            <span class="whatsapp-note-item">Primary WhatsApp &amp; Call: +91 8808800266</span>
+                            <span aria-hidden="true">&bull;</span>
+                            <span class="whatsapp-note-item">Mon &ndash; Sat, 8:00 AM &ndash; 8:00 PM</span>
+                        </p>
+                    </div>
                 </div>
 
-                <!-- Google Maps Block -->
+                <!-- Google Maps Panel -->
                 <div class="map-card">
-                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14251.520485695726!2d82.1932!3d26.7915!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x399a07937e6d30f5%3A0x6a0a030db8046162!2sAyodhya%2C%20Uttar%20Pradesh!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    <div class="map-frame-wrap">
+                        <iframe
+                            src="https://www.google.com/maps?q=Hyderganj+Market%2C+Ayodhya%2C+Uttar+Pradesh%2C+India&amp;z=15&amp;output=embed"
+                            title="Sankalp Computer Academy Location Map — Hyderganj Market, Ayodhya, Uttar Pradesh"
+                            loading="lazy"
+                            allowfullscreen=""
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                    <div class="map-card-footer">
+                        <div class="map-location-info">
+                            <div class="map-location-pin" aria-hidden="true">
+                                <i data-lucide="map-pin" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <p class="map-location-name">Sankalp Computer Academy</p>
+                                <p class="map-location-address">Hyderganj Market, Ayodhya, Uttar Pradesh, India</p>
+                            </div>
+                        </div>
+                        <a href="https://www.google.com/maps/search/?api=1&query=Hyderganj+Market%2C+Ayodhya%2C+Uttar+Pradesh%2C+India" target="_blank" rel="noopener noreferrer" class="map-open-link">
+                            <span>Open in Google Maps</span>
+                            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
                 </div>
             </div>
 
-            <!-- FAQ Section -->
-            <div class="max-w-4xl mx-auto mt-12 mb-8">
-                <div class="text-center mb-8">
-                    <span class="hero-badge" style="color: var(--primary); border-color: #bfdbfe; background-color: #eff6ff;">Support</span>
-                    <h2 class="text-3xl font-bold font-heading text-primary">Frequently Asked Questions</h2>
+            <!-- Admission Enquiry Section -->
+            <section class="contact-enquiry-section" id="enquiry-section" aria-labelledby="enquiryHeading">
+                <div class="contact-enquiry-card">
+                    <div class="contact-enquiry-grid">
+                        <div class="contact-enquiry-intro">
+                            <span class="contact-section-eyebrow">Admission Enquiry</span>
+                            <h2 id="enquiryHeading" class="contact-enquiry-title">Start Your Learning Journey</h2>
+                            <p class="contact-enquiry-desc">Interested in joining Sankalp Computer Academy? Send us your enquiry and our team will guide you.</p>
+
+                            <ul class="contact-enquiry-highlights">
+                                <li class="contact-enquiry-highlight">
+                                    <span class="contact-highlight-icon" aria-hidden="true">
+                                        <i data-lucide="map-pin" class="w-4 h-4"></i>
+                                    </span>
+                                    <div>
+                                        <p class="contact-highlight-label">Center Location</p>
+                                        <p class="contact-highlight-text">Hyderganj Market, Ayodhya, Uttar Pradesh</p>
+                                    </div>
+                                </li>
+                                <li class="contact-enquiry-highlight">
+                                    <span class="contact-highlight-icon" aria-hidden="true">
+                                        <i data-lucide="clock" class="w-4 h-4"></i>
+                                    </span>
+                                    <div>
+                                        <p class="contact-highlight-label">Academy Hours</p>
+                                        <p class="contact-highlight-text">Mon &ndash; Sat, 8:00 AM &ndash; 8:00 PM</p>
+                                    </div>
+                                </li>
+                                <li class="contact-enquiry-highlight">
+                                    <span class="contact-highlight-icon" aria-hidden="true">
+                                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                                    </span>
+                                    <div>
+                                        <p class="contact-highlight-label">Direct WhatsApp &amp; Call Guidance</p>
+                                        <p class="contact-highlight-text"><strong>Primary WhatsApp &amp; Call:</strong> <a href="tel:8808800266" class="contact-faq-inline-link">+91 8808800266</a> &bull; Additional Contact: <a href="tel:8808807636" class="contact-faq-inline-link">+91 8808807636</a></p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="contact-enquiry-form-panel">
+                            <form id="contactEnquiryForm" class="enquiry-form" novalidate>
+                                <div id="contactEnquiryFeedback" class="form-feedback" role="alert" aria-live="polite"></div>
+
+                                <div class="contact-enquiry-row">
+                                    <div class="enquiry-field">
+                                        <label for="contactEnquiryName" class="enquiry-label">Student Name <span class="contact-required-mark" aria-hidden="true">*</span></label>
+                                        <input type="text" id="contactEnquiryName" name="studentName" class="enquiry-input" placeholder="Enter your full name" autocomplete="name" aria-describedby="contactEnquiryNameError" required>
+                                        <span id="contactEnquiryNameError" class="field-error"></span>
+                                    </div>
+
+                                    <div class="enquiry-field">
+                                        <label for="contactEnquiryPhone" class="enquiry-label">Mobile Number <span class="contact-required-mark" aria-hidden="true">*</span></label>
+                                        <input type="tel" id="contactEnquiryPhone" name="mobileNumber" class="enquiry-input" placeholder="10-digit mobile number" inputmode="numeric" maxlength="14" autocomplete="tel" aria-describedby="contactEnquiryPhoneError" required>
+                                        <span id="contactEnquiryPhoneError" class="field-error"></span>
+                                    </div>
+                                </div>
+
+                                <div class="enquiry-field">
+                                    <label for="contactEnquiryCourse" class="enquiry-label">Interested Course <span class="contact-required-mark" aria-hidden="true">*</span></label>
+                                    <select id="contactEnquiryCourse" name="interestedCourse" class="enquiry-input" aria-describedby="contactEnquiryCourseError" required>
+                                        <option value="" disabled selected>Select an interested course</option>
+                                    </select>
+                                    <span id="contactEnquiryCourseError" class="field-error"></span>
+                                </div>
+
+                                <div class="enquiry-field">
+                                    <label for="contactEnquiryMessage" class="enquiry-label">Message <span class="contact-optional-tag">(Optional)</span></label>
+                                    <textarea id="contactEnquiryMessage" name="message" class="enquiry-input contact-enquiry-textarea" rows="3" maxlength="600" placeholder="Ask about batch timings, syllabus, fees, or anything else..." aria-describedby="contactEnquiryMessageError"></textarea>
+                                    <span id="contactEnquiryMessageError" class="field-error"></span>
+                                </div>
+
+                                <button type="submit" id="contactEnquirySubmitBtn" class="btn btn-primary btn-lg contact-enquiry-submit">
+                                    <i data-lucide="send" class="w-4 h-4"></i>
+                                    <span id="contactEnquirySubmitLabel">Submit Enquiry</span>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
                 </div>
-                
-                <div>
-                    <div class="faq-card">
-                        <h3 class="faq-title"><i data-lucide="help-circle" class="w-5 h-5 mr-2 text-blue-500"></i> What are your academy timings?</h3>
-                        <p class="faq-text">We are open from Monday to Saturday, 8:00 AM to 8:00 PM. We are closed on Sundays.</p>
-                    </div>
-                    <div class="faq-card">
-                        <h3 class="faq-title"><i data-lucide="help-circle" class="w-5 h-5 mr-2 text-blue-500"></i> Do you provide certificates after course completion?</h3>
-                        <p class="faq-text">Yes! All our courses include a valid, recognized certificate upon successful completion and passing the final assessment.</p>
-                    </div>
-                    <div class="faq-card">
-                        <h3 class="faq-title"><i data-lucide="help-circle" class="w-5 h-5 mr-2 text-blue-500"></i> Can I pay the course fee in installments?</h3>
-                        <p class="faq-text">Yes, we offer flexible installment payment options for our long-term courses like ADCA Plus and O-Level. Please contact us for details.</p>
-                    </div>
+            </section>
+
+            <!-- FAQ Accordion Section -->
+            <section class="contact-faq-section" id="faq-section" aria-labelledby="faqHeading">
+                <div class="contact-faq-header">
+                    <span class="contact-section-eyebrow">Support</span>
+                    <h2 id="faqHeading" class="contact-faq-section-title">Frequently Asked Questions</h2>
+                    <p class="contact-faq-section-desc">Clear answers on timings, admissions, certificates, fee installments, courses, and visiting our center.</p>
                 </div>
-            </div>
+
+                <div class="contact-faq-list" id="contactFaqList">
+                    <!-- FAQ 1 -->
+                    <article class="contact-faq-item is-open">
+                        <h3 class="contact-faq-item-heading">
+                            <button type="button" id="faqBtn1" class="contact-faq-trigger" aria-expanded="true" aria-controls="faqPanel1">
+                                <span class="contact-faq-question">What are your academy timings?</span>
+                                <span class="contact-faq-chevron" aria-hidden="true">
+                                    <i data-lucide="chevron-down" class="w-5 h-5"></i>
+                                </span>
+                            </button>
+                        </h3>
+                        <div id="faqPanel1" class="contact-faq-panel-wrap" role="region" aria-labelledby="faqBtn1" aria-hidden="false">
+                            <div class="contact-faq-panel-inner">
+                                <div class="contact-faq-panel-body">
+                                    <p>Sankalp Computer Academy is open Monday to Saturday from 8:00 AM to 8:00 PM. We remain closed on Sundays.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- FAQ 2 -->
+                    <article class="contact-faq-item">
+                        <h3 class="contact-faq-item-heading">
+                            <button type="button" id="faqBtn2" class="contact-faq-trigger" aria-expanded="false" aria-controls="faqPanel2">
+                                <span class="contact-faq-question">How can I take admission?</span>
+                                <span class="contact-faq-chevron" aria-hidden="true">
+                                    <i data-lucide="chevron-down" class="w-5 h-5"></i>
+                                </span>
+                            </button>
+                        </h3>
+                        <div id="faqPanel2" class="contact-faq-panel-wrap" role="region" aria-labelledby="faqBtn2" aria-hidden="true">
+                            <div class="contact-faq-panel-inner">
+                                <div class="contact-faq-panel-body">
+                                    <p>You can apply through our <a href="admission.html" class="contact-faq-inline-link">Online Admission page</a>, submit the enquiry form above, message or call our Primary WhatsApp &amp; Call number (<a href="tel:8808800266" class="contact-faq-inline-link">+91 8808800266</a>) or Additional Contact (<a href="tel:8808807636" class="contact-faq-inline-link">+91 8808807636</a>), or visit our Hyderganj Market center during working hours.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- FAQ 3 -->
+                    <article class="contact-faq-item">
+                        <h3 class="contact-faq-item-heading">
+                            <button type="button" id="faqBtn3" class="contact-faq-trigger" aria-expanded="false" aria-controls="faqPanel3">
+                                <span class="contact-faq-question">Do you provide certificates?</span>
+                                <span class="contact-faq-chevron" aria-hidden="true">
+                                    <i data-lucide="chevron-down" class="w-5 h-5"></i>
+                                </span>
+                            </button>
+                        </h3>
+                        <div id="faqPanel3" class="contact-faq-panel-wrap" role="region" aria-labelledby="faqBtn3" aria-hidden="true">
+                            <div class="contact-faq-panel-inner">
+                                <div class="contact-faq-panel-body">
+                                    <p>Students receive a Sankalp Computer Academy completion assessment record upon passing course exams, while CCC and O-Level align strictly to the NIELIT syllabus outline (official NIELIT exams and certificates follow NIELIT norms&mdash;please verify current details at the academy).</p>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- FAQ 4 -->
+                    <article class="contact-faq-item">
+                        <h3 class="contact-faq-item-heading">
+                            <button type="button" id="faqBtn4" class="contact-faq-trigger" aria-expanded="false" aria-controls="faqPanel4">
+                                <span class="contact-faq-question">Can I pay course fees in installments?</span>
+                                <span class="contact-faq-chevron" aria-hidden="true">
+                                    <i data-lucide="chevron-down" class="w-5 h-5"></i>
+                                </span>
+                            </button>
+                        </h3>
+                        <div id="faqPanel4" class="contact-faq-panel-wrap" role="region" aria-labelledby="faqBtn4" aria-hidden="true">
+                            <div class="contact-faq-panel-inner">
+                                <div class="contact-faq-panel-body">
+                                    <p>Yes, flexible installment payment options are available for long-term programs such as ADCA Plus and O-Level. Please reach our Primary WhatsApp &amp; Call number (<a href="tel:8808800266" class="contact-faq-inline-link">+91 8808800266</a>) or Additional Contact (<a href="tel:8808807636" class="contact-faq-inline-link">+91 8808807636</a>) or visit the center for schedule details.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- FAQ 5 -->
+                    <article class="contact-faq-item">
+                        <h3 class="contact-faq-item-heading">
+                            <button type="button" id="faqBtn5" class="contact-faq-trigger" aria-expanded="false" aria-controls="faqPanel5">
+                                <span class="contact-faq-question">Where is Sankalp Computer Academy located?</span>
+                                <span class="contact-faq-chevron" aria-hidden="true">
+                                    <i data-lucide="chevron-down" class="w-5 h-5"></i>
+                                </span>
+                            </button>
+                        </h3>
+                        <div id="faqPanel5" class="contact-faq-panel-wrap" role="region" aria-labelledby="faqBtn5" aria-hidden="true">
+                            <div class="contact-faq-panel-inner">
+                                <div class="contact-faq-panel-body">
+                                    <p>We are located at Hyderganj Market, Ayodhya, Uttar Pradesh, India. You can use the Google Map panel above or the <a href="https://www.google.com/maps/search/?api=1&query=Hyderganj+Market%2C+Ayodhya%2C+Uttar+Pradesh%2C+India" target="_blank" rel="noopener noreferrer" class="contact-faq-inline-link">Open in Google Maps</a> link for directions.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- FAQ 6 -->
+                    <article class="contact-faq-item">
+                        <h3 class="contact-faq-item-heading">
+                            <button type="button" id="faqBtn6" class="contact-faq-trigger" aria-expanded="false" aria-controls="faqPanel6">
+                                <span class="contact-faq-question">Which courses are available?</span>
+                                <span class="contact-faq-chevron" aria-hidden="true">
+                                    <i data-lucide="chevron-down" class="w-5 h-5"></i>
+                                </span>
+                            </button>
+                        </h3>
+                        <div id="faqPanel6" class="contact-faq-panel-wrap" role="region" aria-labelledby="faqBtn6" aria-hidden="true">
+                            <div class="contact-faq-panel-inner">
+                                <div class="contact-faq-panel-body">
+                                    <p>We offer 30 structured courses across 13 categories: Computer Applications &amp; Certification (ADCA, ADCA Plus, DCA, DCA Plus, O Level, CCC, DFA, ADFA), Accounting &amp; Financial Management (Tally Prime, Advanced Computerized Accounting, Financial Accounting &amp; Taxation), AutoCAD, Programming (Python, C, C++, C#, Programming Languages), Web Designing &amp; Front-End Development, Digital Marketing, Graphic Designing, Desktop Publishing (DTP), Video Editing &amp; Post-Production, Audio Editing &amp; Sound Design, 2D Animation, 3D Animation &amp; Visualization, and 5 AI &amp; AI-Powered Tool courses. Explore all syllabuses on our <a href="courses.html" class="contact-faq-inline-link">Courses page</a>.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- FAQ 7 -->
+                    <article class="contact-faq-item">
+                        <h3 class="contact-faq-item-heading">
+                            <button type="button" id="faqBtn7" class="contact-faq-trigger" aria-expanded="false" aria-controls="faqPanel7">
+                                <span class="contact-faq-question">Can I visit the academy before admission?</span>
+                                <span class="contact-faq-chevron" aria-hidden="true">
+                                    <i data-lucide="chevron-down" class="w-5 h-5"></i>
+                                </span>
+                            </button>
+                        </h3>
+                        <div id="faqPanel7" class="contact-faq-panel-wrap" role="region" aria-labelledby="faqBtn7" aria-hidden="true">
+                            <div class="contact-faq-panel-inner">
+                                <div class="contact-faq-panel-body">
+                                    <p>Yes, you are welcome to visit our Hyderganj Market, Ayodhya center between Monday and Saturday, 8:00 AM to 8:00 PM, to speak with our faculty and clarify course details before joining.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </section>
         </div>
     </section>
 
@@ -323,11 +450,8 @@
                     </a>
                     <p class="footer-brand-desc">Sankalp Computer Academy in Hyderganj, Ayodhya provides 100% practical computer education and job-oriented skill training with dedicated lab support.</p>
                     <div class="footer-social-list" aria-label="Direct contact and social channels">
-                        <a href="https://wa.me/918808800266?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20Sankalp%20Computer%20Academy%20%F0%9F%91%8B%0A%0A%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20%E0%A4%86%E0%A4%AA%E0%A4%95%E0%A5%87%20computer%20courses%20%E0%A4%94%E0%A4%B0%20admission%20%E0%A4%95%E0%A5%87%20%E0%A4%AC%E0%A4%BE%E0%A4%B0%E0%A5%87%20%E0%A4%AE%E0%A5%87%E0%A4%82%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%8F%E0%A5%A4" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Chat on WhatsApp">
+                        <a href="https://wa.me/918808800266?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20Sankalp%20Computer%20Academy%20%F0%9F%91%8B%0A%0A%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20%E0%A4%86%E0%A4%AA%E0%A4%95%E0%A5%87%20computer%20courses%20%E0%A4%94%E0%A4%B0%20admission%20%E0%A4%95%E0%A5%87%20%E0%A4%AC%E0%A4%BE%E0%A4%B0%E0%A5%87%20%E0%A4%AE%E0%A5%87%E0%A4%82%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%8F%E0%A5%A4" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="WhatsApp Primary Number 8808800266">
                             <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
-                        </a>
-                        <a href="tel:8808800266" class="footer-social-link" aria-label="Call Sankalp Computer Academy">
-                            <i data-lucide="phone" class="w-4 h-4"></i> Call
                         </a>
                         <a href="mailto:sankalpacademy.in@gmail.com" class="footer-social-link" aria-label="Email Sankalp Computer Academy">
                             <i data-lucide="mail" class="w-4 h-4"></i> Email
@@ -354,7 +478,7 @@
                         <li><a href="course-details.html?id=o-level" class="site-footer-link">O-Level (NIELIT)</a></li>
                         <li><a href="course-details.html?id=tally-prime" class="site-footer-link">Tally Prime</a></li>
                         <li><a href="course-details.html?id=ccc" class="site-footer-link">CCC</a></li>
-                        <li><a href="course-details.html?id=web-development" class="site-footer-link">Web Development</a></li>
+                        <li><a href="course-details.html?id=web-designing-frontend-development" class="site-footer-link">Web Designing</a></li>
                         <li><a href="course-details.html?id=graphic-designing" class="site-footer-link">Graphic Designing</a></li>
                     </ul>
                 </div>
@@ -368,7 +492,10 @@
                         </li>
                         <li class="site-footer-contact-item">
                             <i data-lucide="phone" class="w-4 h-4"></i>
-                            <a href="tel:8808800266">+91 8808800266</a>
+                            <div class="site-footer-contact-stack">
+                                <span class="site-footer-contact-primary"><span class="site-footer-contact-sublabel">Primary WhatsApp &amp; Call</span><a href="tel:8808800266" class="site-footer-tel-primary">+91 8808800266</a></span>
+                                <span class="site-footer-contact-secondary"><span class="site-footer-contact-sublabel">Additional Contact</span><a href="tel:8808807636" class="site-footer-tel-secondary">+91 8808807636</a></span>
+                            </div>
                         </li>
                         <li class="site-footer-contact-item">
                             <i data-lucide="mail" class="w-4 h-4"></i>
@@ -391,15 +518,266 @@
 
     <!-- Floating WhatsApp Button -->
     <a href="https://wa.me/918808800266?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20Sankalp%20Computer%20Academy%20%F0%9F%91%8B%0A%0A%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20%E0%A4%86%E0%A4%AA%E0%A4%95%E0%A5%87%20computer%20courses%20%E0%A4%94%E0%A4%B0%20admission%20%E0%A4%95%E0%A5%87%20%E0%A4%AC%E0%A4%BE%E0%A4%B0%E0%A5%87%20%E0%A4%AE%E0%A5%87%E0%A4%82%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%8F%E0%A5%A4%0A%0A%E0%A4%95%E0%A5%83%E0%A4%AA%E0%A4%AF%E0%A4%BE%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20courses%2C%20fees%20%E0%A4%94%E0%A4%B0%20admission%20process%20%E0%A4%95%E0%A5%80%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%A6%E0%A5%87%E0%A4%82%E0%A5%A4%0A%0A%E0%A4%A7%E0%A4%A8%E0%A5%8D%E0%A4%AF%E0%A4%B5%E0%A4%BE%E0%A4%A6%20%F0%9F%99%8F" target="_blank" rel="noopener noreferrer" class="floating-cta-btn floating-wa-btn" aria-label="WhatsApp Us">
-        <i data-lucide="message-circle" class="w-8 h-8"></i>
+        <i data-lucide="message-circle" class="w-6 h-6"></i>
     </a>
     
     <!-- Floating Mobile Call Button (Visible only on mobile) -->
     <a href="tel:8808800266" class="floating-cta-btn floating-call-btn md:hidden" aria-label="Call Us">
-        <i data-lucide="phone" class="w-6 h-6"></i>
+        <i data-lucide="phone" class="w-5 h-5"></i>
     </a>
 
-    <script src="scripts/main.js"></script>
-    <script>lucide.createIcons();</script>
+    <script src="scripts/courses-data.js?v=32"></script>
+    <script src="scripts/main.js?v=33"></script>
+    <script>
+        lucide.createIcons();
+
+        (function () {
+            // 1. Populate Interested Course Dropdown from Actual Course Dataset
+            const courseSelect = document.getElementById('contactEnquiryCourse');
+            if (courseSelect) {
+                const availableCourses = Array.isArray(window.coursesData) ? window.coursesData : [];
+                availableCourses.forEach((course) => {
+                    const option = document.createElement('option');
+                    option.value = course.title;
+                    option.dataset.courseId = course.id || '';
+                    option.dataset.shortTitle = course.shortTitle || '';
+                    option.textContent = course.duration ? `${course.title} (${course.duration})` : course.title;
+                    courseSelect.appendChild(option);
+                });
+
+                const otherOption = document.createElement('option');
+                otherOption.value = 'Other / Need Course Guidance';
+                otherOption.textContent = 'Other / Need Course Guidance';
+                courseSelect.appendChild(otherOption);
+
+                const params = new URLSearchParams(window.location.search);
+                const courseQuery = params.get('course');
+                if (courseQuery) {
+                    const q = courseQuery.trim().toLowerCase();
+                    const opts = Array.from(courseSelect.options).filter((o) => o.value);
+                    const matched =
+                        opts.find((o) => (o.dataset.courseId || '').toLowerCase() === q) ||
+                        opts.find((o) => (o.dataset.shortTitle || '').toLowerCase() === q) ||
+                        opts.find((o) => o.value.toLowerCase() === q) ||
+                        opts.find((o) => o.value.toLowerCase().includes(q));
+                    if (matched) matched.selected = true;
+                }
+            }
+
+            // 2. Contact Admission Enquiry Validation, Duplicate Guard & WhatsApp Submission
+            const form = document.getElementById('contactEnquiryForm');
+            if (form) {
+                const nameInput = document.getElementById('contactEnquiryName');
+                const phoneInput = document.getElementById('contactEnquiryPhone');
+                const messageInput = document.getElementById('contactEnquiryMessage');
+                const submitBtn = document.getElementById('contactEnquirySubmitBtn');
+                const submitLabel = document.getElementById('contactEnquirySubmitLabel');
+                const feedbackBox = document.getElementById('contactEnquiryFeedback');
+
+                const nameError = document.getElementById('contactEnquiryNameError');
+                const phoneError = document.getElementById('contactEnquiryPhoneError');
+                const courseError = document.getElementById('contactEnquiryCourseError');
+                const messageError = document.getElementById('contactEnquiryMessageError');
+
+                let isCooldownActive = false;
+                let lastSubmissionFingerprint = '';
+                let lastPreparedWhatsAppUrl = '';
+
+                const escapeHtml = (str) => String(str)
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#39;');
+
+                const setFieldError = (input, errorEl, message) => {
+                    if (!input || !errorEl) return;
+                    if (message) {
+                        input.classList.add('is-invalid');
+                        input.setAttribute('aria-invalid', 'true');
+                        errorEl.textContent = message;
+                        errorEl.classList.add('is-visible');
+                    } else {
+                        input.classList.remove('is-invalid');
+                        input.removeAttribute('aria-invalid');
+                        errorEl.textContent = '';
+                        errorEl.classList.remove('is-visible');
+                    }
+                };
+
+                const showFeedback = (type, htmlMessage) => {
+                    if (!feedbackBox) return;
+                    feedbackBox.className = `form-feedback is-visible is-${type}`;
+                    feedbackBox.innerHTML = htmlMessage;
+                };
+
+                const normalizeIndianMobile = (raw) => {
+                    let digits = raw.replace(/[\s\-().+]/g, '');
+                    if (digits.startsWith('91') && digits.length === 12) {
+                        digits = digits.slice(2);
+                    } else if (digits.startsWith('0') && digits.length === 11) {
+                        digits = digits.slice(1);
+                    }
+                    return digits;
+                };
+
+                const resetSubmissionStateOnEdit = () => {
+                    lastSubmissionFingerprint = '';
+                };
+
+                if (nameInput) {
+                    nameInput.addEventListener('input', () => {
+                        setFieldError(nameInput, nameError, '');
+                        resetSubmissionStateOnEdit();
+                    });
+                }
+                if (phoneInput) {
+                    phoneInput.addEventListener('input', () => {
+                        setFieldError(phoneInput, phoneError, '');
+                        resetSubmissionStateOnEdit();
+                    });
+                }
+                if (courseSelect) {
+                    courseSelect.addEventListener('change', () => {
+                        setFieldError(courseSelect, courseError, '');
+                        resetSubmissionStateOnEdit();
+                    });
+                }
+                if (messageInput) {
+                    messageInput.addEventListener('input', () => {
+                        setFieldError(messageInput, messageError, '');
+                        resetSubmissionStateOnEdit();
+                    });
+                }
+
+                form.addEventListener('submit', (e) => {
+                    e.preventDefault();
+
+                    if (isCooldownActive) {
+                        return;
+                    }
+
+                    const name = nameInput ? nameInput.value.trim() : '';
+                    const rawPhone = phoneInput ? phoneInput.value.trim() : '';
+                    const normalizedPhone = normalizeIndianMobile(rawPhone);
+                    const course = courseSelect ? courseSelect.value : '';
+                    const message = messageInput ? messageInput.value.trim() : '';
+
+                    let hasError = false;
+                    let firstInvalid = null;
+
+                    if (name.length < 2) {
+                        setFieldError(nameInput, nameError, 'Please enter the student name (at least 2 characters).');
+                        hasError = true;
+                        if (!firstInvalid) firstInvalid = nameInput;
+                    } else {
+                        setFieldError(nameInput, nameError, '');
+                    }
+
+                    if (!rawPhone) {
+                        setFieldError(phoneInput, phoneError, 'Please enter your 10-digit mobile number.');
+                        hasError = true;
+                        if (!firstInvalid) firstInvalid = phoneInput;
+                    } else if (!/^[6-9]\d{9}$/.test(normalizedPhone)) {
+                        setFieldError(phoneInput, phoneError, 'Please enter a valid 10-digit Indian mobile number (starting with 6, 7, 8, or 9).');
+                        hasError = true;
+                        if (!firstInvalid) firstInvalid = phoneInput;
+                    } else {
+                        setFieldError(phoneInput, phoneError, '');
+                    }
+
+                    if (!course) {
+                        setFieldError(courseSelect, courseError, 'Please choose an interested course.');
+                        hasError = true;
+                        if (!firstInvalid) firstInvalid = courseSelect;
+                    } else {
+                        setFieldError(courseSelect, courseError, '');
+                    }
+
+                    if (message.length > 600) {
+                        setFieldError(messageInput, messageError, 'Please keep your optional message under 600 characters.');
+                        hasError = true;
+                        if (!firstInvalid) firstInvalid = messageInput;
+                    } else {
+                        setFieldError(messageInput, messageError, '');
+                    }
+
+                    if (hasError) {
+                        showFeedback('error', 'Please complete all required fields with valid details before submitting.');
+                        if (firstInvalid) firstInvalid.focus();
+                        return;
+                    }
+
+                    const currentFingerprint = `${name.toLowerCase()}|${normalizedPhone}|${course}|${message.toLowerCase()}`;
+                    if (lastSubmissionFingerprint === currentFingerprint && lastPreparedWhatsAppUrl) {
+                        showFeedback(
+                            'success',
+                            `WhatsApp message for <strong>${escapeHtml(course)}</strong> was just prepared. Edit any detail to send a new enquiry, or <a href="${lastPreparedWhatsAppUrl}" target="_blank" rel="noopener noreferrer">open WhatsApp again</a>.`
+                        );
+                        return;
+                    }
+
+                    const lines = [
+                        'Hello Sankalp Computer Academy,',
+                        '',
+                        'New Course Enquiry (Contact Page)',
+                        `Student Name: ${name}`,
+                        `Mobile Number: +91 ${normalizedPhone}`,
+                        `Interested Course: ${course}`
+                    ];
+
+                    if (message) {
+                        lines.push(`Message: ${message}`);
+                    }
+
+                    lines.push('', 'Please guide me with the course details, fees, and batch timings. Thank you.');
+
+                    const whatsappUrl = `https://wa.me/918808800266?text=${encodeURIComponent(lines.join('\n'))}`;
+
+                    isCooldownActive = true;
+                    lastSubmissionFingerprint = currentFingerprint;
+                    lastPreparedWhatsAppUrl = whatsappUrl;
+
+                    if (submitBtn) submitBtn.disabled = true;
+                    if (submitLabel) submitLabel.textContent = 'Opening WhatsApp...';
+
+                    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+
+                    showFeedback(
+                        'success',
+                        `WhatsApp has been opened with your enquiry details for <strong>${escapeHtml(course)}</strong> (Student: ${escapeHtml(name)}, Mobile: +91 ${normalizedPhone}) on Primary WhatsApp (+91 8808800266). <a href="${whatsappUrl}" target="_blank" rel="noopener noreferrer">Open WhatsApp again</a>.`
+                    );
+
+                    window.setTimeout(() => {
+                        isCooldownActive = false;
+                        if (submitBtn) submitBtn.disabled = false;
+                        if (submitLabel) submitLabel.textContent = 'Submit Enquiry';
+                    }, 1800);
+                });
+            }
+
+            // 3. FAQ Accordion Expand / Collapse
+            const faqItems = Array.from(document.querySelectorAll('#contactFaqList .contact-faq-item'));
+            const setFaqState = (item, open) => {
+                const trigger = item.querySelector('.contact-faq-trigger');
+                const panel = item.querySelector('.contact-faq-panel-wrap');
+                if (!trigger || !panel) return;
+                item.classList.toggle('is-open', open);
+                trigger.setAttribute('aria-expanded', String(open));
+                panel.setAttribute('aria-hidden', String(!open));
+                panel.inert = !open;
+            };
+
+            faqItems.forEach((item) => {
+                setFaqState(item, item.classList.contains('is-open'));
+                const trigger = item.querySelector('.contact-faq-trigger');
+                if (!trigger) return;
+                trigger.addEventListener('click', () => {
+                    const willOpen = !item.classList.contains('is-open');
+                    setFaqState(item, willOpen);
+                });
+            });
+        })();
+    </script>
 </body>
 </html>

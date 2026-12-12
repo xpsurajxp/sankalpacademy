@@ -18,9 +18,9 @@
     
     <!-- Custom CSS -->
     <link rel="stylesheet" href="styles/utilities.css?v=12">
-    <link rel="stylesheet" href="styles/main.css?v=14">
-    <link rel="stylesheet" href="styles/home-extras.css?v=14">
-    <link rel="stylesheet" href="styles/courses.css?v=7">
+    <link rel="stylesheet" href="styles/main.css?v=17">
+    <link rel="stylesheet" href="styles/home-extras.css?v=17">
+    <link rel="stylesheet" href="styles/courses.css?v=9">
 </head>
 <body>
     <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -44,6 +44,19 @@
                 </ul>
                 <div class="mobile-nav-cta">
                     <button type="button" onclick="openApplyModal()" class="btn btn-primary w-full">Admission Enquiry</button>
+                    <div class="mobile-nav-contacts">
+                        <div class="mobile-nav-contact-row">
+                            <span class="mobile-nav-contact-label">Primary WhatsApp &amp; Call</span>
+                            <span class="mobile-nav-contact-actions">
+                                <a href="tel:8808800266" class="mobile-nav-tel">+91 8808800266</a>
+                                <a href="https://wa.me/918808800266?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20Sankalp%20Computer%20Academy" target="_blank" rel="noopener noreferrer" class="mobile-nav-wa">WhatsApp</a>
+                            </span>
+                        </div>
+                        <div class="mobile-nav-contact-row mobile-nav-contact-row--secondary">
+                            <span class="mobile-nav-contact-label">Additional Contact</span>
+                            <a href="tel:8808807636" class="mobile-nav-tel-secondary">+91 8808807636</a>
+                        </div>
+                    </div>
                 </div>
             </nav>
 
@@ -72,9 +85,9 @@
                 <p class="courses-hero-subtitle">Choose the right course and build practical skills with Sankalp Academy through professional training and expert guidance.</p>
                 
                 <div class="courses-hero-highlights" aria-label="Academy highlights">
-                    <span class="courses-hero-pill"><i data-lucide="book-open" class="w-4 h-4"></i> 15+ Courses</span>
-                    <span class="courses-hero-pill"><i data-lucide="monitor-play" class="w-4 h-4"></i> Practical Training</span>
-                    <span class="courses-hero-pill"><i data-lucide="award" class="w-4 h-4"></i> Certificate Available</span>
+                    <span class="courses-hero-pill"><i data-lucide="book-open" class="w-4 h-4"></i> 30 Official Courses</span>
+                    <span class="courses-hero-pill"><i data-lucide="layers" class="w-4 h-4"></i> 13 Career Categories</span>
+                    <span class="courses-hero-pill"><i data-lucide="monitor-play" class="w-4 h-4"></i> Practical Lab Curriculum</span>
                 </div>
             </div>
         </div>
@@ -86,35 +99,59 @@
             
             <!-- Catalog Intro -->
             <div class="section-header text-center">
-                <p class="section-eyebrow">All Courses Catalog</p>
+                <p class="section-eyebrow">All 30 Official Courses &bull; 13 Categories</p>
                 <h2 class="section-title">Computer Courses in Hyderganj</h2>
-                <p class="section-subtitle">Explore professional computer education and career-focused courses for students and professionals in Hyderganj.</p>
+                <p class="section-subtitle">Search by course name, tool, or skill, or browse all 13 career categories to explore complete course syllabuses.</p>
             </div>
-            
-            <!-- Category Filter -->
-            <div class="filter-bar-shell">
-                <div class="filter-container" id="categoryFilter" role="group" aria-label="Filter courses by category">
-                    <button type="button" class="filter-btn active" data-filter="All" aria-pressed="true">All Courses</button>
-                    <button type="button" class="filter-btn" data-filter="Fundamentals" aria-pressed="false">Computer Fundamentals</button>
-                    <button type="button" class="filter-btn" data-filter="Accounting" aria-pressed="false">Accounting &amp; Office</button>
-                    <button type="button" class="filter-btn" data-filter="Programming" aria-pressed="false">Programming &amp; Development</button>
-                    <button type="button" class="filter-btn" data-filter="Design" aria-pressed="false">Design &amp; Multimedia</button>
-                    <button type="button" class="filter-btn" data-filter="AI" aria-pressed="false">AI &amp; Modern Technology</button>
-                    <button type="button" class="filter-btn" data-filter="Certification" aria-pressed="false">Certification Courses</button>
+
+            <!-- Live Course Search & Category Jump -->
+            <div class="courses-search-shell">
+                <div class="courses-search-form" role="search" aria-label="Search courses and tools">
+                    <div class="courses-search-input-wrap">
+                        <span class="courses-search-icon" aria-hidden="true">
+                            <i data-lucide="search" class="w-4 h-4"></i>
+                        </span>
+                        <label for="courseSearchInput" class="sr-only">Search courses by name, software, or topic</label>
+                        <input
+                            type="search"
+                            id="courseSearchInput"
+                            class="courses-search-input"
+                            placeholder="Search Courses (e.g., ADCA, Python, Tally, SEO, AI)..."
+                            autocomplete="off"
+                        >
+                        <button type="button" id="clearSearchBtn" class="courses-search-clear" aria-label="Clear course search" hidden>
+                            <i data-lucide="x" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                    <label for="categoryQuickSelect" class="sr-only">Jump to category</label>
+                    <select id="categoryQuickSelect" class="courses-category-select">
+                        <option value="all">All 13 Categories (30)</option>
+                    </select>
                 </div>
             </div>
 
-            <p id="coursesResultsMeta" class="courses-results-meta" aria-live="polite"></p>
+            <!-- Category Filter Pills (7 Core Functional Tracks + All 30 Courses) -->
+            <div class="filter-bar-shell">
+                <div class="filter-container" id="categoryFilter" role="group" aria-label="Filter courses by category">
+                    <!-- Rendered dynamically from COURSE_FILTER_GROUPS -->
+                </div>
+            </div>
 
-            <!-- Courses Grid (shared .popular-courses-grid & .course-card styles) -->
-            <div class="popular-courses-grid" id="coursesGrid">
+            <div class="courses-results-bar">
+                <p id="coursesResultsMeta" class="courses-results-meta" aria-live="polite"></p>
+                <button type="button" id="resetFiltersInlineBtn" class="courses-reset-inline" hidden>Show all 30 courses</button>
+            </div>
+
+            <!-- Courses Grid (shared .courses-grid & .course-card styles) -->
+            <div class="courses-grid" id="coursesGrid">
                 <!-- Courses will be dynamically injected here via AcademyCourseCards -->
             </div>
             
             <div id="noCoursesMsg" class="courses-empty-state hidden">
                 <i data-lucide="search-x" class="w-12 h-12 text-gray-400 mx-auto mb-4"></i>
-                <h3 class="courses-empty-title">No courses found</h3>
-                <p class="text-secondary">Please try selecting a different category.</p>
+                <h3 class="courses-empty-title">No matching courses found</h3>
+                <p class="text-secondary">Try a different keyword (like Tally, Python, Photoshop, or AI) or view all 13 categories.</p>
+                <button type="button" id="emptyResetBtn" class="btn btn-primary btn-sm courses-empty-reset">Reset Filters</button>
             </div>
         </div>
     </section>
@@ -191,11 +228,8 @@
                     </a>
                     <p class="footer-brand-desc">Sankalp Computer Academy in Hyderganj, Ayodhya provides 100% practical computer education and job-oriented skill training with dedicated lab support.</p>
                     <div class="footer-social-list" aria-label="Direct contact and social channels">
-                        <a href="https://wa.me/918808800266?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20Sankalp%20Computer%20Academy%20%F0%9F%91%8B%0A%0A%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20%E0%A4%86%E0%A4%AA%E0%A4%95%E0%A5%87%20computer%20courses%20%E0%A4%94%E0%A4%B0%20admission%20%E0%A4%95%E0%A5%87%20%E0%A4%AC%E0%A4%BE%E0%A4%B0%E0%A5%87%20%E0%A4%AE%E0%A5%87%E0%A4%82%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%8F%E0%A5%A4" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Chat on WhatsApp">
+                        <a href="https://wa.me/918808800266?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20Sankalp%20Computer%20Academy%20%F0%9F%91%8B%0A%0A%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20%E0%A4%86%E0%A4%AA%E0%A4%95%E0%A5%87%20computer%20courses%20%E0%A4%94%E0%A4%B0%20admission%20%E0%A4%95%E0%A5%87%20%E0%A4%AC%E0%A4%BE%E0%A4%B0%E0%A5%87%20%E0%A4%AE%E0%A5%87%E0%A4%82%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%8F%E0%A5%A4" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="WhatsApp Primary Number 8808800266">
                             <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
-                        </a>
-                        <a href="tel:8808800266" class="footer-social-link" aria-label="Call Sankalp Computer Academy">
-                            <i data-lucide="phone" class="w-4 h-4"></i> Call
                         </a>
                         <a href="mailto:sankalpacademy.in@gmail.com" class="footer-social-link" aria-label="Email Sankalp Computer Academy">
                             <i data-lucide="mail" class="w-4 h-4"></i> Email
@@ -222,7 +256,7 @@
                         <li><a href="course-details.html?id=o-level" class="site-footer-link">O-Level (NIELIT)</a></li>
                         <li><a href="course-details.html?id=tally-prime" class="site-footer-link">Tally Prime</a></li>
                         <li><a href="course-details.html?id=ccc" class="site-footer-link">CCC</a></li>
-                        <li><a href="course-details.html?id=web-development" class="site-footer-link">Web Development</a></li>
+                        <li><a href="course-details.html?id=web-designing-frontend-development" class="site-footer-link">Web Designing</a></li>
                         <li><a href="course-details.html?id=graphic-designing" class="site-footer-link">Graphic Designing</a></li>
                     </ul>
                 </div>
@@ -236,7 +270,10 @@
                         </li>
                         <li class="site-footer-contact-item">
                             <i data-lucide="phone" class="w-4 h-4"></i>
-                            <a href="tel:8808800266">+91 8808800266</a>
+                            <div class="site-footer-contact-stack">
+                                <span class="site-footer-contact-primary"><span class="site-footer-contact-sublabel">Primary WhatsApp &amp; Call</span><a href="tel:8808800266" class="site-footer-tel-primary">+91 8808800266</a></span>
+                                <span class="site-footer-contact-secondary"><span class="site-footer-contact-sublabel">Additional Contact</span><a href="tel:8808807636" class="site-footer-tel-secondary">+91 8808807636</a></span>
+                            </div>
                         </li>
                         <li class="site-footer-contact-item">
                             <i data-lucide="mail" class="w-4 h-4"></i>
@@ -267,9 +304,9 @@
         <i data-lucide="phone" class="w-5 h-5"></i>
     </a>
 
-    <script src="scripts/courses-data.js"></script>
-    <script src="scripts/course-card.js"></script>
-    <script src="scripts/main.js"></script>
+    <script src="scripts/courses-data.js?v=32"></script>
+    <script src="scripts/course-card.js?v=32"></script>
+    <script src="scripts/main.js?v=33"></script>
     <script>
         lucide.createIcons();
 
@@ -277,51 +314,145 @@
             const coursesGrid = document.getElementById('coursesGrid');
             const noCoursesMsg = document.getElementById('noCoursesMsg');
             const coursesResultsMeta = document.getElementById('coursesResultsMeta');
-            const filterBtns = document.querySelectorAll('.filter-btn');
+            const categoryFilter = document.getElementById('categoryFilter');
+            const categoryQuickSelect = document.getElementById('categoryQuickSelect');
+            const searchInput = document.getElementById('courseSearchInput');
+            const clearSearchBtn = document.getElementById('clearSearchBtn');
+            const resetFiltersInlineBtn = document.getElementById('resetFiltersInlineBtn');
+            const emptyResetBtn = document.getElementById('emptyResetBtn');
 
-            const categoryLabels = {
-                'All': 'All Courses',
-                'Fundamentals': 'Computer Fundamentals',
-                'Accounting': 'Accounting & Office',
-                'Programming': 'Programming & Development',
-                'Design': 'Design & Multimedia',
-                'AI': 'AI & Modern Technology',
-                'Certification': 'Certification Courses'
+            const allCourses = Array.isArray(window.coursesData) ? window.coursesData : [];
+            const allCategories = Array.isArray(window.COURSE_CATEGORIES) ? window.COURSE_CATEGORIES : [];
+            const allFilterGroups = Array.isArray(window.COURSE_FILTER_GROUPS) ? window.COURSE_FILTER_GROUPS : [];
+
+            let activeCategory = 'all';
+            let activeQuery = '';
+
+            const escapeHtml = (value) => String(value == null ? '' : value)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+
+            const getCountForCategory = (catId) => {
+                if (catId === 'all') return allCourses.length;
+                if (typeof window.matchesFilterGroup === 'function') {
+                    return allCourses.filter(c => window.matchesFilterGroup(c, catId)).length;
+                }
+                return allCourses.filter(c => c.categoryId === catId).length;
             };
-            
-            // Function to render courses
-            const renderCourses = (filterCategory = "All") => {
-                if (!coursesGrid || !window.coursesData) return;
-                
-                // Define the mapping of course IDs to filter categories
-                const categoryMapping = {
-                    'Fundamentals': ['dca', 'adca', 'ccc'],
-                    'Accounting': ['tally-prime', 'adfa', 'dfa', 'advance-excel'],
-                    'Programming': ['python', 'web-development', 'wordpress'],
-                    'Design': ['graphic-designing', 'dtp', 'animation-motion-graphics', 'video-editing-basic', 'video-editing-advance'],
-                    'AI': ['ai-generative'],
-                    'Certification': ['o-level', 'ccc', 'adca-plus']
-                };
-                
-                // Filter data
-                let filteredData = window.coursesData;
-                if (filterCategory !== "All") {
-                    filteredData = window.coursesData.filter(course => {
-                        const validIds = categoryMapping[filterCategory] || [];
-                        return validIds.includes(course.id);
+
+            // Populate the 7 core filter pills
+            if (categoryFilter && allFilterGroups.length > 0) {
+                const pills = allFilterGroups.map(group => {
+                    const isAll = group.id === 'all';
+                    return `<button type="button" class="filter-btn${isAll ? ' active' : ''}" data-filter="${escapeHtml(group.id)}" aria-pressed="${isAll ? 'true' : 'false'}">${escapeHtml(group.label)}</button>`;
+                });
+                categoryFilter.innerHTML = pills.join('');
+            }
+
+            if (categoryQuickSelect) {
+                const options = [
+                    `<option value="all">All 13 Categories (${allCourses.length})</option>`
+                ];
+                allCategories.forEach(cat => {
+                    const count = getCountForCategory(cat.id);
+                    options.push(
+                        `<option value="${escapeHtml(cat.id)}">${escapeHtml(cat.code)}. ${escapeHtml(cat.name)} (${count})</option>`
+                    );
+                });
+                categoryQuickSelect.innerHTML = options.join('');
+            }
+
+            // Honor optional ?category= and ?q= query parameters (supports both 7 filter groups and 13 official categories)
+            const urlParams = new URLSearchParams(window.location.search);
+            const paramCategory = urlParams.get('category');
+            if (paramCategory) {
+                const qCat = paramCategory.trim().toLowerCase();
+                const matchedGroup = allFilterGroups.find(g => g.id.toLowerCase() === qCat);
+                const matchedCat = allCategories.find(c =>
+                    c.id.toLowerCase() === qCat ||
+                    c.slug.toLowerCase() === qCat
+                );
+                if (matchedGroup) activeCategory = matchedGroup.id;
+                else if (matchedCat) activeCategory = matchedCat.id;
+            }
+            const paramQuery = urlParams.get('q');
+            if (paramQuery && searchInput) {
+                activeQuery = paramQuery.trim();
+                searchInput.value = activeQuery;
+            }
+
+            const syncCategoryControls = () => {
+                if (categoryQuickSelect) {
+                    const isOfficialCat = allCategories.some(c => c.id === activeCategory);
+                    categoryQuickSelect.value = isOfficialCat ? activeCategory : 'all';
+                }
+                if (categoryFilter) {
+                    const buttons = categoryFilter.querySelectorAll('.filter-btn');
+                    buttons.forEach(btn => {
+                        const isSelected = btn.dataset.filter === activeCategory;
+                        btn.classList.toggle('active', isSelected);
+                        btn.setAttribute('aria-pressed', String(isSelected));
                     });
                 }
+            };
+
+            const renderCourses = () => {
+                if (!coursesGrid) return;
+
+                const normQuery = activeQuery.trim().toLowerCase();
+                const filteredData = allCourses.filter(course => {
+                    if (activeCategory !== 'all') {
+                        const matches = typeof window.matchesFilterGroup === 'function'
+                            ? window.matchesFilterGroup(course, activeCategory)
+                            : course.categoryId === activeCategory;
+                        if (!matches) return false;
+                    }
+                    if (!normQuery) return true;
+
+                    const haystack = [
+                        course.title,
+                        course.shortTitle,
+                        course.category,
+                        course.overview,
+                        course.duration,
+                        course.fee,
+                        Array.isArray(course.tools) ? course.tools.join(' ') : '',
+                        course.seo && course.seo.keywords ? course.seo.keywords : ''
+                    ].join(' ').toLowerCase();
+
+                    return normQuery.split(/\s+/).every(token => haystack.includes(token));
+                });
+
+                const isFiltered = activeCategory !== 'all' || normQuery.length > 0;
+                if (clearSearchBtn) clearSearchBtn.hidden = normQuery.length === 0;
+                if (resetFiltersInlineBtn) resetFiltersInlineBtn.hidden = !isFiltered;
 
                 if (coursesResultsMeta) {
-                    const label = categoryLabels[filterCategory] || filterCategory;
+                    const filterGroupObj = allFilterGroups.find(g => g.id === activeCategory && g.id !== 'all');
+                    const catObj = allCategories.find(c => c.id === activeCategory);
                     const count = filteredData.length;
                     const noun = count === 1 ? 'course' : 'courses';
-                    coursesResultsMeta.innerHTML = filterCategory === "All"
-                        ? `Showing <strong>${count}</strong> professional ${noun}`
-                        : `Showing <strong>${count}</strong> ${noun} in <strong>${label}</strong>`;
+                    const activeLabel = filterGroupObj
+                        ? filterGroupObj.label
+                        : (catObj ? `${catObj.code}: ${catObj.name}` : '');
+                    const activeShortLabel = filterGroupObj
+                        ? filterGroupObj.label
+                        : (catObj ? catObj.shortName : '');
+
+                    if (activeCategory === 'all' && !normQuery) {
+                        coursesResultsMeta.innerHTML = `Showing all <strong>${count}</strong> official courses across <strong>${allCategories.length}</strong> categories`;
+                    } else if (activeLabel && !normQuery) {
+                        coursesResultsMeta.innerHTML = `Showing <strong>${count}</strong> ${noun} in <strong>${escapeHtml(activeLabel)}</strong>`;
+                    } else if (activeShortLabel && normQuery) {
+                        coursesResultsMeta.innerHTML = `Showing <strong>${count}</strong> ${noun} matching "<strong>${escapeHtml(activeQuery)}</strong>" in <strong>${escapeHtml(activeShortLabel)}</strong>`;
+                    } else {
+                        coursesResultsMeta.innerHTML = `Showing <strong>${count}</strong> ${noun} matching "<strong>${escapeHtml(activeQuery)}</strong>"`;
+                    }
                 }
-                
-                // Render HTML via shared Course Card component
+
                 if (window.AcademyCourseCards) {
                     window.AcademyCourseCards.renderCourseGrid({
                         container: coursesGrid,
@@ -330,29 +461,70 @@
                     });
                 }
             };
-            
-            // Initial render
-            renderCourses();
-            
-            // Filter logic
-            filterBtns.forEach(btn => {
-                btn.addEventListener('click', () => {
-                    // Update active class & aria-pressed state
-                    filterBtns.forEach(b => {
-                        const isSelected = b === btn;
-                        b.classList.toggle('active', isSelected);
-                        b.setAttribute('aria-pressed', String(isSelected));
-                    });
 
-                    // Keep clicked filter centered cleanly on scrollable mobile filter bar
-                    if (window.innerWidth < 768 && typeof btn.scrollIntoView === 'function') {
-                        btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+            const applyCategory = (nextCat, centerButton = false) => {
+                activeCategory = nextCat || 'all';
+                syncCategoryControls();
+                renderCourses();
+
+                if (centerButton && window.innerWidth < 768 && categoryFilter) {
+                    const activeBtn = categoryFilter.querySelector(`.filter-btn[data-filter="${activeCategory}"]`);
+                    if (activeBtn && typeof activeBtn.scrollIntoView === 'function') {
+                        activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
                     }
-                    
-                    // Render filtered
-                    renderCourses(btn.dataset.filter);
+                }
+            };
+
+            const resetAllFilters = () => {
+                activeCategory = 'all';
+                activeQuery = '';
+                if (searchInput) searchInput.value = '';
+                syncCategoryControls();
+                renderCourses();
+            };
+
+            syncCategoryControls();
+            renderCourses();
+
+            if (categoryFilter) {
+                categoryFilter.addEventListener('click', (e) => {
+                    const btn = e.target.closest('.filter-btn');
+                    if (!btn) return;
+                    applyCategory(btn.dataset.filter, true);
                 });
-            });
+            }
+
+            if (categoryQuickSelect) {
+                categoryQuickSelect.addEventListener('change', () => {
+                    applyCategory(categoryQuickSelect.value, false);
+                });
+            }
+
+            if (searchInput) {
+                searchInput.addEventListener('input', () => {
+                    activeQuery = searchInput.value;
+                    renderCourses();
+                });
+            }
+
+            if (clearSearchBtn) {
+                clearSearchBtn.addEventListener('click', () => {
+                    activeQuery = '';
+                    if (searchInput) {
+                        searchInput.value = '';
+                        searchInput.focus();
+                    }
+                    renderCourses();
+                });
+            }
+
+            if (resetFiltersInlineBtn) {
+                resetFiltersInlineBtn.addEventListener('click', resetAllFilters);
+            }
+
+            if (emptyResetBtn) {
+                emptyResetBtn.addEventListener('click', resetAllFilters);
+            }
         });
     </script>
 </body>

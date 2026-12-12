@@ -18,8 +18,8 @@
     
     <!-- Custom CSS -->
     <link rel="stylesheet" href="styles/utilities.css?v=12">
-    <link rel="stylesheet" href="styles/main.css?v=14">
-    <link rel="stylesheet" href="styles/home-extras.css?v=14">
+    <link rel="stylesheet" href="styles/main.css?v=17">
+    <link rel="stylesheet" href="styles/home-extras.css?v=17">
 </head>
 <body>
     <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -43,6 +43,19 @@
                 </ul>
                 <div class="mobile-nav-cta">
                     <button type="button" onclick="openApplyModal()" class="btn btn-primary w-full">Admission Enquiry</button>
+                    <div class="mobile-nav-contacts">
+                        <div class="mobile-nav-contact-row">
+                            <span class="mobile-nav-contact-label">Primary WhatsApp &amp; Call</span>
+                            <span class="mobile-nav-contact-actions">
+                                <a href="tel:8808800266" class="mobile-nav-tel">+91 8808800266</a>
+                                <a href="https://wa.me/918808800266?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20Sankalp%20Computer%20Academy" target="_blank" rel="noopener noreferrer" class="mobile-nav-wa">WhatsApp</a>
+                            </span>
+                        </div>
+                        <div class="mobile-nav-contact-row mobile-nav-contact-row--secondary">
+                            <span class="mobile-nav-contact-label">Additional Contact</span>
+                            <a href="tel:8808807636" class="mobile-nav-tel-secondary">+91 8808807636</a>
+                        </div>
+                    </div>
                 </div>
             </nav>
 
@@ -83,7 +96,7 @@
                         <i data-lucide="monitor" class="w-4 h-4"></i> 100% Practical Lab Training
                     </span>
                     <span class="hero-trust-item">
-                        <i data-lucide="award" class="w-4 h-4"></i> Recognized Certificates
+                        <i data-lucide="book-open-check" class="w-4 h-4"></i> 30 Official Courses
                     </span>
                 </div>
             </div>
@@ -139,7 +152,7 @@
                         <span class="process-step-label">Step 4</span>
                     </div>
                     <h3 class="process-title">Get Certificate</h3>
-                    <p class="process-desc">Complete assessments and receive a recognized certificate to support your career.</p>
+                    <p class="process-desc">Complete structured practical assessments and project evaluations to build real career confidence.</p>
                 </div>
             </div>
         </div>
@@ -332,7 +345,7 @@
                         Enquire Now <i data-lucide="arrow-right" class="w-5 h-5"></i>
                     </button>
                     <a href="tel:8808800266" class="btn btn-cta-outline btn-lg">
-                        <i data-lucide="phone" class="w-5 h-5"></i> Call Now
+                        <i data-lucide="phone" class="w-5 h-5"></i> Call +91 8808800266
                     </a>
                 </div>
             </div>
@@ -374,7 +387,17 @@
                             </div>
                             <div>
                                 <p class="contact-info-label">Phone &amp; WhatsApp</p>
-                                <p class="contact-info-value"><a href="tel:8808800266">+91 8808800266</a></p>
+                                <div class="dual-contact-lines">
+                                    <div class="dual-contact-line dual-contact-line--primary">
+                                        <span class="dual-contact-tag">Primary WhatsApp &amp; Call:</span>
+                                        <a href="tel:8808800266">+91 8808800266</a>
+                                        <a href="https://wa.me/918808800266?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20Sankalp%20Computer%20Academy" target="_blank" rel="noopener noreferrer" class="dual-contact-wa-chip">WhatsApp</a>
+                                    </div>
+                                    <div class="dual-contact-line dual-contact-line--secondary">
+                                        <span class="dual-contact-tag">Additional Contact:</span>
+                                        <a href="tel:8808807636">+91 8808807636</a>
+                                    </div>
+                                </div>
                             </div>
                         </div>
 
@@ -423,25 +446,6 @@
                             <label for="enquiryCourse" class="enquiry-label">Select Course</label>
                             <select id="enquiryCourse" class="enquiry-input" required>
                                 <option value="" disabled selected>Select a course</option>
-                                <option value="ADCA Plus">ADCA Plus</option>
-                                <option value="ADCA">ADCA</option>
-                                <option value="DCA">DCA</option>
-                                <option value="O-Level (NIELIT)">O-Level (NIELIT)</option>
-                                <option value="CCC">CCC</option>
-                                <option value="Tally Prime">Tally Prime</option>
-                                <option value="ADFA">ADFA</option>
-                                <option value="DFA">DFA</option>
-                                <option value="Advance Excel">Advance Excel</option>
-                                <option value="Graphic Designing">Graphic Designing</option>
-                                <option value="Video Editing (Basic)">Video Editing (Basic)</option>
-                                <option value="Video Editing (Advance)">Video Editing (Advance)</option>
-                                <option value="DTP">DTP</option>
-                                <option value="Animation & Motion Graphics">Animation &amp; Motion Graphics</option>
-                                <option value="Web Development">Web Development</option>
-                                <option value="WordPress Website Development">WordPress Website Development</option>
-                                <option value="Python Programming">Python Programming</option>
-                                <option value="Generative AI">Generative AI</option>
-                                <option value="Other / Not Sure">Other / Not Sure</option>
                             </select>
                             <span id="enquiryCourseError" class="field-error"></span>
                         </div>
@@ -469,11 +473,8 @@
                     </a>
                     <p class="footer-brand-desc">Sankalp Computer Academy in Hyderganj, Ayodhya provides 100% practical computer education and job-oriented skill training with dedicated lab support.</p>
                     <div class="footer-social-list" aria-label="Direct contact and social channels">
-                        <a href="https://wa.me/918808800266?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20Sankalp%20Computer%20Academy%20%F0%9F%91%8B%0A%0A%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20%E0%A4%86%E0%A4%AA%E0%A4%95%E0%A5%87%20computer%20courses%20%E0%A4%94%E0%A4%B0%20admission%20%E0%A4%95%E0%A5%87%20%E0%A4%AC%E0%A4%BE%E0%A4%B0%E0%A5%87%20%E0%A4%AE%E0%A5%87%E0%A4%82%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%8F%E0%A5%A4" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Chat on WhatsApp">
+                        <a href="https://wa.me/918808800266?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20Sankalp%20Computer%20Academy%20%F0%9F%91%8B%0A%0A%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20%E0%A4%86%E0%A4%AA%E0%A4%95%E0%A5%87%20computer%20courses%20%E0%A4%94%E0%A4%B0%20admission%20%E0%A4%95%E0%A5%87%20%E0%A4%AC%E0%A4%BE%E0%A4%B0%E0%A5%87%20%E0%A4%AE%E0%A5%87%E0%A4%82%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%8F%E0%A5%A4" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="WhatsApp Primary Number 8808800266">
                             <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
-                        </a>
-                        <a href="tel:8808800266" class="footer-social-link" aria-label="Call Sankalp Computer Academy">
-                            <i data-lucide="phone" class="w-4 h-4"></i> Call
                         </a>
                         <a href="mailto:sankalpacademy.in@gmail.com" class="footer-social-link" aria-label="Email Sankalp Computer Academy">
                             <i data-lucide="mail" class="w-4 h-4"></i> Email
@@ -500,7 +501,7 @@
                         <li><a href="course-details.html?id=o-level" class="site-footer-link">O-Level (NIELIT)</a></li>
                         <li><a href="course-details.html?id=tally-prime" class="site-footer-link">Tally Prime</a></li>
                         <li><a href="course-details.html?id=ccc" class="site-footer-link">CCC</a></li>
-                        <li><a href="course-details.html?id=web-development" class="site-footer-link">Web Development</a></li>
+                        <li><a href="course-details.html?id=web-designing-frontend-development" class="site-footer-link">Web Designing</a></li>
                         <li><a href="course-details.html?id=graphic-designing" class="site-footer-link">Graphic Designing</a></li>
                     </ul>
                 </div>
@@ -514,7 +515,10 @@
                         </li>
                         <li class="site-footer-contact-item">
                             <i data-lucide="phone" class="w-4 h-4"></i>
-                            <a href="tel:8808800266">+91 8808800266</a>
+                            <div class="site-footer-contact-stack">
+                                <span class="site-footer-contact-primary"><span class="site-footer-contact-sublabel">Primary WhatsApp &amp; Call</span><a href="tel:8808800266" class="site-footer-tel-primary">+91 8808800266</a></span>
+                                <span class="site-footer-contact-secondary"><span class="site-footer-contact-sublabel">Additional Contact</span><a href="tel:8808807636" class="site-footer-tel-secondary">+91 8808807636</a></span>
+                            </div>
                         </li>
                         <li class="site-footer-contact-item">
                             <i data-lucide="mail" class="w-4 h-4"></i>
@@ -545,9 +549,9 @@
         <i data-lucide="phone" class="w-5 h-5"></i>
     </a>
 
-    <script src="scripts/courses-data.js"></script>
-    <script src="scripts/course-card.js"></script>
-    <script src="scripts/main.js"></script>
+    <script src="scripts/courses-data.js?v=32"></script>
+    <script src="scripts/course-card.js?v=32"></script>
+    <script src="scripts/main.js?v=33"></script>
     <script>
         lucide.createIcons();
 
@@ -621,6 +625,14 @@
             const nameInput = document.getElementById('enquiryName');
             const phoneInput = document.getElementById('enquiryPhone');
             const courseInput = document.getElementById('enquiryCourse');
+
+            if (courseInput && typeof window.populateCourseDropdown === 'function') {
+                window.populateCourseDropdown(courseInput, {
+                    placeholder: 'Select a course',
+                    otherValue: 'Other / Not Sure',
+                    otherLabel: 'Other / Not Sure'
+                });
+            }
 
             const nameError = document.getElementById('enquiryNameError');
             const phoneError = document.getElementById('enquiryPhoneError');
@@ -716,14 +728,13 @@
                     'Please share the course details, fees, and upcoming batch timings. Thank you.'
                 ].join('\n');
 
-                const targetWhatsAppNumber = '918808800266';
-                const whatsappUrl = `https://wa.me/${targetWhatsAppNumber}?text=${encodeURIComponent(messageLines)}`;
+                const whatsappUrl = `https://wa.me/918808800266?text=${encodeURIComponent(messageLines)}`;
 
                 window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
 
                 showFeedback(
                     'success',
-                    `Enquiry prepared for <strong>${course}</strong>. <a href="${whatsappUrl}" target="_blank" rel="noopener noreferrer">Click here if WhatsApp did not open</a>.`
+                    `Enquiry prepared for <strong>${course}</strong> on WhatsApp (+91 8808800266). <a href="${whatsappUrl}" target="_blank" rel="noopener noreferrer">Open WhatsApp again</a>.`
                 );
 
                 this.reset();

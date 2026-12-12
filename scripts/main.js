@@ -107,6 +107,46 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 
+// Shared helper to populate any course <select> dropdown from the official 30-course catalog
+window.populateCourseDropdown = function(selectEl, options = {}) {
+    if (!selectEl) return;
+    const {
+        placeholder = 'Select a course',
+        includeOther = true,
+        otherValue = 'Other / Need Course Guidance',
+        otherLabel = 'Other / Need Course Guidance',
+        showDuration = false,
+        useIdAsValue = false
+    } = options;
+
+    selectEl.innerHTML = '';
+    const defaultOpt = document.createElement('option');
+    defaultOpt.value = '';
+    defaultOpt.disabled = true;
+    defaultOpt.selected = true;
+    defaultOpt.textContent = placeholder;
+    selectEl.appendChild(defaultOpt);
+
+    const courses = Array.isArray(window.coursesData) ? window.coursesData : [];
+    courses.forEach((course) => {
+        const opt = document.createElement('option');
+        opt.value = useIdAsValue ? (course.slug || course.id) : course.title;
+        opt.dataset.courseId = course.slug || course.id || '';
+        opt.dataset.shortTitle = course.shortTitle || '';
+        opt.textContent = (showDuration && course.duration)
+            ? `${course.title} (${course.duration})`
+            : course.title;
+        selectEl.appendChild(opt);
+    });
+
+    if (includeOther) {
+        const otherOpt = document.createElement('option');
+        otherOpt.value = otherValue;
+        otherOpt.textContent = otherLabel;
+        selectEl.appendChild(otherOpt);
+    }
+};
+
 // Modern Admission Enquiry Modal Logic
 document.addEventListener('DOMContentLoaded', () => {
     if (!document.getElementById('globalApplyModal')) {
@@ -129,25 +169,6 @@ document.addEventListener('DOMContentLoaded', () => {
                             <label for="modalCourse">Select Course</label>
                             <select id="modalCourse" class="form-input" required>
                                 <option value="" disabled selected>Select a course</option>
-                                <option value="ADCA">ADCA</option>
-                                <option value="DCA">DCA</option>
-                                <option value="ADFA">ADFA</option>
-                                <option value="DFA">DFA</option>
-                                <option value="ADCA Plus">ADCA Plus</option>
-                                <option value="Tally Prime">Tally Prime</option>
-                                <option value="CCC">CCC</option>
-                                <option value="O-Level">O-Level (NIELIT)</option>
-                                <option value="Python">Python</option>
-                                <option value="Advance Excel">Advance Excel</option>
-                                <option value="DTP">DTP</option>
-                                <option value="Graphic Designing">Graphic Designing</option>
-                                <option value="Animation & Motion">Animation & Motion</option>
-                                <option value="Generative AI">Generative AI</option>
-                                <option value="WordPress">WordPress</option>
-                                <option value="Web Development">Web Development</option>
-                                <option value="Video Editing (Basic)">Video Editing (Basic)</option>
-                                <option value="Video Editing (Adv)">Video Editing (Adv)</option>
-                                <option value="Other">Other / Not Sure</option>
                             </select>
                         </div>
                         <div class="form-group">
@@ -162,6 +183,15 @@ document.addEventListener('DOMContentLoaded', () => {
             </div>
         `;
         document.body.insertAdjacentHTML('beforeend', modalHtml);
+
+        const modalCourseSelect = document.getElementById('modalCourse');
+        if (modalCourseSelect) {
+            window.populateCourseDropdown(modalCourseSelect, {
+                placeholder: 'Select a course',
+                otherValue: 'Other',
+                otherLabel: 'Other / Not Sure'
+            });
+        }
 
         const modalEl = document.getElementById('globalApplyModal');
         if (modalEl) {

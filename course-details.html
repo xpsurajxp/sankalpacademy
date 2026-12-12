@@ -5,129 +5,28 @@
     <meta charset="UTF-8">
     <meta name="color-scheme" content="light">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Course Details | Sankalp Academy</title>
-    <meta name="description" content="View detailed course syllabus, duration, fees, and admission details for computer courses at Sankalp Academy.">
+    <title>Course Details | Sankalp Computer Academy</title>
+    <meta name="description" id="metaDescription" content="View detailed course syllabus, modules, practical exercises, projects, and admission details for computer courses at Sankalp Computer Academy.">
+    <meta name="keywords" id="metaKeywords" content="Sankalp Computer Academy, computer courses Hyderganj Ayodhya, ADCA syllabus, Python, Tally Prime">
+    <link rel="canonical" id="canonicalLink" href="https://www.sankalpacademy.online/courses.html">
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
     
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
     
     <!-- Custom CSS -->
     <link rel="stylesheet" href="styles/utilities.css?v=12">
-    <link rel="stylesheet" href="styles/main.css?v=12">
-    <link rel="stylesheet" href="styles/home-extras.css?v=12">
-    
-    <style>
-        .back-btn {
-            display: inline-flex;
-            align-items: center;
-            background: rgba(255, 255, 255, 0.1);
-            color: white;
-            padding: 0.5rem 1.25rem;
-            border-radius: 9999px;
-            font-size: 0.875rem;
-            font-weight: 500;
-            margin-bottom: 2rem;
-            transition: all 0.3s ease;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            text-decoration: none;
-        }
-        .back-btn:hover {
-            background: rgba(255, 255, 255, 0.2);
-            color: white;
-        }
-
-        .course-hero {
-            background: linear-gradient(rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.95)), url('https://images.unsplash.com/photo-1517694712202-14dd9538aa97?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover;
-            padding: 4rem 0;
-            color: white;
-            margin-bottom: 3rem;
-        }
-        
-        .course-layout {
-            display: grid;
-            grid-template-columns: minmax(0, 1fr);
-            gap: 2rem;
-            align-items: start;
-        }
-        
-        .course-main,
-        .course-sidebar {
-            min-width: 0;
-        }
-
-        @media (min-width: 992px) {
-            .course-layout {
-                grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-                gap: 40px;
-            }
-        }
-        
-        .course-sidebar-card {
-            background: white;
-            padding: 1.375rem;
-            border-radius: 1rem;
-            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
-            border: 1px solid #f1f5f9;
-            position: sticky;
-            top: 100px;
-        }
-        
-        .content-card {
-            background: white;
-            padding: 1.375rem;
-            border-radius: 1rem;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
-            border: 1px solid #f1f5f9;
-            margin-bottom: 2rem;
-        }
-
-        .syllabus-grid {
-            display: grid;
-            grid-template-columns: minmax(0, 1fr);
-            gap: 0.875rem;
-        }
-        
-        @media (min-width: 640px) {
-            .course-sidebar-card,
-            .content-card {
-                padding: 2rem;
-            }
-            .content-card {
-                margin-bottom: 3rem;
-            }
-        }
-
-        @media (min-width: 768px) {
-            .syllabus-grid {
-                grid-template-columns: repeat(3, minmax(0, 1fr));
-                gap: 1rem;
-            }
-        }
-        
-        .syllabus-item {
-            display: flex;
-            align-items: center;
-            padding: 1rem;
-            background-color: #f8fafc;
-            border-radius: 0.75rem;
-            border: 1px solid #f1f5f9;
-            height: 100%;
-            min-width: 0;
-        }
-
-        @media (min-width: 640px) {
-            .syllabus-item {
-                padding: 1.25rem;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="styles/main.css?v=17">
+    <link rel="stylesheet" href="styles/home-extras.css?v=17">
+    <link rel="stylesheet" href="styles/course-details.css?v=12">
+    <link rel="stylesheet" href="styles/course-brochure-print.css?v=6">
 </head>
-<body class="bg-background">
+<body class="bg-background course-details-page">
+    <div class="screen-only-wrapper">
     <a href="#main-content" class="skip-link">Skip to main content</a>
     
     <!-- Main Header -->
@@ -149,6 +48,19 @@
                 </ul>
                 <div class="mobile-nav-cta">
                     <button type="button" onclick="openApplyModal()" class="btn btn-primary w-full">Admission Enquiry</button>
+                    <div class="mobile-nav-contacts">
+                        <div class="mobile-nav-contact-row">
+                            <span class="mobile-nav-contact-label">Primary WhatsApp &amp; Call</span>
+                            <span class="mobile-nav-contact-actions">
+                                <a href="tel:8808800266" class="mobile-nav-tel">+91 8808800266</a>
+                                <a href="https://wa.me/918808800266?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20Sankalp%20Computer%20Academy" target="_blank" rel="noopener noreferrer" class="mobile-nav-wa">WhatsApp</a>
+                            </span>
+                        </div>
+                        <div class="mobile-nav-contact-row mobile-nav-contact-row--secondary">
+                            <span class="mobile-nav-contact-label">Additional Contact</span>
+                            <a href="tel:8808807636" class="mobile-nav-tel-secondary">+91 8808807636</a>
+                        </div>
+                    </div>
                 </div>
             </nav>
 
@@ -165,123 +77,300 @@
 
     <main id="main-content">
     <!-- Course Hero Section -->
-    <div class="course-hero">
-        <div class="container mx-auto" style="max-width: 1200px;">
-            <a href="courses.html" class="back-btn">
-                <i data-lucide="arrow-left" class="w-4 h-4 mr-2"></i> Back to Courses
-            </a>
-            <br>
-            <span class="inline-block bg-white text-primary text-xs font-bold px-4 py-1.5 rounded-full shadow-sm mb-4" id="courseBadge">Course Category</span>
-            <h1 id="courseTitle" class="text-3xl md:text-5xl font-bold font-heading mb-4 text-white">Course Title</h1>
-            <p id="courseDesc" class="text-lg text-blue-100 max-w-3xl mb-6">Course description goes here.</p>
-            
-            <div class="flex flex-wrap gap-4 text-sm font-medium text-white">
-                <div class="flex items-center bg-blue-800 bg-opacity-40 px-5 py-2 rounded-full">
-                    <i data-lucide="clock" class="w-4 h-4 mr-2"></i> <span id="courseDuration">Duration</span>
+    <section class="course-hero">
+        <div class="container">
+            <div class="course-hero-inner">
+                <div class="course-hero-nav">
+                    <a href="courses.html" class="course-back-link">
+                        <i data-lucide="arrow-left" class="w-4 h-4"></i> Back to Courses
+                    </a>
+                    <nav class="course-breadcrumb" aria-label="Breadcrumb">
+                        <a href="index.html">Home</a>
+                        <span class="course-breadcrumb-sep" aria-hidden="true">&gt;</span>
+                        <a href="courses.html">Courses</a>
+                        <span class="course-breadcrumb-sep" aria-hidden="true">&gt;</span>
+                        <span id="breadcrumbCourse" aria-current="page">Course Details</span>
+                    </nav>
                 </div>
-                <div class="flex items-center bg-blue-800 bg-opacity-40 px-5 py-2 rounded-full">
-                    <i data-lucide="award" class="w-4 h-4 mr-2"></i> Certificate Available
-                </div>
-                <div class="flex items-center bg-blue-800 bg-opacity-40 px-5 py-2 rounded-full">
-                    <i data-lucide="user" class="w-4 h-4 mr-2"></i> Eligibility: 10th/12th Pass
+
+                <span class="course-hero-badge" id="courseBadge">Course Category</span>
+                <h1 id="courseTitle" class="course-hero-title">Course Title</h1>
+                <p id="courseDesc" class="course-hero-desc">Course description goes here.</p>
+                
+                <div class="course-hero-pills">
+                    <div class="course-hero-pill">
+                        <i data-lucide="clock" class="w-4 h-4"></i>
+                        <span id="courseDuration">Flexible</span>
+                    </div>
+                    <div class="course-hero-pill">
+                        <i data-lucide="map-pin" class="w-4 h-4"></i>
+                        <span id="courseHeroMode">Offline Classroom &amp; Lab</span>
+                    </div>
+                    <div class="course-hero-pill">
+                        <i data-lucide="user-check" class="w-4 h-4"></i>
+                        <span id="courseHeroEligibility">Eligibility Details</span>
+                    </div>
+                    <div class="course-hero-pill">
+                        <i data-lucide="award" class="w-4 h-4"></i>
+                        <span id="courseHeroCert">Certificate Availability</span>
+                    </div>
+                    <button type="button" id="heroPrintSyllabusBtn" class="btn btn-primary hero-print-btn" data-brochure-download>
+                        <i data-lucide="download" class="w-4 h-4"></i>
+                        <span class="brochure-btn-label">Brochure Download</span>
+                    </button>
                 </div>
             </div>
         </div>
-    </div>
+    </section>
 
     <!-- Main Layout -->
-    <div class="container mx-auto mb-24" style="max-width: 1200px;">
-        
-        <!-- Course Highlights (Moved above course layout) -->
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 mb-12">
-            <div class="bg-white p-4 sm:p-6 rounded-[1rem] shadow-sm border border-gray-100 text-center flex flex-col justify-center h-full">
-                <i data-lucide="calendar" class="w-8 h-8 mx-auto text-primary mb-3"></i>
-                <p class="text-sm text-secondary mb-1">Duration</p>
-                <p class="font-bold text-primary text-base" id="highlightDuration">N/A</p>
-            </div>
-            <div class="bg-white p-6 rounded-[1rem] shadow-sm border border-gray-100 text-center flex flex-col justify-center h-full">
-                <i data-lucide="map-pin" class="w-8 h-8 mx-auto text-success mb-3"></i>
-                <p class="text-sm text-secondary mb-1">Mode</p>
-                <p class="font-bold text-success text-base">Offline Center</p>
-            </div>
-            <div class="bg-white p-6 rounded-[1rem] shadow-sm border border-gray-100 text-center flex flex-col justify-center h-full">
-                <i data-lucide="monitor-play" class="w-8 h-8 mx-auto text-accent mb-3"></i>
-                <p class="text-sm text-secondary mb-1">Training</p>
-                <p class="font-bold text-accent text-base">100% Practical</p>
-            </div>
-            <div class="bg-white p-6 rounded-[1rem] shadow-sm border border-gray-100 text-center flex flex-col justify-center h-full">
-                <i data-lucide="award" class="w-8 h-8 mx-auto text-purple-600 mb-3"></i>
-                <p class="text-sm text-secondary mb-1">Certificate</p>
-                <p class="font-bold text-purple-600 text-base">Yes, Provided</p>
-            </div>
-        </div>
-
-        <div class="course-layout">
-            
-            <!-- Left Column: Content -->
-            <div class="course-main">
-                
-
-
-                <!-- Course Overview -->
-                <div class="content-card">
-                    <h2 class="text-2xl font-bold text-primary font-heading mb-4">About This Course</h2>
-                    <p id="courseOverview" class="text-secondary mb-4 leading-relaxed">Overview text goes here.</p>
-                    
-                    <h3 class="font-bold text-primary text-lg mt-6 mb-2">Who can join?</h3>
-                    <p class="text-secondary mb-4">This course is perfectly designed for beginners, students, and professionals looking to upgrade their digital skills for better career opportunities.</p>
-                    
-                    <h3 class="font-bold text-primary text-lg mt-4 mb-2">Course Objective</h3>
-                    <p class="text-secondary">Through 100% practical training in our modern computer lab, students will gain real-world experience, preparing them for immediate employment.</p>
+    <section class="course-detail-main-section">
+        <div class="container">
+            <!-- Four Course Information Cards -->
+            <div class="course-info-grid">
+                <div class="course-info-card">
+                    <div class="course-info-icon">
+                        <i data-lucide="calendar" class="w-5 h-5"></i>
+                    </div>
+                    <span class="course-info-label">Duration</span>
+                    <p class="course-info-value" id="highlightDuration">Flexible / On Enquiry</p>
                 </div>
-                
-                <!-- Complete Syllabus removed from here -->
-                
-            </div>
-            
-            <!-- Right Column: Admission Card -->
-            <div class="course-sidebar">
-                <div class="course-sidebar-card text-center">
-                    <h2 class="text-xl font-bold text-primary font-heading mb-4">Ready to start your journey?</h2>
-                    <div class="mb-6 pb-6 border-b border-gray-100">
-                        <span class="text-sm text-secondary block mb-1">Total Course Fee</span>
-                        <span id="courseFee" class="text-4xl font-bold text-primary font-heading">₹0</span>
+                <div class="course-info-card">
+                    <div class="course-info-icon">
+                        <i data-lucide="map-pin" class="w-5 h-5"></i>
                     </div>
-                    
-                    <ul class="text-left space-y-3 mb-8">
-                        <li class="flex items-center text-sm font-medium text-secondary">
-                            <i data-lucide="check-circle" class="text-success w-5 h-5 mr-3 flex-shrink-0"></i> 100% Practical Lab Training
-                        </li>
-                        <li class="flex items-center text-sm font-medium text-secondary">
-                            <i data-lucide="check-circle" class="text-success w-5 h-5 mr-3 flex-shrink-0"></i> Expert Local Faculty
-                        </li>
-                        <li class="flex items-center text-sm font-medium text-secondary">
-                            <i data-lucide="check-circle" class="text-success w-5 h-5 mr-3 flex-shrink-0"></i> Free Study Material
-                        </li>
-                        <li class="flex items-center text-sm font-medium text-secondary">
-                            <i data-lucide="check-circle" class="text-success w-5 h-5 mr-3 flex-shrink-0"></i> Career Guidance Support
-                        </li>
-                    </ul>
-                    
-                    <div class="flex flex-col">
-                        <a href="admission.html" id="applyNowBtn" class="btn bg-primary text-white hover:bg-primary-hover font-bold text-center justify-center mb-4">Enquiry</a>
-                        <a href="#" id="whatsappBtn" target="_blank" class="btn bg-green-500 text-white hover:bg-green-600 font-bold border-none text-center flex items-center justify-center">
-                            <i data-lucide="message-circle" class="w-5 h-5 mr-2"></i> WhatsApp Enquiry
-                        </a>
+                    <span class="course-info-label">Course Mode</span>
+                    <p class="course-info-value" id="highlightMode">Offline Center</p>
+                </div>
+                <div class="course-info-card">
+                    <div class="course-info-icon">
+                        <i data-lucide="monitor-play" class="w-5 h-5"></i>
                     </div>
+                    <span class="course-info-label">Training Approach</span>
+                    <p class="course-info-value" id="highlightTraining">Practical Lab Practice</p>
+                </div>
+                <div class="course-info-card">
+                    <div class="course-info-icon">
+                        <i data-lucide="award" class="w-5 h-5"></i>
+                    </div>
+                    <span class="course-info-label">Certificate Availability</span>
+                    <p class="course-info-value" id="highlightCertificate">Confirm at Academy</p>
                 </div>
             </div>
-            
-        </div>
 
-        <!-- Complete Syllabus (Full Width) -->
-        <div class="content-card mt-8">
-            <h2 class="text-2xl font-bold text-primary font-heading mb-6">Complete Syllabus</h2>
-            <div class="syllabus-grid" id="courseSyllabus">
-                <!-- Dynamically injected syllabus items -->
+            <!-- Two-Column Responsive Layout: 70% Main Content / 30% Sticky Fee & Admission Card -->
+            <div class="course-layout">
+                <!-- Left Column (70%): Exact 12-Section Educational Sequence -->
+                <div class="course-main">
+                    <!-- Sections 1–5: Introduction, Overview, Eligibility, What You Will Learn & Objectives -->
+                    <div class="content-card">
+                        <div class="course-overview-cover">
+                            <img id="courseCoverImg" src="assets/hero-instructor.jpg" alt="Course cover preview" width="800" height="450" decoding="async">
+                        </div>
+
+                        <div class="course-detail-block">
+                            <h2 class="course-detail-heading">Course Introduction</h2>
+                            <p id="courseIntroduction" class="course-detail-copy">Introduction text goes here.</p>
+                        </div>
+
+                        <div class="course-detail-block">
+                            <h2 class="course-detail-heading">Course Overview</h2>
+                            <p id="courseOverview" class="course-detail-copy">Overview text goes here.</p>
+                        </div>
+
+                        <div class="course-detail-block">
+                            <h2 class="course-detail-heading">Eligibility &amp; Prerequisites</h2>
+                            <p id="courseAudience" class="course-detail-copy">Designed for students, beginners, and learners.</p>
+                            <div class="course-prerequisites-callout">
+                                <strong>Recommended Prerequisites:</strong> <span id="coursePrerequisites">Verify details at academy.</span>
+                            </div>
+                        </div>
+
+                        <div class="course-detail-block">
+                            <h2 class="course-detail-heading">What Students Will Learn</h2>
+                            <ul class="skills-grid" id="courseWhatYouLearn">
+                                <!-- Dynamically injected curriculum takeaways -->
+                            </ul>
+                            <div class="course-skills-subblock">
+                                <h3 class="course-skills-heading">Core Tools &amp; Technical Skills</h3>
+                                <ul class="skills-grid" id="courseSkills">
+                                    <!-- Dynamically injected course-specific skills -->
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="course-detail-block">
+                            <h2 class="course-detail-heading">Course Objectives</h2>
+                            <ol class="objectives-list" id="courseObjectivesList">
+                                <!-- Dynamically injected structured objectives -->
+                            </ol>
+                        </div>
+                    </div>
+
+                    <!-- Section 6: Complete Course Syllabus Accordion -->
+                    <div class="content-card course-syllabus-card" id="syllabusSection">
+                        <div class="syllabus-header">
+                            <div>
+                                <h2 class="course-detail-heading">Complete Course Syllabus</h2>
+                                <p class="syllabus-subtitle">Explore every module and numbered topic list included in this course, or save a printable PDF copy.</p>
+                            </div>
+                            <div class="syllabus-summary-actions">
+                                <span id="syllabusMetaSummary" class="syllabus-summary-badge"></span>
+                                <button type="button" id="toggleAllModulesBtn" class="syllabus-toggle-all">Expand All</button>
+                                <button type="button" id="syllabusPrintBtn" class="btn btn-primary syllabus-print-btn" data-brochure-download>
+                                    <i data-lucide="download" class="w-4 h-4"></i>
+                                    <span class="brochure-btn-label">Brochure Download</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="syllabus-accordion" id="courseSyllabus">
+                            <!-- Dynamically injected expandable module accordions -->
+                        </div>
+                    </div>
+
+                    <!-- Sections 7–9: Practical Lab Exercises, Assignments & Projects, Assessment & Evaluation -->
+                    <div class="content-card course-training-card">
+                        <div class="section-heading-row">
+                            <h2 class="course-detail-heading">Practical Lab Exercises</h2>
+                            <p class="section-heading-desc">Instructor-guided computer lab sessions and structured practical assignments at our Hyderganj center.</p>
+                        </div>
+                        <div class="training-grid" id="practicalTrainingGrid">
+                            <!-- Dynamically injected offline lab & software practice overview cards -->
+                        </div>
+                        <div class="course-skills-subblock">
+                            <ol class="objectives-list" id="coursePracticalExercisesList">
+                                <!-- Dynamically injected lab exercises -->
+                            </ol>
+                        </div>
+
+                        <div class="course-subblock">
+                            <div class="section-heading-row">
+                                <h2 class="course-detail-heading">Assignments &amp; Projects</h2>
+                                <p class="section-heading-desc">Applied real-world tasks and portfolio projects completed during lab hours.</p>
+                            </div>
+                            <div class="course-projects-grid" id="courseProjectsList">
+                                <!-- Dynamically injected assignments and projects -->
+                            </div>
+                        </div>
+
+                        <div class="course-subblock">
+                            <div class="section-heading-row">
+                                <h2 class="course-detail-heading">Assessment &amp; Evaluation</h2>
+                                <p class="section-heading-desc">How student understanding, lab execution, and completion evaluations are conducted.</p>
+                            </div>
+                            <div class="assessment-eval-box">
+                                <div class="assessment-eval-head">
+                                    <span class="assessment-eval-badge">
+                                        <i data-lucide="clipboard-check" class="w-4 h-4"></i> Final Assessment Structure
+                                    </span>
+                                </div>
+                                <p id="courseAssessmentText" class="assessment-eval-copy">Theory and practical evaluation details.</p>
+                                <div class="assessment-eval-cert">
+                                    <i data-lucide="award" class="w-4 h-4"></i>
+                                    <span id="courseAssessmentNote">Confirm certificate details during admission counselling.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sections 10–11: Learning Outcomes & Career Opportunities -->
+                    <div class="content-card course-career-card">
+                        <div class="section-heading-row">
+                            <h2 class="course-detail-heading">Learning Outcomes</h2>
+                            <p class="section-heading-desc">Measurable practical capabilities developed upon completing all course modules and labs.</p>
+                        </div>
+                        <ol class="objectives-list" id="courseOutcomesList">
+                            <!-- Dynamically injected measurable outcomes -->
+                        </ol>
+
+                        <div class="course-subblock">
+                            <div class="section-heading-row">
+                                <h2 class="course-detail-heading">Career Opportunities</h2>
+                                <p class="section-heading-desc">Relevant job roles and practical work areas aligned with these skills.</p>
+                            </div>
+                            <div class="career-roles-grid" id="careerRolesGrid">
+                                <!-- Dynamically injected career roles -->
+                            </div>
+                            <p class="career-note">Note: Role readiness grows with consistent lab practice, portfolio quality, and accuracy. Sankalp Computer Academy focuses on structured practical training without making false placement or salary guarantees.</p>
+                        </div>
+                    </div>
+
+                    <!-- Section 12: Frequently Asked Questions -->
+                    <div class="content-card course-faq-card">
+                        <div class="section-heading-row">
+                            <h2 class="course-detail-heading">Frequently Asked Questions</h2>
+                            <p class="section-heading-desc">Common questions about eligibility, fees, practical classes, and admission for this course.</p>
+                        </div>
+                        <div class="faq-accordion" id="courseFaqList">
+                            <!-- Dynamically injected FAQ accordion -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column (30%): Sticky Course Fee & Admission Card -->
+                <aside class="course-sidebar" aria-label="Course fee and admission enquiry">
+                    <div class="course-sidebar-card">
+                        <div class="course-fee-header">
+                            <h2 id="sidebarCourseName" class="course-sidebar-title">Course Program</h2>
+                            <div class="course-fee-box">
+                                <span class="course-fee-label" id="courseFeeLabel">Total Course Fee</span>
+                                <div id="courseFee" class="course-fee-amount">Contact for Fee</div>
+                            </div>
+                            <p id="courseFeeNote" class="course-fee-note"></p>
+                        </div>
+
+                        <div class="course-sidebar-specs">
+                            <div class="course-spec-row">
+                                <span class="course-spec-label">
+                                    <i data-lucide="clock" class="w-4 h-4"></i> Duration
+                                </span>
+                                <span id="sidebarDuration" class="course-spec-value">Contact Academy</span>
+                            </div>
+                            <div class="course-spec-row">
+                                <span class="course-spec-label">
+                                    <i data-lucide="user-check" class="w-4 h-4"></i> Eligibility
+                                </span>
+                                <span id="sidebarEligibility" class="course-spec-value">10th / 12th Pass</span>
+                            </div>
+                            <div class="course-spec-row">
+                                <span class="course-spec-label">
+                                    <i data-lucide="award" class="w-4 h-4"></i> Certificate
+                                </span>
+                                <span id="sidebarCertificate" class="course-spec-value">Confirm at Academy</span>
+                            </div>
+                        </div>
+                        
+                        <div class="course-sidebar-actions">
+                            <a href="admission.html" id="applyNowBtn" class="btn btn-primary w-full">
+                                Enquiry Now <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </a>
+                            <a href="#" id="whatsappBtn" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp-cta w-full">
+                                <i data-lucide="message-circle" class="w-5 h-5"></i> WhatsApp Enquiry
+                            </a>
+                            <button type="button" id="sidebarPrintBtn" class="btn btn-primary w-full brochure-download-btn" data-brochure-download>
+                                <i data-lucide="download" class="w-4 h-4"></i>
+                                <span class="brochure-btn-label">Brochure Download</span>
+                            </button>
+                        </div>
+                    </div>
+                </aside>
             </div>
         </div>
-    </div>
+    </section>
+
+    <!-- Related Courses Section -->
+    <section class="related-courses-section">
+        <div class="container">
+            <div class="section-header text-center">
+                <p class="section-eyebrow">Keep Exploring</p>
+                <h2 class="section-title">Related Courses</h2>
+                <p class="section-subtitle">Explore other practical programs from Sankalp Computer Academy that complement your learning path.</p>
+            </div>
+            <div id="relatedCoursesGrid" class="courses-grid">
+                <!-- Rendered via shared AcademyCourseCards component -->
+            </div>
+        </div>
+    </section>
     </main>
 
     <!-- Footer -->
@@ -297,11 +386,8 @@
                     </a>
                     <p class="footer-brand-desc">Sankalp Computer Academy in Hyderganj, Ayodhya provides 100% practical computer education and job-oriented skill training with dedicated lab support.</p>
                     <div class="footer-social-list" aria-label="Direct contact and social channels">
-                        <a href="https://wa.me/918808800266?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20Sankalp%20Computer%20Academy%20%F0%9F%91%8B%0A%0A%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20%E0%A4%86%E0%A4%AA%E0%A4%95%E0%A5%87%20computer%20courses%20%E0%A4%94%E0%A4%B0%20admission%20%E0%A4%95%E0%A5%87%20%E0%A4%AC%E0%A4%BE%E0%A4%B0%E0%A5%87%20%E0%A4%AE%E0%A5%87%E0%A4%82%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%8F%E0%A5%A4" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Chat on WhatsApp">
+                        <a href="https://wa.me/918808800266?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20Sankalp%20Computer%20Academy%20%F0%9F%91%8B%0A%0A%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20%E0%A4%86%E0%A4%AA%E0%A4%95%E0%A5%87%20computer%20courses%20%E0%A4%94%E0%A4%B0%20admission%20%E0%A4%95%E0%A5%87%20%E0%A4%AC%E0%A4%BE%E0%A4%B0%E0%A5%87%20%E0%A4%AE%E0%A5%87%E0%A4%82%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%8F%E0%A5%A4" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="WhatsApp Primary Number 8808800266">
                             <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
-                        </a>
-                        <a href="tel:8808800266" class="footer-social-link" aria-label="Call Sankalp Computer Academy">
-                            <i data-lucide="phone" class="w-4 h-4"></i> Call
                         </a>
                         <a href="mailto:sankalpacademy.in@gmail.com" class="footer-social-link" aria-label="Email Sankalp Computer Academy">
                             <i data-lucide="mail" class="w-4 h-4"></i> Email
@@ -328,7 +414,7 @@
                         <li><a href="course-details.html?id=o-level" class="site-footer-link">O-Level (NIELIT)</a></li>
                         <li><a href="course-details.html?id=tally-prime" class="site-footer-link">Tally Prime</a></li>
                         <li><a href="course-details.html?id=ccc" class="site-footer-link">CCC</a></li>
-                        <li><a href="course-details.html?id=web-development" class="site-footer-link">Web Development</a></li>
+                        <li><a href="course-details.html?id=web-designing-frontend-development" class="site-footer-link">Web Designing</a></li>
                         <li><a href="course-details.html?id=graphic-designing" class="site-footer-link">Graphic Designing</a></li>
                     </ul>
                 </div>
@@ -342,7 +428,10 @@
                         </li>
                         <li class="site-footer-contact-item">
                             <i data-lucide="phone" class="w-4 h-4"></i>
-                            <a href="tel:8808800266">+91 8808800266</a>
+                            <div class="site-footer-contact-stack">
+                                <span class="site-footer-contact-primary"><span class="site-footer-contact-sublabel">Primary WhatsApp &amp; Call</span><a href="tel:8808800266" class="site-footer-tel-primary">+91 8808800266</a></span>
+                                <span class="site-footer-contact-secondary"><span class="site-footer-contact-sublabel">Additional Contact</span><a href="tel:8808807636" class="site-footer-tel-secondary">+91 8808807636</a></span>
+                            </div>
                         </li>
                         <li class="site-footer-contact-item">
                             <i data-lucide="mail" class="w-4 h-4"></i>
@@ -363,6 +452,22 @@
         </div>
     </footer>
 
+    <!-- Sticky Mobile Bottom Enquiry Bar (< 992px) -->
+    <div class="mobile-enquiry-bar" id="mobileEnquiryBar" role="region" aria-label="Quick course enquiry">
+        <div class="container mobile-enquiry-inner">
+            <div class="mobile-enquiry-info">
+                <span id="mobileBarCourse" class="mobile-enquiry-course">Course Fee</span>
+                <span id="mobileBarFee" class="mobile-enquiry-fee">Contact for Fee</span>
+            </div>
+            <div class="mobile-enquiry-actions">
+                <a href="#" id="mobileBarWaBtn" target="_blank" rel="noopener noreferrer" class="mobile-wa-icon-btn" aria-label="WhatsApp Enquiry">
+                    <i data-lucide="message-circle" class="w-5 h-5"></i>
+                </a>
+                <a href="admission.html" id="mobileBarApplyBtn" class="btn btn-primary mobile-enquire-btn">Enquiry Now</a>
+            </div>
+        </div>
+    </div>
+
     <!-- Floating WhatsApp Button -->
     <a href="https://wa.me/918808800266?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20Sankalp%20Computer%20Academy%20%F0%9F%91%8B%0A%0A%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20%E0%A4%86%E0%A4%AA%E0%A4%95%E0%A5%87%20computer%20courses%20%E0%A4%94%E0%A4%B0%20admission%20%E0%A4%95%E0%A5%87%20%E0%A4%AC%E0%A4%BE%E0%A4%B0%E0%A5%87%20%E0%A4%AE%E0%A5%87%E0%A4%82%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%8F%E0%A5%A4%0A%0A%E0%A4%95%E0%A5%83%E0%A4%AA%E0%A4%AF%E0%A4%BE%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20courses%2C%20fees%20%E0%A4%94%E0%A4%B0%20admission%20process%20%E0%A4%95%E0%A5%80%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%A6%E0%A5%87%E0%A4%82%E0%A5%A4%0A%0A%E0%A4%A7%E0%A4%A8%E0%A5%8D%E0%A4%AF%E0%A4%B5%E0%A4%BE%E0%A4%A6%20%F0%9F%99%8F" target="_blank" rel="noopener noreferrer" class="floating-cta-btn floating-wa-btn" aria-label="WhatsApp Us">
         <i data-lucide="message-circle" class="w-6 h-6"></i>
@@ -372,69 +477,445 @@
     <a href="tel:8808800266" class="floating-cta-btn floating-call-btn" aria-label="Call Us">
         <i data-lucide="phone" class="w-5 h-5"></i>
     </a>
+    </div><!-- /.screen-only-wrapper -->
+
+    <!-- Screen Print Guidance Notification -->
+    <div id="brochureStatusToast" class="brochure-status-toast" role="status" aria-live="polite">
+        <i data-lucide="file-text" class="w-5 h-5"></i>
+        <span id="brochureStatusText">Opening Print &amp; Save as PDF preview...</span>
+    </div>
+
+    <!-- Dedicated Print-Only Multi-Page Course Prospectus Container -->
+    <div id="printBrochureRoot" class="print-brochure-root" aria-hidden="true"></div>
 
     <!-- Scripts -->
-    <script src="scripts/courses-data.js"></script>
-    <script src="scripts/main.js"></script>
+    <script src="scripts/courses-data.js?v=32"></script>
+    <script src="scripts/syllabuses-part-1.js?v=30"></script>
+    <script src="scripts/syllabuses-part-2.js?v=30"></script>
+    <script src="scripts/syllabuses-part-3.js?v=30"></script>
+    <script src="scripts/course-card.js?v=32"></script>
+    <script src="scripts/course-details-data.js?v=32"></script>
+    <script src="scripts/course-brochure.js?v=4"></script>
+    <script src="scripts/main.js?v=33"></script>
     <script>
         lucide.createIcons();
 
         document.addEventListener('DOMContentLoaded', () => {
             const urlParams = new URLSearchParams(window.location.search);
-            const courseId = urlParams.get('id');
+            const rawCourseId = urlParams.get('id') || urlParams.get('course');
 
-            if (!courseId || !window.coursesData) {
-                window.location.href = 'courses.html';
-                return;
-            }
+            const course = (rawCourseId && typeof window.findCourseById === 'function')
+                ? window.findCourseById(rawCourseId)
+                : (rawCourseId && Array.isArray(window.coursesData)
+                    ? window.coursesData.find(c => c.id === rawCourseId)
+                    : null);
 
-            const course = window.coursesData.find(c => c.id === courseId);
-            
             if (!course) {
                 window.location.href = 'courses.html';
                 return;
             }
 
-            // Populate Document Title
-            document.title = `${course.shortTitle} Details | Sankalp Academy`;
+            // Normalize legacy alias URL cleanly to canonical course slug without reload
+            if (urlParams.get('id') !== course.slug && window.history && window.history.replaceState) {
+                window.history.replaceState(null, '', `course-details.html?id=${encodeURIComponent(course.slug)}`);
+            }
 
-            // Populate Header Elements
+            const escapeHtml = (text) => String(text == null ? '' : text)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+
+            const cfg = window.COURSE_CONFIG || {};
+            const enrichData = window.AcademyCourseDetails
+                ? window.AcademyCourseDetails.getCourseEnrichment(course)
+                : { introduction: course.overview, prerequisites: '', objectives: [], whatStudentsWillLearn: [], practicalExercises: [], projects: [], skills: [], roles: [], learningOutcomes: [], relatedIds: [] };
+
+            const eligibilityText = course.eligibility || cfg.defaultEligibility || '10th / 12th Pass (Verify at Academy)';
+            const modeText = course.mode || cfg.defaultMode || 'Offline Classroom & Practical Lab';
+            const trainingText = course.trainingType || cfg.defaultTrainingType || 'Practical Lab Practice';
+            const durationText = course.duration || cfg.defaultDurationLabel || 'Flexible (Contact Academy)';
+            const certAvailability = (window.AcademyCourseCards && typeof window.AcademyCourseCards.getCertificateLabel === 'function')
+                ? window.AcademyCourseCards.getCertificateLabel(course)
+                : (course.certificateLabel || cfg.defaultCertificateLabel || 'Certificate: Confirm at Academy');
+            const formattedFee = (course.fee && window.AcademyCourseCards)
+                ? window.AcademyCourseCards.formatFee(course.fee)
+                : '';
+
+            // Dynamic SEO Metadata & Canonical Slug
+            document.title = (course.seo && course.seo.pageTitle)
+                ? course.seo.pageTitle
+                : `${course.title} | Sankalp Computer Academy`;
+            const metaDescEl = document.getElementById('metaDescription');
+            if (metaDescEl && course.seo && course.seo.metaDescription) {
+                metaDescEl.setAttribute('content', course.seo.metaDescription);
+            }
+            const metaKeywordsEl = document.getElementById('metaKeywords');
+            if (metaKeywordsEl && course.seo && course.seo.keywords) {
+                metaKeywordsEl.setAttribute('content', course.seo.keywords);
+            }
+            const canonicalEl = document.getElementById('canonicalLink');
+            if (canonicalEl) {
+                canonicalEl.setAttribute('href', `https://www.sankalpacademy.online/course-details.html?id=${encodeURIComponent(course.slug)}`);
+            }
+
+            // Populate Hero Elements
+            document.getElementById('breadcrumbCourse').textContent = course.shortTitle || course.title;
             document.getElementById('courseBadge').textContent = course.category;
             document.getElementById('courseTitle').textContent = course.title;
             document.getElementById('courseDesc').textContent = course.overview;
-            
-            // Update Hero Background Image
-            const courseHero = document.querySelector('.course-hero');
-            if (courseHero) {
-                courseHero.style.backgroundImage = `linear-gradient(rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.95)), url('${course.image}')`;
-            }
-            
-            // Populate Dynamic Highlights & Meta
-            document.getElementById('courseDuration').textContent = course.duration;
-            document.getElementById('highlightDuration').textContent = course.duration;
-            document.getElementById('courseOverview').textContent = course.overview;
-            document.getElementById('courseFee').textContent = course.fee;
-            
-            // Generate WhatsApp Link
-            const waMessage = encodeURIComponent(`Hello Sankalp Academy, I want information about the ${course.shortTitle} course.`);
-            document.getElementById('whatsappBtn').href = `https://wa.me/918808800266?text=${waMessage}`;
-            
-            // Update Apply Now link
-            document.getElementById('applyNowBtn').href = `admission.html?course=${course.id}`;
 
-            // Generate Professional Structured Syllabus Grid
-            const syllabusHTML = course.syllabus.map((topic, index) => `
-                <div class="syllabus-item">
-                    <div class="bg-white border border-gray-200 text-primary font-bold w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0 mr-3 shadow-sm text-sm">
-                        ${index + 1}
+            // Hero Background Image & Main Cover Preview Image
+            const courseHero = document.querySelector('.course-hero');
+            if (courseHero && course.image) {
+                courseHero.style.backgroundImage = `linear-gradient(135deg, rgba(15, 23, 42, 0.92) 0%, rgba(17, 24, 39, 0.88) 55%, rgba(30, 27, 75, 0.85) 100%), url('${course.image}')`;
+            }
+            const coverImg = document.getElementById('courseCoverImg');
+            if (coverImg && course.image) {
+                coverImg.src = course.image;
+                coverImg.alt = `${course.title} at Sankalp Computer Academy`;
+            }
+
+            // Hero Pills & 4 Info Cards
+            document.getElementById('courseDuration').textContent = course.duration || 'Flexible (Contact Academy)';
+            const heroModeEl = document.getElementById('courseHeroMode');
+            if (heroModeEl) heroModeEl.textContent = modeText;
+            document.getElementById('courseHeroEligibility').textContent = `Eligibility: ${eligibilityText}`;
+            document.getElementById('courseHeroCert').textContent = certAvailability;
+
+            document.getElementById('highlightDuration').textContent = durationText;
+            document.getElementById('highlightMode').textContent = modeText;
+            document.getElementById('highlightTraining').textContent = trainingText;
+            document.getElementById('highlightCertificate').textContent = certAvailability;
+
+            // Course Introduction, Overview, Eligibility & Prerequisites
+            const introEl = document.getElementById('courseIntroduction');
+            if (introEl) introEl.textContent = enrichData.introduction;
+            document.getElementById('courseOverview').textContent = course.overview;
+            document.getElementById('courseAudience').textContent =
+                `Suitable for learners looking to build structured, hands-on capability in ${course.title} (${course.category}). Eligibility: ${eligibilityText}.`;
+            const prereqEl = document.getElementById('coursePrerequisites');
+            if (prereqEl) prereqEl.textContent = enrichData.prerequisites;
+
+            // What Students Will Learn
+            const learnEl = document.getElementById('courseWhatYouLearn');
+            if (learnEl) {
+                learnEl.innerHTML = enrichData.whatStudentsWillLearn.map(item => `
+                    <li class="skill-item">
+                        <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                        <span>${escapeHtml(item)}</span>
+                    </li>
+                `).join('');
+            }
+
+            // Course Objectives
+            const objectivesEl = document.getElementById('courseObjectivesList');
+            if (objectivesEl) {
+                objectivesEl.innerHTML = enrichData.objectives.map((obj, idx) => `
+                    <li class="objective-row">
+                        <span class="objective-num">${idx + 1}</span>
+                        <span class="objective-text">${escapeHtml(obj)}</span>
+                    </li>
+                `).join('');
+            }
+
+            // Skills You Will Develop
+            const skillsEl = document.getElementById('courseSkills');
+            if (skillsEl) {
+                skillsEl.innerHTML = enrichData.skills.map(skill => `
+                    <li class="skill-item">
+                        <i data-lucide="sparkles" class="w-4 h-4"></i>
+                        <span>${escapeHtml(skill)}</span>
+                    </li>
+                `).join('');
+            }
+
+            // Sticky Fee / Enquiry Sidebar & Sticky Mobile Bottom Bar (Configurable, No Fake Fees)
+            const applyUrl = `admission.html?course=${encodeURIComponent(course.slug || course.id)}`;
+            const waUrl = window.AcademyCourseCards
+                ? window.AcademyCourseCards.buildWhatsAppUrl(course)
+                : `https://wa.me/918808800266?text=${encodeURIComponent(`Hello Sankalp Computer Academy, I want information about the ${course.title} course.`)}`;
+
+            document.getElementById('sidebarCourseName').textContent = course.shortTitle || course.title;
+            const feeEl = document.getElementById('courseFee');
+            const feeLabelEl = document.getElementById('courseFeeLabel');
+            const feeNoteEl = document.getElementById('courseFeeNote');
+
+            const fallbackFeeLabel = (window.COURSE_CONFIG && window.COURSE_CONFIG.defaultFeeLabel) || 'Contact for Fee';
+            const sidebarPhoneLinksHtml = '<strong>Primary WhatsApp &amp; Call:</strong> <a href="tel:8808800266" class="course-fee-tel-link">+91 8808800266</a><span class="course-fee-note-secondary">Additional Contact: <a href="tel:8808807636" class="course-fee-tel-secondary">+91 8808807636</a></span>';
+            if (formattedFee) {
+                if (feeLabelEl) feeLabelEl.textContent = 'Total Course Fee';
+                feeEl.textContent = formattedFee;
+                feeEl.classList.remove('is-enquiry');
+                if (feeNoteEl) feeNoteEl.innerHTML = sidebarPhoneLinksHtml;
+            } else {
+                if (feeLabelEl) feeLabelEl.textContent = 'Course Fee & Batch Info';
+                feeEl.textContent = fallbackFeeLabel;
+                feeEl.classList.add('is-enquiry');
+                if (feeNoteEl) feeNoteEl.innerHTML = sidebarPhoneLinksHtml;
+            }
+
+            document.getElementById('sidebarDuration').textContent = durationText;
+            document.getElementById('sidebarEligibility').textContent = eligibilityText;
+            const sidebarCertEl = document.getElementById('sidebarCertificate');
+            if (sidebarCertEl) sidebarCertEl.textContent = certAvailability;
+
+            const mobileBarCourse = document.getElementById('mobileBarCourse');
+            const mobileBarFee = document.getElementById('mobileBarFee');
+            const mobileBarWaBtn = document.getElementById('mobileBarWaBtn');
+            const mobileBarApplyBtn = document.getElementById('mobileBarApplyBtn');
+            if (mobileBarCourse) mobileBarCourse.textContent = course.shortTitle || course.title;
+            if (mobileBarFee) {
+                mobileBarFee.textContent = formattedFee || fallbackFeeLabel;
+                mobileBarFee.classList.toggle('is-enquiry', !formattedFee);
+            }
+            if (mobileBarWaBtn) mobileBarWaBtn.href = waUrl;
+            if (mobileBarApplyBtn) mobileBarApplyBtn.href = applyUrl;
+
+            document.getElementById('applyNowBtn').href = applyUrl;
+            document.getElementById('whatsappBtn').href = waUrl;
+
+            // Complete Course Syllabus Accordion
+            const syllabusModules = window.AcademyCourseDetails
+                ? window.AcademyCourseDetails.buildCourseModules(course)
+                : [];
+            const totalTopics = syllabusModules.reduce((sum, mod) => sum + (mod.topics ? mod.topics.length : 0), 0);
+            const summaryEl = document.getElementById('syllabusMetaSummary');
+            const toggleAllBtn = document.getElementById('toggleAllModulesBtn');
+            const syllabusContainer = document.getElementById('courseSyllabus');
+
+            if (summaryEl) {
+                const modWord = syllabusModules.length === 1 ? 'Module' : 'Modules';
+                const topWord = totalTopics === 1 ? 'Topic' : 'Topics';
+                summaryEl.textContent = `${syllabusModules.length} ${modWord} · ${totalTopics} ${topWord}`;
+            }
+
+            let moduleCards = [];
+            const setModuleOpen = (moduleEl, open) => {
+                const trigger = moduleEl.querySelector('.syllabus-module-trigger');
+                const panel = moduleEl.querySelector('.syllabus-module-panel');
+                if (!trigger || !panel) return;
+                moduleEl.classList.toggle('is-open', open);
+                trigger.setAttribute('aria-expanded', String(open));
+                panel.hidden = !open;
+            };
+
+            const syncToggleAllLabel = () => {
+                if (!toggleAllBtn) return;
+                const allOpen = moduleCards.length > 0 && moduleCards.every(card => card.classList.contains('is-open'));
+                toggleAllBtn.textContent = allOpen ? 'Collapse All' : 'Expand All';
+            };
+
+            if (syllabusContainer) {
+                syllabusContainer.innerHTML = syllabusModules.map((mod, idx) => {
+                    const isOpen = idx === 0;
+                    const modNum = String(idx + 1).padStart(2, '0');
+                    const cleanModTitle = String(mod.title || '')
+                        .replace(/^Module\s+\d+\s*:?\s*/i, '')
+                        .replace(/^\(([^)]+)\):\s*/, '$1: ');
+                    const btnId = `syllabusTrigger${idx + 1}`;
+                    const panelId = `syllabusPanel${idx + 1}`;
+                    const topics = Array.isArray(mod.topics) ? mod.topics : [];
+                    const topicWord = topics.length === 1 ? 'Topic' : 'Topics';
+
+                    return `
+                        <div class="syllabus-module ${isOpen ? 'is-open' : ''}">
+                            <h3 class="syllabus-module-heading">
+                                <button type="button" id="${btnId}" class="syllabus-module-trigger" aria-expanded="${isOpen ? 'true' : 'false'}" aria-controls="${panelId}">
+                                    <span class="syllabus-module-left">
+                                        <span class="syllabus-module-num">Module ${modNum}</span>
+                                        <span class="syllabus-module-title">${escapeHtml(cleanModTitle)}</span>
+                                    </span>
+                                    <span class="syllabus-module-right">
+                                        <span class="syllabus-topic-count">${topics.length} ${topicWord}</span>
+                                        <span class="syllabus-chevron" aria-hidden="true">
+                                            <i data-lucide="chevron-down" class="w-5 h-5"></i>
+                                        </span>
+                                    </span>
+                                </button>
+                            </h3>
+                            <div id="${panelId}" class="syllabus-module-panel" role="region" aria-labelledby="${btnId}" ${isOpen ? '' : 'hidden'}>
+                                ${mod.summary ? `<p class="syllabus-module-summary">${escapeHtml(mod.summary)}</p>` : ''}
+                                <ol class="syllabus-topic-list">
+                                    ${topics.map((topic, tIdx) => `
+                                        <li class="syllabus-topic-row">
+                                            <span class="syllabus-topic-index">${tIdx + 1}</span>
+                                            <span class="syllabus-topic-text">${escapeHtml(topic)}</span>
+                                        </li>
+                                    `).join('')}
+                                </ol>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                moduleCards = Array.from(syllabusContainer.querySelectorAll('.syllabus-module'));
+
+                moduleCards.forEach(card => {
+                    const trigger = card.querySelector('.syllabus-module-trigger');
+                    if (!trigger) return;
+                    trigger.addEventListener('click', () => {
+                        setModuleOpen(card, !card.classList.contains('is-open'));
+                        syncToggleAllLabel();
+                    });
+                });
+
+                if (toggleAllBtn) {
+                    if (moduleCards.length <= 1) {
+                        toggleAllBtn.hidden = true;
+                    } else {
+                        syncToggleAllLabel();
+                        toggleAllBtn.addEventListener('click', () => {
+                            const allOpen = moduleCards.every(card => card.classList.contains('is-open'));
+                            moduleCards.forEach(card => setModuleOpen(card, !allOpen));
+                            syncToggleAllLabel();
+                        });
+                    }
+                }
+            }
+
+            // Practical Lab Exercises, Assignments & Projects, Assessment & Evaluation
+            const trainingGrid = document.getElementById('practicalTrainingGrid');
+            if (trainingGrid && window.AcademyCourseDetails) {
+                const trainingCards = window.AcademyCourseDetails.getTrainingDetails(course, syllabusModules).slice(0, 2);
+                trainingGrid.innerHTML = trainingCards.map(item => `
+                    <div class="training-card">
+                        <div class="training-card-head">
+                            <span class="training-icon-box">
+                                <i data-lucide="${escapeHtml(item.icon)}" class="w-5 h-5"></i>
+                            </span>
+                            <h3 class="training-card-title">${escapeHtml(item.title)}</h3>
+                        </div>
+                        <p class="training-card-desc">${escapeHtml(item.description)}</p>
                     </div>
-                    <div style="min-width: 0;">
-                        <h3 class="font-semibold text-primary text-base leading-snug">${topic}</h3>
+                `).join('');
+            }
+
+            const exercisesListEl = document.getElementById('coursePracticalExercisesList');
+            if (exercisesListEl) {
+                exercisesListEl.innerHTML = enrichData.practicalExercises.map((ex, idx) => `
+                    <li class="objective-row">
+                        <span class="objective-num">${idx + 1}</span>
+                        <span class="objective-text">${escapeHtml(ex)}</span>
+                    </li>
+                `).join('');
+            }
+
+            const projectsListEl = document.getElementById('courseProjectsList');
+            if (projectsListEl) {
+                projectsListEl.innerHTML = enrichData.projects.map((proj, idx) => `
+                    <div class="course-project-card">
+                        <span class="course-project-label">
+                            <i data-lucide="folder-kanban" class="w-4 h-4"></i> Assignment / Project ${idx + 1}
+                        </span>
+                        <p class="course-project-text">${escapeHtml(proj)}</p>
                     </div>
-                </div>
-            `).join('');
-            document.getElementById('courseSyllabus').innerHTML = syllabusHTML;
-            
+                `).join('');
+            }
+
+            const assessmentTextEl = document.getElementById('courseAssessmentText');
+            if (assessmentTextEl) {
+                assessmentTextEl.textContent = enrichData.assessment;
+            }
+            const assessmentNoteEl = document.getElementById('courseAssessmentNote');
+            if (assessmentNoteEl) {
+                assessmentNoteEl.textContent = `${certAvailability}. ${cfg.defaultCertificateNote || ''}`.trim();
+            }
+
+            // Learning Outcomes & Career Opportunities
+            const outcomesEl = document.getElementById('courseOutcomesList');
+            if (outcomesEl) {
+                outcomesEl.innerHTML = enrichData.learningOutcomes.map((out, idx) => `
+                    <li class="objective-row">
+                        <span class="objective-num">${idx + 1}</span>
+                        <span class="objective-text">${escapeHtml(out)}</span>
+                    </li>
+                `).join('');
+            }
+
+            const careerGrid = document.getElementById('careerRolesGrid');
+            if (careerGrid) {
+                careerGrid.innerHTML = enrichData.roles.map(role => `
+                    <div class="career-role-card">
+                        <span class="career-role-icon">
+                            <i data-lucide="briefcase" class="w-4 h-4"></i>
+                        </span>
+                        <span class="career-role-title">${escapeHtml(role)}</span>
+                    </div>
+                `).join('');
+            }
+
+            // FAQ Accordion
+            const faqContainer = document.getElementById('courseFaqList');
+            let faqCards = [];
+            const setFaqOpen = (faqEl, open) => {
+                const btn = faqEl.querySelector('.faq-trigger');
+                const panel = faqEl.querySelector('.faq-panel');
+                if (!btn || !panel) return;
+                faqEl.classList.toggle('is-open', open);
+                btn.setAttribute('aria-expanded', String(open));
+                panel.hidden = !open;
+            };
+
+            if (faqContainer && window.AcademyCourseDetails) {
+                const faqs = window.AcademyCourseDetails.buildCourseFaqs(course, formattedFee, eligibilityText);
+                faqContainer.innerHTML = faqs.map((item, idx) => {
+                    const isOpen = idx === 0;
+                    const btnId = `courseFaqBtn${idx + 1}`;
+                    const panelId = `courseFaqPanel${idx + 1}`;
+                    return `
+                        <div class="faq-item ${isOpen ? 'is-open' : ''}">
+                            <h3 class="faq-item-heading">
+                                <button type="button" id="${btnId}" class="faq-trigger" aria-expanded="${isOpen ? 'true' : 'false'}" aria-controls="${panelId}">
+                                    <span>${escapeHtml(item.question)}</span>
+                                    <span class="faq-chevron" aria-hidden="true">
+                                        <i data-lucide="chevron-down" class="w-5 h-5"></i>
+                                    </span>
+                                </button>
+                            </h3>
+                            <div id="${panelId}" class="faq-panel" role="region" aria-labelledby="${btnId}" ${isOpen ? '' : 'hidden'}>
+                                <p>${escapeHtml(item.answer)}</p>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                faqCards = Array.from(faqContainer.querySelectorAll('.faq-item'));
+                faqCards.forEach(faqEl => {
+                    const btn = faqEl.querySelector('.faq-trigger');
+                    if (!btn) return;
+                    btn.addEventListener('click', () => {
+                        setFaqOpen(faqEl, !faqEl.classList.contains('is-open'));
+                    });
+                });
+            }
+
+            // Dedicated Institutional Course Brochure & Syllabus PDF Generator
+            if (window.AcademyCourseBrochure) {
+                window.AcademyCourseBrochure.prepareBrochureDOM(course, syllabusModules, enrichData);
+
+                window.addEventListener('beforeprint', () => {
+                    window.AcademyCourseBrochure.prepareBrochureDOM(course, syllabusModules, enrichData);
+                });
+
+                document.querySelectorAll('[data-brochure-download]').forEach(btnEl => {
+                    btnEl.addEventListener('click', () => {
+                        window.AcademyCourseBrochure.downloadCourseBrochure(course, syllabusModules, enrichData);
+                    });
+                });
+            }
+
+            // Related Courses
+            const relatedGrid = document.getElementById('relatedCoursesGrid');
+            if (relatedGrid && window.AcademyCourseCards && window.AcademyCourseDetails) {
+                const relatedCourses = window.AcademyCourseDetails.getRelatedCourses(course, window.coursesData);
+                window.AcademyCourseCards.renderCourseGrid({
+                    container: relatedGrid,
+                    courses: relatedCourses
+                });
+            }
+
             lucide.createIcons();
         });
     </script>

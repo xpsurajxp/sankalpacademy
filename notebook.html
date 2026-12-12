@@ -18,8 +18,8 @@
     
     <!-- Custom CSS -->
     <link rel="stylesheet" href="styles/utilities.css?v=12">
-    <link rel="stylesheet" href="styles/main.css?v=12">
-    <link rel="stylesheet" href="styles/home-extras.css?v=12">
+    <link rel="stylesheet" href="styles/main.css?v=17">
+    <link rel="stylesheet" href="styles/home-extras.css?v=17">
     
     <style>
         .page-header {
@@ -149,6 +149,19 @@
                 </ul>
                 <div class="mobile-nav-cta">
                     <button type="button" onclick="openApplyModal()" class="btn btn-primary w-full">Admission Enquiry</button>
+                    <div class="mobile-nav-contacts">
+                        <div class="mobile-nav-contact-row">
+                            <span class="mobile-nav-contact-label">Primary WhatsApp &amp; Call</span>
+                            <span class="mobile-nav-contact-actions">
+                                <a href="tel:8808800266" class="mobile-nav-tel">+91 8808800266</a>
+                                <a href="https://wa.me/918808800266?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20Sankalp%20Computer%20Academy" target="_blank" rel="noopener noreferrer" class="mobile-nav-wa">WhatsApp</a>
+                            </span>
+                        </div>
+                        <div class="mobile-nav-contact-row mobile-nav-contact-row--secondary">
+                            <span class="mobile-nav-contact-label">Additional Contact</span>
+                            <a href="tel:8808807636" class="mobile-nav-tel-secondary">+91 8808807636</a>
+                        </div>
+                    </div>
                 </div>
             </nav>
 
@@ -216,11 +229,8 @@
                     </a>
                     <p class="footer-brand-desc">Sankalp Computer Academy in Hyderganj, Ayodhya provides 100% practical computer education and job-oriented skill training with dedicated lab support.</p>
                     <div class="footer-social-list" aria-label="Direct contact and social channels">
-                        <a href="https://wa.me/918808800266?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20Sankalp%20Computer%20Academy%20%F0%9F%91%8B%0A%0A%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20%E0%A4%86%E0%A4%AA%E0%A4%95%E0%A5%87%20computer%20courses%20%E0%A4%94%E0%A4%B0%20admission%20%E0%A4%95%E0%A5%87%20%E0%A4%AC%E0%A4%BE%E0%A4%B0%E0%A5%87%20%E0%A4%AE%E0%A5%87%E0%A4%82%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%8F%E0%A5%A4" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Chat on WhatsApp">
+                        <a href="https://wa.me/918808800266?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20Sankalp%20Computer%20Academy%20%F0%9F%91%8B%0A%0A%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20%E0%A4%86%E0%A4%AA%E0%A4%95%E0%A5%87%20computer%20courses%20%E0%A4%94%E0%A4%B0%20admission%20%E0%A4%95%E0%A5%87%20%E0%A4%AC%E0%A4%BE%E0%A4%B0%E0%A5%87%20%E0%A4%AE%E0%A5%87%E0%A4%82%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%8F%E0%A5%A4" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="WhatsApp Primary Number 8808800266">
                             <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
-                        </a>
-                        <a href="tel:8808800266" class="footer-social-link" aria-label="Call Sankalp Computer Academy">
-                            <i data-lucide="phone" class="w-4 h-4"></i> Call
                         </a>
                         <a href="mailto:sankalpacademy.in@gmail.com" class="footer-social-link" aria-label="Email Sankalp Computer Academy">
                             <i data-lucide="mail" class="w-4 h-4"></i> Email
@@ -247,7 +257,7 @@
                         <li><a href="course-details.html?id=o-level" class="site-footer-link">O-Level (NIELIT)</a></li>
                         <li><a href="course-details.html?id=tally-prime" class="site-footer-link">Tally Prime</a></li>
                         <li><a href="course-details.html?id=ccc" class="site-footer-link">CCC</a></li>
-                        <li><a href="course-details.html?id=web-development" class="site-footer-link">Web Development</a></li>
+                        <li><a href="course-details.html?id=web-designing-frontend-development" class="site-footer-link">Web Designing</a></li>
                         <li><a href="course-details.html?id=graphic-designing" class="site-footer-link">Graphic Designing</a></li>
                     </ul>
                 </div>
@@ -261,7 +271,10 @@
                         </li>
                         <li class="site-footer-contact-item">
                             <i data-lucide="phone" class="w-4 h-4"></i>
-                            <a href="tel:8808800266">+91 8808800266</a>
+                            <div class="site-footer-contact-stack">
+                                <span class="site-footer-contact-primary"><span class="site-footer-contact-sublabel">Primary WhatsApp &amp; Call</span><a href="tel:8808800266" class="site-footer-tel-primary">+91 8808800266</a></span>
+                                <span class="site-footer-contact-secondary"><span class="site-footer-contact-sublabel">Additional Contact</span><a href="tel:8808807636" class="site-footer-tel-secondary">+91 8808807636</a></span>
+                            </div>
                         </li>
                         <li class="site-footer-contact-item">
                             <i data-lucide="mail" class="w-4 h-4"></i>
@@ -292,8 +305,9 @@
         <i data-lucide="phone" class="w-6 h-6"></i>
     </a>
 
-    <script src="scripts/notebooks-data.js"></script>
-    <script src="scripts/main.js"></script>
+    <script src="scripts/notebooks-data.js?v=30"></script>
+    <script src="scripts/courses-data.js?v=32"></script>
+    <script src="scripts/main.js?v=33"></script>
     <script>
         lucide.createIcons();
 

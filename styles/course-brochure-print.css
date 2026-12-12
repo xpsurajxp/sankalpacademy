@@ -1,0 +1,1207 @@
+/* ==========================================================================
+   SANKALP COMPUTER ACADEMY — INSTITUTIONAL COURSE PROSPECTUS PRINT STYLESHEET
+   Pure HTML + CSS @media print architecture for crisp A4 vector PDF export
+   ========================================================================== */
+
+/* Dedicated brochure root is hidden on screen; web layout stays untouched */
+@media screen {
+  #printBrochureRoot,
+  .print-brochure-root {
+    display: none !important;
+  }
+
+  .brochure-status-toast {
+    display: none;
+    position: fixed;
+    left: 1rem;
+    right: 1rem;
+    bottom: 5rem;
+    z-index: 1080;
+    max-width: 520px;
+    margin: 0 auto;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0.875rem 1rem;
+    border-radius: var(--radius-lg);
+    background-color: #EEF2FF;
+    border: 1px solid #C7D2FE;
+    color: #1E1B4B;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.45;
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.16);
+  }
+
+  @media (min-width: 992px) {
+    .brochure-status-toast {
+      bottom: 1.5rem;
+    }
+  }
+
+  .brochure-status-toast.is-visible {
+    display: flex;
+  }
+
+  .brochure-status-toast.is-error {
+    background-color: #FEF2F2;
+    border-color: #FECACA;
+    color: #991B1B;
+  }
+
+  .brochure-status-toast svg {
+    flex-shrink: 0;
+    color: #4F46E5;
+  }
+
+  .brochure-status-toast.is-error svg {
+    color: #DC2626;
+  }
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 16mm 15mm 18mm;
+
+    @bottom-left {
+      content: "www.sankalpacademy.online";
+      font-family: 'Inter', 'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 6.75pt;
+      font-weight: 500;
+      color: #64748B;
+      border-top: 0.6pt solid #E5E7EB;
+      padding-top: 3.5pt;
+      padding-right: 6pt;
+      vertical-align: top;
+      white-space: nowrap;
+    }
+
+    @bottom-center {
+      content: "Primary: 8808800266 (Addl: 8808807636)  |  \00A9  2027 Sankalp Academy";
+      font-family: 'Inter', 'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 6.5pt;
+      font-weight: 500;
+      color: #64748B;
+      border-top: 0.6pt solid #E5E7EB;
+      padding-top: 3.5pt;
+      padding-left: 6pt;
+      padding-right: 6pt;
+      vertical-align: top;
+      white-space: nowrap;
+    }
+
+    @bottom-right {
+      content: "Page " counter(page) " of " counter(pages);
+      font-family: 'Poppins', 'Inter', sans-serif;
+      font-size: 6.75pt;
+      font-weight: 600;
+      color: #4F46E5;
+      border-top: 0.6pt solid #E5E7EB;
+      padding-top: 3.5pt;
+      padding-left: 6pt;
+      vertical-align: top;
+      white-space: nowrap;
+    }
+  }
+
+  @page :first {
+    margin: 14mm 15mm 14mm;
+
+    @bottom-left { content: none; border-top: none; }
+    @bottom-center { content: none; border-top: none; }
+    @bottom-right { content: none; border-top: none; }
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    box-sizing: border-box;
+  }
+
+  html,
+  body,
+  body.course-details-page {
+    background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
+    color: #111827 !important;
+    font-family: 'Inter', 'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+    font-size: 10pt !important;
+    line-height: 1.5 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  /* Hide every web UI chrome, navbar, footer, floating buttons, overlays */
+  .screen-only-wrapper,
+  .main-header,
+  .course-hero,
+  .course-detail-main-section,
+  .related-courses-section,
+  .site-footer,
+  .mobile-enquiry-bar,
+  .floating-cta-btn,
+  .modal-overlay,
+  .skip-link,
+  .brochure-status-toast {
+    display: none !important;
+  }
+
+  #printBrochureRoot,
+  .print-brochure-root {
+    display: block !important;
+    position: relative;
+    width: 100%;
+    color: #111827;
+    background: transparent !important;
+  }
+
+  /* --------------------------------------------------------------------------
+     Background Official Logo Watermark (5.5% opacity across every printed page)
+     -------------------------------------------------------------------------- */
+  .brochure-watermark {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 0;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+  }
+
+  .brochure-watermark img {
+    width: 112mm;
+    max-width: 70%;
+    height: auto !important;
+    max-height: none !important;
+    opacity: 0.055 !important;
+    transform: rotate(-18deg);
+    object-fit: contain;
+  }
+
+  /* --------------------------------------------------------------------------
+     PAGE 1 — EXECUTIVE COVER PAGE
+     -------------------------------------------------------------------------- */
+  .brochure-cover-page {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 263mm;
+    max-height: 268mm;
+    break-after: page;
+    page-break-after: always;
+    overflow: hidden;
+  }
+
+  .brochure-cover-toprule {
+    display: flex;
+    height: 3.5pt;
+    width: 100%;
+    border-radius: 2pt;
+    overflow: hidden;
+    margin-bottom: 6mm;
+  }
+
+  .brochure-cover-toprule-indigo {
+    width: 78%;
+    background-color: #4F46E5;
+  }
+
+  .brochure-cover-toprule-emerald {
+    width: 22%;
+    background-color: #10B981;
+  }
+
+  .brochure-cover-brandrow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8mm;
+    padding-bottom: 5mm;
+    border-bottom: 0.8pt solid #E5E7EB;
+    margin-bottom: 6mm;
+  }
+
+  .brochure-cover-logo {
+    width: 46mm;
+    height: auto !important;
+    object-fit: contain;
+    display: block;
+  }
+
+  .brochure-cover-brandmeta {
+    text-align: right;
+  }
+
+  .brochure-cover-edition {
+    font-family: 'Poppins', sans-serif;
+    font-size: 8.5pt;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #4F46E5;
+  }
+
+  .brochure-cover-loc {
+    font-size: 8.5pt;
+    color: #64748B;
+    margin-top: 1.5pt;
+  }
+
+  /* Deep Navy Cover Focal Card */
+  .brochure-cover-hero {
+    background-color: #111827;
+    color: #FFFFFF;
+    border-radius: 3.5mm;
+    border-left: 4.5pt solid #4F46E5;
+    padding: 8mm 8.5mm;
+    margin-bottom: 6mm;
+    position: relative;
+  }
+
+  .brochure-cover-catpill {
+    display: inline-block;
+    padding: 2.5pt 8.5pt;
+    border-radius: 999px;
+    background-color: rgba(79, 70, 229, 0.9);
+    border: 0.6pt solid #818CF8;
+    color: #FFFFFF;
+    font-family: 'Poppins', sans-serif;
+    font-size: 8pt;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 3.5mm;
+  }
+
+  .brochure-cover-shorttitle {
+    font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif;
+    font-size: 25pt;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: #FFFFFF;
+    margin: 0 0 2mm 0;
+  }
+
+  .brochure-cover-fulltitle {
+    font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif;
+    font-size: 11.5pt;
+    font-weight: 500;
+    line-height: 1.35;
+    color: #C7D2FE;
+    margin: 0 0 4.5mm 0;
+  }
+
+  .brochure-cover-intro {
+    font-size: 9.75pt;
+    line-height: 1.58;
+    color: #E2E8F0;
+    margin: 0;
+    border-top: 0.6pt solid rgba(255, 255, 255, 0.14);
+    padding-top: 4mm;
+  }
+
+  /* Optional Cover Image Showcase (Transparent Surrounding Space Preserves Watermark) */
+  .brochure-cover-visual-row {
+    display: flex;
+    gap: 5mm;
+    align-items: stretch;
+    margin-bottom: 5.5mm;
+  }
+
+  .brochure-cover-media {
+    width: 72mm;
+    flex-shrink: 0;
+    border-radius: 3mm;
+    overflow: hidden;
+    border: 0.8pt solid #E5E7EB;
+    background-color: #F8FAFC;
+  }
+
+  .brochure-cover-media img {
+    width: 100%;
+    height: 41mm;
+    object-fit: cover;
+    display: block;
+  }
+
+  .brochure-cover-summary-box {
+    flex: 1 1 auto;
+    border: 0.8pt solid #E5E7EB;
+    border-top: 2.5pt solid #10B981;
+    border-radius: 3mm;
+    padding: 4.5mm 5mm;
+    background-color: rgba(248, 250, 252, 0.78);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .brochure-cover-summary-label {
+    font-family: 'Poppins', sans-serif;
+    font-size: 8pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #047857;
+    margin-bottom: 2mm;
+  }
+
+  .brochure-cover-highlights {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2mm;
+  }
+
+  .brochure-cover-highlights li {
+    font-size: 9pt;
+    color: #1F2937;
+    line-height: 1.38;
+    padding-left: 9pt;
+    position: relative;
+  }
+
+  .brochure-cover-highlights li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 4.5pt;
+    width: 4pt;
+    height: 4pt;
+    border-radius: 999px;
+    background-color: #4F46E5;
+  }
+
+  /* Cover Key Facts Grid */
+  .brochure-cover-specs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3.5mm;
+    margin-bottom: 5.5mm;
+  }
+
+  .brochure-cover-spec-card {
+    border: 0.8pt solid #E5E7EB;
+    border-radius: 2.5mm;
+    padding: 3.5mm 4mm;
+    background-color: rgba(255, 255, 255, 0.82);
+  }
+
+  .brochure-cover-spec-card--span2 {
+    grid-column: span 2;
+  }
+
+  .brochure-cover-spec-card--fee {
+    border-color: #C7D2FE;
+    background-color: rgba(238, 242, 255, 0.65);
+  }
+
+  .brochure-spec-k {
+    display: block;
+    font-family: 'Poppins', sans-serif;
+    font-size: 7.25pt;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #64748B;
+    margin-bottom: 1.5pt;
+  }
+
+  .brochure-spec-v {
+    display: block;
+    font-family: 'Poppins', 'Inter', sans-serif;
+    font-size: 10.25pt;
+    font-weight: 700;
+    color: #111827;
+    line-height: 1.3;
+  }
+
+  .brochure-cover-spec-card--fee .brochure-spec-v {
+    color: #4F46E5;
+    font-size: 11pt;
+  }
+
+  .brochure-cover-footer {
+    margin-top: auto;
+    padding-top: 4mm;
+    border-top: 1pt solid #111827;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6mm;
+  }
+
+  .brochure-cover-footer-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #111827;
+  }
+
+  .brochure-cover-footer-sub {
+    font-size: 8pt;
+    color: #64748B;
+  }
+
+  .brochure-cover-footer-right {
+    text-align: right;
+    font-size: 8pt;
+    color: #374151;
+    line-height: 1.4;
+  }
+
+  .brochure-cover-footer-right strong {
+    color: #4F46E5;
+  }
+
+  .brochure-cover-footer-primary {
+    font-weight: 700;
+    color: #111827;
+    font-size: 8.2pt;
+  }
+
+  .brochure-cover-footer-secondary {
+    font-size: 7.2pt;
+    color: #64748B;
+  }
+
+  /* --------------------------------------------------------------------------
+     INTERNAL PAGES — REPEATING HEADER FRAME (Page 2 Onwards)
+     -------------------------------------------------------------------------- */
+  .brochure-internal-frame {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    border-collapse: collapse;
+    border: none;
+    background: transparent !important;
+  }
+
+  .brochure-running-head {
+    display: table-header-group;
+  }
+
+  .brochure-running-head th {
+    padding: 0 0 4.5mm 0;
+    text-align: left;
+    font-weight: normal;
+    border: none;
+  }
+
+  .brochure-running-body {
+    display: table-row-group;
+  }
+
+  .brochure-running-body > tr > td {
+    padding: 0;
+    border: none;
+    vertical-align: top;
+  }
+
+  .brochure-header-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6mm;
+    padding-bottom: 2.5mm;
+  }
+
+  .brochure-header-brand {
+    display: flex;
+    align-items: center;
+    gap: 2.5mm;
+  }
+
+  .brochure-header-logo {
+    height: 6.8mm;
+    width: auto !important;
+    object-fit: contain;
+    display: block;
+  }
+
+  .brochure-header-inst {
+    font-family: 'Poppins', sans-serif;
+    font-size: 8pt;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: #111827;
+    border-left: 0.8pt solid #CBD5E1;
+    padding-left: 2.5mm;
+  }
+
+  .brochure-header-course {
+    font-family: 'Poppins', sans-serif;
+    font-size: 8.25pt;
+    font-weight: 600;
+    color: #4F46E5;
+    text-align: right;
+  }
+
+  .brochure-header-divider {
+    height: 1.2pt;
+    background-color: #4F46E5;
+    opacity: 0.35;
+    width: 100%;
+  }
+
+  /* --------------------------------------------------------------------------
+     EDITORIAL SECTIONS & TYPOGRAPHY HIERARCHY
+     -------------------------------------------------------------------------- */
+  .brochure-section {
+    padding-bottom: 2mm;
+  }
+
+  .brochure-page-start {
+    break-before: page;
+    page-break-before: always;
+  }
+
+  .brochure-section-head {
+    margin-bottom: 3.5mm;
+    padding-bottom: 2mm;
+    border-bottom: 1pt solid #E5E7EB;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .brochure-section-eyebrow {
+    font-family: 'Poppins', sans-serif;
+    font-size: 7.5pt;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #4F46E5;
+    margin-bottom: 1pt;
+  }
+
+  .brochure-section-title {
+    font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif;
+    font-size: 14.5pt;
+    font-weight: 700;
+    color: #111827;
+    line-height: 1.25;
+    margin: 0;
+  }
+
+  .brochure-section-subtitle {
+    font-size: 8.75pt;
+    color: #64748B;
+    margin: 1pt 0 0 0;
+  }
+
+  .brochure-block {
+    margin-bottom: 3.2mm;
+  }
+
+  .brochure-block-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 10.25pt;
+    font-weight: 600;
+    color: #111827;
+    margin: 0 0 1.5mm 0;
+    padding-left: 2.5mm;
+    border-left: 2.5pt solid #4F46E5;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .brochure-copy {
+    font-size: 9pt;
+    color: #374151;
+    line-height: 1.48;
+    margin: 0 0 1.8mm 0;
+  }
+
+  /* Info Tables & Two-Column Grid Layouts */
+  .brochure-meta-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 2mm 0 3.2mm 0;
+    border: 0.8pt solid #E5E7EB;
+    background-color: rgba(248, 250, 252, 0.72);
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .brochure-meta-table th,
+  .brochure-meta-table td {
+    padding: 1.65mm 2.8mm;
+    border: 0.6pt solid #E5E7EB;
+    text-align: left;
+    font-size: 8.5pt;
+    line-height: 1.35;
+  }
+
+  .brochure-meta-table th {
+    width: 24%;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    color: #4F46E5;
+    background-color: rgba(238, 242, 255, 0.52);
+  }
+
+  .brochure-meta-table td {
+    width: 26%;
+    color: #111827;
+    font-weight: 500;
+  }
+
+  .brochure-callout {
+    padding: 2.2mm 3mm;
+    border-radius: 2mm;
+    background-color: rgba(238, 242, 255, 0.65);
+    border: 0.7pt solid #C7D2FE;
+    border-left: 3pt solid #4F46E5;
+    font-size: 8.65pt;
+    color: #111827;
+    line-height: 1.42;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .brochure-callout strong {
+    color: #4F46E5;
+  }
+
+  .brochure-numbered-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.35mm;
+  }
+
+  .brochure-numbered-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 2.2mm;
+    padding: 1.5mm 2.5mm;
+    border: 0.6pt solid #E5E7EB;
+    border-radius: 2mm;
+    background-color: rgba(248, 250, 252, 0.72);
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .brochure-num-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 5mm;
+    height: 5mm;
+    border-radius: 1.5mm;
+    background-color: #EEF2FF;
+    border: 0.6pt solid #C7D2FE;
+    color: #4F46E5;
+    font-family: 'Poppins', sans-serif;
+    font-size: 7.5pt;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 0.5pt;
+  }
+
+  .brochure-row-text {
+    font-size: 8.75pt;
+    color: #1F2937;
+    line-height: 1.38;
+  }
+
+  /* Page 3: Four-Quadrant Skills Matrix */
+  .brochure-skills-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3.2mm;
+  }
+
+  .brochure-skill-card {
+    border: 0.8pt solid #E5E7EB;
+    border-top: 2.2pt solid #4F46E5;
+    border-radius: 2.5mm;
+    padding: 3.2mm;
+    background-color: rgba(255, 255, 255, 0.78);
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .brochure-skill-card--green {
+    border-top-color: #10B981;
+  }
+
+  .brochure-skill-card-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 9.75pt;
+    font-weight: 700;
+    color: #111827;
+    margin: 0 0 2mm 0;
+    padding-bottom: 1.5mm;
+    border-bottom: 0.6pt solid #E5E7EB;
+  }
+
+  .brochure-skill-card--green .brochure-skill-card-title {
+    color: #065F46;
+  }
+
+  .brochure-skill-ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.3mm;
+  }
+
+  .brochure-skill-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.8mm;
+    font-size: 8.5pt;
+    color: #374151;
+    line-height: 1.35;
+  }
+
+  .brochure-skill-check {
+    color: #10B981;
+    font-weight: 700;
+    font-size: 8.25pt;
+    flex-shrink: 0;
+  }
+
+  /* --------------------------------------------------------------------------
+     PAGE 4+ — COMPLETE ACADEMIC SYLLABUS
+     -------------------------------------------------------------------------- */
+  .brochure-syllabus-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2.5mm 3.5mm;
+    background-color: rgba(238, 242, 255, 0.65);
+    border: 0.7pt solid #C7D2FE;
+    border-radius: 2mm;
+    margin-bottom: 4.5mm;
+    font-size: 9pt;
+    color: #1E1B4B;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .brochure-module-block {
+    margin-bottom: 5mm;
+  }
+
+  .brochure-module-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4mm;
+    padding: 2.6mm 3.5mm;
+    background-color: #111827;
+    color: #FFFFFF;
+    border-left: 3.5pt solid #4F46E5;
+    border-radius: 2mm 2mm 0 0;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .brochure-module-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 2.5mm;
+    min-width: 0;
+  }
+
+  .brochure-module-badge {
+    padding: 1.5pt 6pt;
+    border-radius: 1.5mm;
+    background-color: #4F46E5;
+    color: #FFFFFF;
+    font-family: 'Poppins', sans-serif;
+    font-size: 7.75pt;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .brochure-module-name {
+    font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif;
+    font-size: 10pt;
+    font-weight: 600;
+    color: #FFFFFF;
+    line-height: 1.3;
+  }
+
+  .brochure-module-count {
+    font-family: 'Poppins', sans-serif;
+    font-size: 7.75pt;
+    font-weight: 600;
+    color: #A5B4FC;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .brochure-module-summary {
+    padding: 2mm 3.5mm;
+    background-color: rgba(248, 250, 252, 0.85);
+    border-left: 0.8pt solid #E5E7EB;
+    border-right: 0.8pt solid #E5E7EB;
+    border-bottom: 0.6pt solid #E5E7EB;
+    font-size: 8.65pt;
+    font-style: italic;
+    color: #475569;
+    margin: 0;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .brochure-topics-table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 0.8pt solid #E5E7EB;
+    background: transparent !important;
+  }
+
+  .brochure-topic-row {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .brochure-topic-row:nth-child(even) td {
+    background-color: rgba(248, 250, 252, 0.68);
+  }
+
+  .brochure-topic-num-cell {
+    width: 10mm;
+    padding: 2mm 2.5mm;
+    border-bottom: 0.5pt solid #E5E7EB;
+    border-right: 0.5pt solid #E5E7EB;
+    font-family: 'Poppins', sans-serif;
+    font-size: 8.25pt;
+    font-weight: 700;
+    color: #4F46E5;
+    text-align: center;
+    vertical-align: top;
+  }
+
+  .brochure-topic-name-cell {
+    padding: 2mm 3.5mm;
+    border-bottom: 0.5pt solid #E5E7EB;
+    font-size: 9pt;
+    color: #1F2937;
+    line-height: 1.42;
+    vertical-align: top;
+  }
+
+  /* --------------------------------------------------------------------------
+     PRACTICAL TRAINING, ASSIGNMENTS & EVALUATION
+     -------------------------------------------------------------------------- */
+  .brochure-two-col-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3.5mm;
+    margin-bottom: 4.5mm;
+  }
+
+  .brochure-project-card {
+    border: 0.7pt solid #E5E7EB;
+    border-left: 2.5pt solid #10B981;
+    border-radius: 2mm;
+    padding: 3mm 3.5mm;
+    background-color: rgba(248, 250, 252, 0.75);
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .brochure-project-tag {
+    display: block;
+    font-family: 'Poppins', sans-serif;
+    font-size: 7.5pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #047857;
+    margin-bottom: 1mm;
+  }
+
+  .brochure-project-text {
+    font-size: 8.85pt;
+    color: #1F2937;
+    line-height: 1.45;
+    margin: 0;
+  }
+
+  .brochure-assessment-box {
+    border: 0.8pt solid #C7D2FE;
+    border-left: 3.5pt solid #4F46E5;
+    border-radius: 2.5mm;
+    padding: 3.5mm 4mm;
+    background-color: rgba(238, 242, 255, 0.58);
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .brochure-assessment-box p {
+    margin: 0 0 2mm 0;
+    font-size: 9.25pt;
+    color: #111827;
+    line-height: 1.5;
+  }
+
+  .brochure-assessment-box p:last-child {
+    margin-bottom: 0;
+    color: #4F46E5;
+    font-weight: 600;
+    font-size: 8.75pt;
+  }
+
+  /* Career Roles Grid */
+  .brochure-roles-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2.5mm;
+    margin-bottom: 3.5mm;
+  }
+
+  .brochure-role-pill {
+    padding: 2.6mm 3.5mm;
+    border: 0.7pt solid #E5E7EB;
+    border-radius: 2mm;
+    background-color: rgba(248, 250, 252, 0.78);
+    font-family: 'Poppins', sans-serif;
+    font-size: 9pt;
+    font-weight: 600;
+    color: #111827;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .brochure-role-pill::before {
+    content: "\2022  ";
+    color: #4F46E5;
+    font-weight: 700;
+  }
+
+  .brochure-disclaimer {
+    font-size: 8.25pt;
+    color: #64748B;
+    line-height: 1.45;
+    margin: 2mm 0 0 0;
+    font-style: italic;
+  }
+
+  /* --------------------------------------------------------------------------
+     FINAL PAGE — ADMISSION PROCESS & ACADEMY CONTACT PROSPECTUS
+     -------------------------------------------------------------------------- */
+  .brochure-steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.2mm;
+    margin-bottom: 2.5mm;
+  }
+
+  .brochure-step-card {
+    border: 0.7pt solid #E5E7EB;
+    border-radius: 2.5mm;
+    padding: 2.2mm 2.8mm;
+    background-color: rgba(248, 250, 252, 0.75);
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .brochure-step-num {
+    display: inline-block;
+    font-family: 'Poppins', sans-serif;
+    font-size: 7pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #4F46E5;
+    background-color: #EEF2FF;
+    border: 0.6pt solid #C7D2FE;
+    border-radius: 1.5mm;
+    padding: 0.5pt 4.5pt;
+    margin-bottom: 1mm;
+  }
+
+  .brochure-step-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 8.65pt;
+    font-weight: 700;
+    color: #111827;
+    margin: 0 0 0.75mm 0;
+  }
+
+  .brochure-step-desc {
+    font-size: 7.75pt;
+    color: #4B5563;
+    line-height: 1.32;
+    margin: 0;
+  }
+
+  .brochure-academy-card {
+    margin-top: 3mm;
+    border: 1pt solid #111827;
+    border-radius: 3mm;
+    overflow: hidden;
+    background-color: rgba(255, 255, 255, 0.86);
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .brochure-academy-card-top {
+    background-color: #111827;
+    color: #FFFFFF;
+    padding: 3.2mm 4.5mm;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4mm;
+    border-bottom: 2.5pt solid #4F46E5;
+  }
+
+  .brochure-academy-top-left h3 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 11pt;
+    font-weight: 700;
+    color: #FFFFFF;
+    margin: 0;
+  }
+
+  .brochure-academy-top-left p {
+    font-size: 8pt;
+    color: #C7D2FE;
+    margin: 1pt 0 0 0;
+  }
+
+  .brochure-academy-logo-badge {
+    background-color: #FFFFFF;
+    border-radius: 2mm;
+    padding: 1.5mm 2.8mm;
+    flex-shrink: 0;
+  }
+
+  .brochure-academy-logo-badge img {
+    height: 6.8mm;
+    width: auto !important;
+    display: block;
+  }
+
+  .brochure-academy-body {
+    padding: 3.5mm 4.5mm;
+    display: flex;
+    gap: 4mm;
+    align-items: stretch;
+  }
+
+  .brochure-academy-info {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .brochure-contact-list {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1.5mm;
+  }
+
+  .brochure-contact-list td {
+    padding: 0.9mm 0;
+    font-size: 8.1pt;
+    border-bottom: 0.5pt solid #E5E7EB;
+    vertical-align: top;
+  }
+
+  .brochure-contact-list td:first-child {
+    width: 39mm;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    color: #4F46E5;
+  }
+
+  .brochure-contact-primary a {
+    font-weight: 700;
+    color: #111827;
+  }
+
+  .brochure-contact-secondary,
+  .brochure-contact-secondary a {
+    font-size: 7.6pt;
+    color: #64748B;
+    font-weight: 400;
+  }
+
+  .brochure-contact-list a {
+    color: #111827;
+    text-decoration: underline;
+    text-decoration-color: #C7D2FE;
+    font-weight: 500;
+  }
+
+  .brochure-qr-panel {
+    width: 28mm;
+    flex-shrink: 0;
+    border: 0.8pt solid #E5E7EB;
+    border-radius: 2mm;
+    padding: 2mm;
+    text-align: center;
+    background-color: #FFFFFF;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .brochure-qr-panel svg {
+    width: 22mm;
+    height: 22mm;
+    display: block;
+  }
+
+  .brochure-qr-caption {
+    font-family: 'Poppins', sans-serif;
+    font-size: 6.5pt;
+    font-weight: 600;
+    color: #4F46E5;
+    margin-top: 1.2mm;
+    line-height: 1.2;
+  }
+
+  .brochure-closing-banner {
+    margin-top: 3mm;
+    padding: 2.5mm 3.5mm;
+    text-align: center;
+    background-color: rgba(238, 242, 255, 0.72);
+    border-top: 1.5pt solid #4F46E5;
+    border-bottom: 1.5pt solid #10B981;
+    border-radius: 2mm;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .brochure-closing-main {
+    font-family: 'Poppins', sans-serif;
+    font-size: 9.75pt;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: #111827;
+    margin: 0;
+  }
+
+  .brochure-closing-sub {
+    font-size: 8.25pt;
+    font-weight: 500;
+    color: #4F46E5;
+    margin: 1pt 0 0 0;
+  }
+}
