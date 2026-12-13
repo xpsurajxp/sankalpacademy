@@ -1,7 +1,8 @@
 /**
- * Sankalp Computer Academy — Institutional Course Brochure & Syllabus Generator
- * Pure Vanilla JS + HTML + CSS @media print generator for A4 selectable-text PDFs.
- * Reads exclusively from COURSE_CONFIG, coursesData, COURSE_SYLLABUSES, and AcademyCourseDetails.
+ * Sankalp Computer Academy — Direct Client-Side Institutional PDF Brochure Generator
+ * Pure Vanilla JS + jsPDF + Embedded Poppins/Inter Unicode Fonts (real selectable text).
+ * Generates and directly downloads an A4 multi-page course brochure & complete syllabus PDF
+ * via Blob + ObjectURL without opening browser Print Dialog or Print Preview.
  */
 (function (global) {
     'use strict';
@@ -20,19 +21,39 @@
         instagramHandle: '@academysankalp.in',
         instagramUrl: 'https://www.instagram.com/academysankalp.in/',
         mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Dhobina+Chauraha%2C+Fulauna+Road%2C+Hyderganj%2C+Ayodhya%2C+Uttar+Pradesh%2C+India',
-        timings: 'Monday – Saturday: 7:00 AM – 5:00 PM | Sunday: Closed',
+        timings: 'Monday – Saturday: 7:00 AM – 5:00 PM',
         logoPath: 'assets/logo.png',
         copyright: '© 2027 Sankalp Computer Academy. All Rights Reserved.'
     };
 
-    function escapeHtml(value) {
-        return String(value == null ? '' : value)
-            .replace(/&/g, '&amp;')
-            .replace(/</g, '&lt;')
-            .replace(/>/g, '&gt;')
-            .replace(/"/g, '&quot;')
-            .replace(/'/g, '&#39;');
-    }
+    const PAGE_W = 210;
+    const PAGE_H = 297;
+    const MARGIN_X = 15;
+    const CONTENT_W = PAGE_W - MARGIN_X * 2;
+    const HEADER_END_Y = 23;
+    const FOOTER_START_Y = 276;
+
+    const COLORS = {
+        primary: [79, 70, 229],        // #4F46E5
+        primarySoft: [238, 242, 255],  // #EEF2FF
+        primaryBorder: [199, 210, 254],// #C7D2FE
+        secondary: [16, 185, 129],     // #10B981
+        secondaryDark: [5, 150, 105],  // #059669
+        secondarySoft: [236, 253, 245],// #ECFDF5
+        secondaryBorder: [167, 243, 208],
+        navy: [17, 24, 39],            // #111827
+        slate: [55, 65, 81],           // #374151
+        muted: [100, 116, 139],        // #64748B
+        lightBg: [248, 250, 252],      // #F8FAFC
+        surface: [255, 255, 255],      // #FFFFFF
+        border: [229, 231, 235],       // #E5E7EB
+        navySubtle: [203, 213, 225],   // #CBD5E1
+        navyTag: [199, 210, 254],      // #C7D2FE
+        navyDivider: [55, 65, 81]      // #374151
+    };
+
+    const PT_TO_MM = 0.352778;
+    let activeDownloadPromise = null;
 
     function uniqueCleanList(items, limit) {
         if (!Array.isArray(items)) return [];
@@ -51,37 +72,36 @@
     }
 
     /**
-     * Format dynamic PDF filename used via document.title during browser Save as PDF.
-     * Examples: Sankalp-ADCA-Plus-Course-Brochure, Sankalp-CCC-Course-Brochure, Sankalp-O-Level-Course-Brochure
+     * Format clean dynamic PDF filename from course name.
+     * Examples: ADCA_Brochure.pdf, ADCA_Plus_Brochure.pdf, O_Level_Brochure.pdf, Artificial_Intelligence_AI_Brochure.pdf
      */
-    function buildBrochureDocumentTitle(course) {
+    function buildBrochureFilename(course) {
         const raw = (course && (course.shortTitle || course.title || course.id)) || 'Course';
-        const slugToken = String(raw)
+        const cleanToken = String(raw)
+            .replace(/\+\+/g, ' Plus Plus ')
+            .replace(/#/g, ' Sharp ')
             .replace(/&/g, ' ')
-            .replace(/[()]/g, ' ')
-            .replace(/[^a-zA-Z0-9\s-]/g, ' ')
-            .trim()
-            .replace(/\s+/g, '-')
-            .replace(/-+/g, '-');
-        return `Sankalp-${slugToken}-Course-Brochure`;
+            .replace(/[^a-zA-Z0-9]+/g, '_')
+            .replace(/^_+|_+$/g, '');
+        return `${cleanToken || 'Course'}_Brochure.pdf`;
+    }
+
+    function buildBrochureDocumentTitle(course) {
+        return buildBrochureFilename(course).replace(/\.pdf$/i, '');
     }
 
     /**
-     * Pure Vanilla JS ISO-18004 Byte-Mode QR Code SVG Generator (Version 3 Level L: 29x29, max 53 bytes).
-     * Encodes short verified academy URLs directly into crisp vector SVG modules.
+     * Pure Vanilla JS ISO-18004 Byte-Mode QR Matrix Generator (Version 3 Level L: 29x29, max 53 bytes).
+     * Rendered directly into PDF rectangles via jsPDF vector drawing commands.
      */
-    function buildQrCodeSvg(targetUrl) {
+    function buildQrMatrix(targetUrl) {
         const text = String(targetUrl || ACADEMY_PROFILE.website);
         const bytes = [];
         for (let i = 0; i < text.length; i++) {
             const code = text.charCodeAt(i);
             if (code < 128) bytes.push(code);
         }
-
-        // Version 3-L holds up to 53 byte-mode characters safely
-        if (bytes.length === 0 || bytes.length > 53) {
-            return '';
-        }
+        if (bytes.length === 0 || bytes.length > 53) return null;
 
         const SIZE = 29;
         const DATA_CW = 55;
@@ -89,7 +109,6 @@
         const RS_GEN = [1, 29, 196, 111, 163, 112, 74, 10, 105, 105, 139, 132, 151, 32, 134, 26];
         const FORMAT_L = [0x77c4, 0x72f3, 0x7daa, 0x789d, 0x662f, 0x6318, 0x6c41, 0x6976];
 
-        // GF(256) log/exp tables with primitive polynomial 0x11D
         const EXP = new Uint8Array(512);
         const LOG = new Uint8Array(256);
         let x = 1;
@@ -103,7 +122,6 @@
             EXP[i] = EXP[i - 255];
         }
 
-        // Build bitstream: Byte Mode (0100), 8-bit length, payload, terminator, byte padding
         const bits = [];
         const pushBits = (val, width) => {
             for (let i = width - 1; i >= 0; i--) {
@@ -112,9 +130,7 @@
         };
         pushBits(0b0100, 4);
         pushBits(bytes.length, 8);
-        for (let i = 0; i < bytes.length; i++) {
-            pushBits(bytes[i], 8);
-        }
+        for (let i = 0; i < bytes.length; i++) pushBits(bytes[i], 8);
         pushBits(0, Math.min(4, DATA_CW * 8 - bits.length));
         while (bits.length % 8 !== 0) bits.push(0);
 
@@ -129,7 +145,6 @@
             dataCodewords.push(padCycle[idx % 2]);
         }
 
-        // Compute Reed-Solomon parity bytes
         const msg = dataCodewords.concat(new Array(EC_CW).fill(0));
         for (let i = 0; i < DATA_CW; i++) {
             const coef = msg[i];
@@ -144,89 +159,74 @@
         for (let i = 0; i < allCodewords.length; i++) {
             for (let b = 7; b >= 0; b--) streamBits.push((allCodewords[i] >> b) & 1);
         }
-        // Version 3 remainder bits = 7 zeros
         for (let r = 0; r < 7; r++) streamBits.push(0);
 
-        // Initialize 29x29 module grid & function mask
         const base = Array.from({ length: SIZE }, () => new Int8Array(SIZE));
         const isFunc = Array.from({ length: SIZE }, () => new Uint8Array(SIZE));
-
         const setFunc = (r, c, dark) => {
             if (r >= 0 && r < SIZE && c >= 0 && c < SIZE) {
                 base[r][c] = dark ? 1 : 0;
                 isFunc[r][c] = 1;
             }
         };
-
         const placeFinder = (top, left) => {
             for (let dr = -1; dr <= 7; dr++) {
                 for (let dc = -1; dc <= 7; dc++) {
-                    const r = top + dr;
-                    const c = left + dc;
-                    if (r < 0 || r >= SIZE || c < 0 || c >= SIZE) continue;
-                    const in7 = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
-                    const dark = in7 && (
-                        dr === 0 || dr === 6 || dc === 0 || dc === 6 ||
-                        (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4)
-                    );
-                    setFunc(r, c, dark);
+                    const rr = top + dr;
+                    const cc = left + dc;
+                    if (rr < 0 || rr >= SIZE || cc < 0 || cc >= SIZE) continue;
+                    const inSep = dr === -1 || dr === 7 || dc === -1 || dc === 7;
+                    const dark = !inSep && (dr === 0 || dr === 6 || dc === 0 || dc === 6 || (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4));
+                    setFunc(rr, cc, dark);
                 }
             }
         };
-
         placeFinder(0, 0);
         placeFinder(0, SIZE - 7);
         placeFinder(SIZE - 7, 0);
 
-        // Alignment pattern centered at (22, 22) for Version 3
         for (let dr = -2; dr <= 2; dr++) {
             for (let dc = -2; dc <= 2; dc++) {
                 const dark = Math.max(Math.abs(dr), Math.abs(dc)) !== 1;
                 setFunc(22 + dr, 22 + dc, dark);
             }
         }
-
-        // Timing patterns & dark module
         for (let i = 8; i < SIZE - 8; i++) {
-            if (!isFunc[6][i]) setFunc(6, i, i % 2 === 0);
-            if (!isFunc[i][6]) setFunc(i, 6, i % 2 === 0);
+            setFunc(6, i, i % 2 === 0);
+            setFunc(i, 6, i % 2 === 0);
         }
-        setFunc(SIZE - 8, 8, true);
-
-        // Reserve format info slots
         for (let i = 0; i < 9; i++) {
             if (i !== 6) {
-                isFunc[8][i] = 1;
-                isFunc[i][8] = 1;
+                setFunc(8, i, false);
+                setFunc(i, 8, false);
             }
         }
         for (let i = 0; i < 8; i++) {
-            isFunc[8][SIZE - 1 - i] = 1;
-            if (i < 7) isFunc[SIZE - 1 - i][8] = 1;
+            setFunc(8, SIZE - 1 - i, false);
+            setFunc(SIZE - 1 - i, 8, false);
         }
+        setFunc(SIZE - 8, 8, true);
 
-        // Place zigzag data bits into non-function modules
         let bitIdx = 0;
-        let upward = true;
+        let up = true;
         for (let right = SIZE - 1; right >= 1; right -= 2) {
             if (right === 6) right = 5;
             for (let step = 0; step < SIZE; step++) {
-                const r = upward ? (SIZE - 1 - step) : step;
-                for (let k = 0; k < 2; k++) {
-                    const c = right - k;
+                const r = up ? SIZE - 1 - step : step;
+                for (let offset = 0; offset < 2; offset++) {
+                    const c = right - offset;
                     if (!isFunc[r][c]) {
                         base[r][c] = bitIdx < streamBits.length ? streamBits[bitIdx++] : 0;
                     }
                 }
             }
-            upward = !upward;
+            up = !up;
         }
 
-        // Evaluate masks 0..7 and select lowest penalty
         const maskFn = [
             (r, c) => (r + c) % 2 === 0,
             (r) => r % 2 === 0,
-            (r, c) => c % 3 === 0,
+            (_, c) => c % 3 === 0,
             (r, c) => (r + c) % 3 === 0,
             (r, c) => (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0,
             (r, c) => ((r * c) % 2) + ((r * c) % 3) === 0,
@@ -234,8 +234,8 @@
             (r, c) => (((r + c) % 2) + ((r * c) % 3)) % 2 === 0
         ];
 
-        const applyFormatBits = (grid, maskId) => {
-            const val = FORMAT_L[maskId];
+        const applyFormatBits = (grid, maskIdx) => {
+            const val = FORMAT_L[maskIdx];
             for (let i = 0; i < 15; i++) {
                 const bit = (val >> i) & 1;
                 if (i < 6) grid[i][8] = bit;
@@ -256,9 +256,8 @@
                 let runLen = 0;
                 for (let c = 0; c < SIZE; c++) {
                     if (grid[r][c]) darkCount++;
-                    if (grid[r][c] === runColor) {
-                        runLen++;
-                    } else {
+                    if (grid[r][c] === runColor) runLen++;
+                    else {
                         if (runLen >= 5) penalty += 3 + (runLen - 5);
                         runColor = grid[r][c];
                         runLen = 1;
@@ -270,9 +269,8 @@
                 let runColor = grid[0][c];
                 let runLen = 0;
                 for (let r = 0; r < SIZE; r++) {
-                    if (grid[r][c] === runColor) {
-                        runLen++;
-                    } else {
+                    if (grid[r][c] === runColor) runLen++;
+                    else {
                         if (runLen >= 5) penalty += 3 + (runLen - 5);
                         runColor = grid[r][c];
                         runLen = 1;
@@ -302,24 +300,9 @@
                 bestGrid = candidate;
             }
         }
-
-        const paths = [];
-        for (let r = 0; r < SIZE; r++) {
-            for (let c = 0; c < SIZE; c++) {
-                if (bestGrid[r][c]) {
-                    paths.push(`M${c + 4},${r + 4}h1v1h-1z`);
-                }
-            }
-        }
-
-        const total = SIZE + 8;
-        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${total} ${total}" shape-rendering="crispEdges" role="img" aria-label="QR Code for ${escapeHtml(text)}"><rect width="100%" height="100%" fill="#FFFFFF"/><path d="${paths.join('')}" fill="#111827"/></svg>`;
+        return bestGrid;
     }
 
-    /**
-     * Organize a course's verified skills & curriculum data into 4 honest skill domains
-     * without inventing tools or unsupported capabilities.
-     */
     function categorizeVerifiedSkills(course, enrichData) {
         const software = uniqueCleanList(course.tools, 8);
         const technical = uniqueCleanList(enrichData.whatStudentsWillLearn, 8);
@@ -332,85 +315,141 @@
         );
 
         const groups = [];
-        if (technical.length > 0) {
-            groups.push({ title: 'Technical Skills', variant: 'indigo', items: technical });
-        }
-        if (software.length > 0) {
-            groups.push({ title: 'Software & Tools Covered', variant: 'green', items: software });
-        }
-        if (practical.length > 0) {
-            groups.push({ title: 'Practical Skills', variant: 'indigo', items: practical });
-        }
-        if (professional.length > 0) {
-            groups.push({ title: 'Professional & Workflow Readiness', variant: 'green', items: professional });
-        }
+        if (technical.length > 0) groups.push({ title: 'Technical Skills', variant: 'indigo', items: technical });
+        if (software.length > 0) groups.push({ title: 'Software & Tools Covered', variant: 'green', items: software });
+        if (practical.length > 0) groups.push({ title: 'Practical Skills', variant: 'indigo', items: practical });
+        if (professional.length > 0) groups.push({ title: 'Professional & Workflow Readiness', variant: 'green', items: professional });
         return groups;
     }
 
-    /**
-     * Strict validation gate run before populating print layout and opening browser Save as PDF.
-     */
     function validateBrochureData(course, modules, enrichData) {
         const errors = [];
-        const warnings = [];
-
         if (!course || !course.title) {
             errors.push('Course record or course title could not be resolved.');
         }
         if (!Array.isArray(modules) || modules.length === 0) {
             errors.push('Course syllabus modules are missing for this program.');
-        } else {
-            const emptyModules = modules.filter(m => !Array.isArray(m.topics) || m.topics.length === 0);
-            if (emptyModules.length > 0) {
-                errors.push('One or more syllabus modules have no topics listed.');
-            }
+        } else if (modules.some(m => !Array.isArray(m.topics) || m.topics.length === 0)) {
+            errors.push('One or more syllabus modules have no topics listed.');
         }
         if (!ACADEMY_PROFILE.phoneRaw || !ACADEMY_PROFILE.email || !ACADEMY_PROFILE.website) {
             errors.push('Academy contact configuration is incomplete.');
         }
-
-        const totalTopics = Array.isArray(modules)
-            ? modules.reduce((sum, m) => sum + (Array.isArray(m.topics) ? m.topics.length : 0), 0)
-            : 0;
-
-        if (!course || !course.fee) {
-            warnings.push('Fee field unpublished in course record; displaying "Contact for Fee".');
-        }
-        if (!course || !course.duration) {
-            warnings.push('Duration unpublished in course record; displaying academy contact schedule note.');
-        }
-
-        const headerLogo = document.querySelector('.main-header .logo-img');
-        if (headerLogo && headerLogo.complete && headerLogo.naturalWidth === 0) {
-            warnings.push('Academy logo failed to decode cleanly from assets.');
-        }
-
         return {
             ok: errors.length === 0,
-            errors,
-            warnings,
-            stats: {
-                moduleCount: Array.isArray(modules) ? modules.length : 0,
-                topicCount: totalTopics,
-                hasSkills: Boolean(enrichData && (
-                    (course && Array.isArray(course.tools) && course.tools.length > 0) ||
-                    (Array.isArray(enrichData.skills) && enrichData.skills.length > 0)
-                ))
-            }
+            errors
         };
     }
 
     /**
-     * Build complete institutional HTML inside #printBrochureRoot for @media print.
+     * Load local or CORS-enabled remote image into crisp DataURL without throwing.
      */
-    function buildBrochureHtml(course, modules, enrichData) {
+    function loadImageAsAsset(src, options = {}) {
+        const { mime = 'image/png', maxWidth = 900, quality = 0.88, timeoutMs = 2600 } = options;
+        return new Promise((resolve) => {
+            if (!src) {
+                resolve(null);
+                return;
+            }
+            let settled = false;
+            const finish = (res) => {
+                if (settled) return;
+                settled = true;
+                clearTimeout(timer);
+                resolve(res);
+            };
+            const timer = setTimeout(() => finish(null), timeoutMs);
+
+            const img = new Image();
+            if (/^https?:\/\//i.test(src)) {
+                try {
+                    const u = new URL(src, window.location.href);
+                    if (u.origin !== window.location.origin) {
+                        img.crossOrigin = 'anonymous';
+                    }
+                } catch (_) {
+                    img.crossOrigin = 'anonymous';
+                }
+            }
+
+            img.onload = () => {
+                try {
+                    const w = img.naturalWidth || img.width;
+                    const h = img.naturalHeight || img.height;
+                    if (!w || !h) {
+                        finish(null);
+                        return;
+                    }
+                    const scale = w > maxWidth ? maxWidth / w : 1;
+                    const canvas = document.createElement('canvas');
+                    canvas.width = Math.round(w * scale);
+                    canvas.height = Math.round(h * scale);
+                    const ctx = canvas.getContext('2d');
+                    if (!ctx) {
+                        finish(null);
+                        return;
+                    }
+                    if (mime === 'image/jpeg') {
+                        ctx.fillStyle = '#FFFFFF';
+                        ctx.fillRect(0, 0, canvas.width, canvas.height);
+                    }
+                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                    const dataUrl = canvas.toDataURL(mime, quality);
+                    finish({
+                        dataUrl,
+                        format: mime === 'image/jpeg' ? 'JPEG' : 'PNG',
+                        width: canvas.width,
+                        height: canvas.height,
+                        ratio: canvas.width / canvas.height
+                    });
+                } catch (_) {
+                    finish(null);
+                }
+            };
+            img.onerror = () => finish(null);
+            img.src = src;
+        });
+    }
+
+    function setPdfFont(doc, family, style, sizePt, colorRgb) {
+        try {
+            doc.setFont(family, style || 'normal');
+        } catch (_) {
+            doc.setFont('helvetica', style === 'bold' ? 'bold' : 'normal');
+        }
+        if (sizePt) doc.setFontSize(sizePt);
+        if (Array.isArray(colorRgb)) doc.setTextColor(colorRgb[0], colorRgb[1], colorRgb[2]);
+    }
+
+    function drawLinesExact(doc, lines, x, y, stepMm) {
+        for (let i = 0; i < lines.length; i++) {
+            doc.text(lines[i], x, y + i * stepMm);
+        }
+    }
+
+    function lineHeightMm(sizePt, factor) {
+        return sizePt * PT_TO_MM * factor;
+    }
+
+    /**
+     * Render complete vector + embedded-font multi-page A4 brochure PDF using jsPDF.
+     */
+    async function generateCoursePdfBlob(course, modules, enrichData) {
+        const JsPdfCtor = (global.jspdf && global.jspdf.jsPDF) || global.jsPDF;
+        if (!JsPdfCtor) {
+            throw new Error('Client-side PDF engine (jsPDF) is not loaded.');
+        }
+
+        const validation = validateBrochureData(course, modules, enrichData);
+        if (!validation.ok) {
+            throw new Error(validation.errors.join(' '));
+        }
+
         const cfg = global.COURSE_CONFIG || {};
         const cardsApi = global.AcademyCourseCards || null;
         const detailsApi = global.AcademyCourseDetails || null;
 
-        const formattedFee = (course.fee && cardsApi)
-            ? cardsApi.formatFee(course.fee)
-            : '';
+        const formattedFee = (course.fee && cardsApi) ? cardsApi.formatFee(course.fee) : '';
         const feeDisplay = formattedFee || cfg.defaultFeeLabel || 'Contact for Fee';
         const durationDisplay = course.duration || cfg.defaultDurationLabel || 'Flexible (Contact Academy)';
         const modeDisplay = course.mode || cfg.defaultMode || 'Offline Classroom & Practical Lab';
@@ -437,39 +476,375 @@
             : (Array.isArray(enrichData.roles) ? enrichData.roles : []);
         const objectives = Array.isArray(enrichData.objectives) ? enrichData.objectives : [];
         const whatYouLearn = Array.isArray(enrichData.whatStudentsWillLearn) ? enrichData.whatStudentsWillLearn : [];
+        const qrMatrix = buildQrMatrix(ACADEMY_PROFILE.website);
 
-        const coverHighlights = [];
-        coverHighlights.push(`${modules.length} Structured Module${modules.length === 1 ? '' : 's'} · ${totalTopics} Detailed Topics`);
-        coverHighlights.push(trainingDisplay);
-        if (exercises.length > 0 || projects.length > 0) {
-            coverHighlights.push(`${exercises.length} Practical Lab Exercises & ${projects.length} Real-World Project${projects.length === 1 ? '' : 's'}`);
+        // Fetch logo & optional course image concurrently
+        const [logoAsset, coverAsset] = await Promise.all([
+            loadImageAsAsset(ACADEMY_PROFILE.logoPath, { mime: 'image/png', maxWidth: 600, quality: 0.95, timeoutMs: 2200 }),
+            course.image
+                ? loadImageAsAsset(course.image, { mime: 'image/jpeg', maxWidth: 800, quality: 0.85, timeoutMs: 2600 })
+                : Promise.resolve(null)
+        ]);
+
+        const doc = new JsPdfCtor({
+            orientation: 'portrait',
+            unit: 'mm',
+            format: 'a4',
+            compress: true
+        });
+
+        if (typeof global.registerSankalpPdfFonts === 'function') {
+            global.registerSankalpPdfFonts(doc);
         }
-        coverHighlights.push('One-Student-One-System Dedicated Practical Lab at Hyderganj');
 
-        const coverVisualHtml = course.image ? `
-            <div class="brochure-cover-visual-row">
-                <div class="brochure-cover-media">
-                    <img src="${escapeHtml(course.image)}" alt="${escapeHtml(course.title)}" onerror="this.closest('.brochure-cover-media').style.display='none'">
-                </div>
-                <div class="brochure-cover-summary-box">
-                    <div class="brochure-cover-summary-label">Program Highlights</div>
-                    <ul class="brochure-cover-highlights">
-                        ${coverHighlights.map(item => `<li>${escapeHtml(item)}</li>`).join('')}
-                    </ul>
-                </div>
-            </div>
-        ` : `
-            <div class="brochure-cover-visual-row">
-                <div class="brochure-cover-summary-box">
-                    <div class="brochure-cover-summary-label">Program Highlights</div>
-                    <ul class="brochure-cover-highlights">
-                        ${coverHighlights.map(item => `<li>${escapeHtml(item)}</li>`).join('')}
-                    </ul>
-                </div>
-            </div>
-        `;
+        doc.setProperties({
+            title: `${course.title} — Course Brochure & Syllabus`,
+            subject: `${course.category} — Official Course Syllabus`,
+            author: ACADEMY_PROFILE.name,
+            creator: ACADEMY_PROFILE.name
+        });
 
-        // Overview specification table: omit optional fields if genuinely missing
+        const drawWatermarkOnCurrentPage = () => {
+            if (!logoAsset) return;
+            try {
+                const wmW = 104;
+                const wmH = wmW / logoAsset.ratio;
+                const wmX = (PAGE_W - wmW) / 2;
+                const wmY = (PAGE_H - wmH) / 2 + 6;
+                doc.saveGraphicsState();
+                doc.setGState(new doc.GState({ opacity: 0.045 }));
+                doc.addImage(logoAsset.dataUrl, logoAsset.format, wmX, wmY, wmW, wmH, 'sankalp-logo', 'FAST');
+                doc.restoreGraphicsState();
+            } catch (_) {
+                try { doc.restoreGraphicsState(); } catch (__) {}
+            }
+        };
+
+        let y = MARGIN_X;
+        const startInternalPage = () => {
+            doc.addPage('a4', 'portrait');
+            drawWatermarkOnCurrentPage();
+            y = HEADER_END_Y + 3;
+        };
+
+        const ensureSpace = (neededMm) => {
+            if (y + neededMm > FOOTER_START_Y) {
+                startInternalPage();
+                return true;
+            }
+            return false;
+        };
+
+        const drawSectionHeader = (eyebrow, title, subtitle) => {
+            ensureSpace(22);
+            setPdfFont(doc, 'Poppins', 'bold', 7.5, COLORS.primary);
+            doc.text(eyebrow.toUpperCase(), MARGIN_X, y);
+            y += 5;
+
+            setPdfFont(doc, 'Poppins', 'bold', 14.5, COLORS.navy);
+            doc.text(title, MARGIN_X, y);
+            y += 4.5;
+
+            if (subtitle) {
+                setPdfFont(doc, 'Inter', 'normal', 8.8, COLORS.muted);
+                const subLines = doc.splitTextToSize(subtitle, CONTENT_W);
+                const subStep = lineHeightMm(8.8, 1.38);
+                drawLinesExact(doc, subLines, MARGIN_X, y, subStep);
+                y += subLines.length * subStep + 1;
+            }
+
+            doc.setDrawColor(...COLORS.primary);
+            doc.setLineWidth(0.5);
+            doc.line(MARGIN_X, y, MARGIN_X + 26, y);
+            doc.setDrawColor(...COLORS.border);
+            doc.setLineWidth(0.25);
+            doc.line(MARGIN_X + 26, y, PAGE_W - MARGIN_X, y);
+            y += 5.5;
+        };
+
+        const drawSubHeading = (title) => {
+            ensureSpace(12);
+            doc.setFillColor(...COLORS.primary);
+            doc.roundedRect(MARGIN_X, y - 3.3, 1.1, 4.2, 0.4, 0.4, 'F');
+            setPdfFont(doc, 'Poppins', 'bold', 10.5, COLORS.navy);
+            doc.text(title, MARGIN_X + 3.2, y);
+            y += 5;
+        };
+
+        const drawNumberedList = (items, badgeBgRgb) => {
+            const bgColor = badgeBgRgb || COLORS.primary;
+            for (let i = 0; i < items.length; i++) {
+                setPdfFont(doc, 'Inter', 'normal', 8.8, COLORS.slate);
+                const lines = doc.splitTextToSize(String(items[i]), CONTENT_W - 14);
+                const step = lineHeightMm(8.8, 1.42);
+                const rowH = Math.max(7.2, lines.length * step + 3.2);
+                ensureSpace(rowH + 1.5);
+
+                doc.setFillColor(...COLORS.lightBg);
+                doc.setDrawColor(...COLORS.border);
+                doc.setLineWidth(0.2);
+                doc.roundedRect(MARGIN_X, y - 3.2, CONTENT_W, rowH, 1.4, 1.4, 'FD');
+
+                doc.setFillColor(...bgColor);
+                doc.roundedRect(MARGIN_X + 2.2, y - 1.9, 5.4, 4.6, 1, 1, 'F');
+                setPdfFont(doc, 'Poppins', 'bold', 7.2, COLORS.surface);
+                doc.text(String(i + 1).padStart(2, '0'), MARGIN_X + 4.9, y + 1.4, { align: 'center' });
+
+                setPdfFont(doc, 'Inter', 'normal', 8.8, COLORS.slate);
+                drawLinesExact(doc, lines, MARGIN_X + 10.2, y + 1.1, step);
+                y += rowH + 1.8;
+            }
+            y += 2;
+        };
+
+        // =====================================================================
+        // PAGE 1 — PREMIUM COVER PAGE
+        // =====================================================================
+        drawWatermarkOnCurrentPage();
+
+        // Top dual-brand accent bar
+        doc.setFillColor(...COLORS.primary);
+        doc.rect(MARGIN_X, 11, CONTENT_W * 0.72, 1.3, 'F');
+        doc.setFillColor(...COLORS.secondary);
+        doc.rect(MARGIN_X + CONTENT_W * 0.72, 11, CONTENT_W * 0.28, 1.3, 'F');
+
+        // Header Logo + Address
+        if (logoAsset) {
+            const logoH = 12;
+            const logoW = logoH * logoAsset.ratio;
+            doc.addImage(logoAsset.dataUrl, logoAsset.format, MARGIN_X, 16, logoW, logoH, 'sankalp-logo', 'FAST');
+        } else {
+            setPdfFont(doc, 'Poppins', 'bold', 13, COLORS.primary);
+            doc.text(ACADEMY_PROFILE.name, MARGIN_X, 23);
+        }
+
+        setPdfFont(doc, 'Poppins', 'bold', 7.8, COLORS.primary);
+        doc.text('OFFICIAL COURSE PROSPECTUS', PAGE_W - MARGIN_X, 19.5, { align: 'right' });
+        setPdfFont(doc, 'Inter', 'normal', 7.5, COLORS.muted);
+        doc.text(ACADEMY_PROFILE.location, PAGE_W - MARGIN_X, 24.5, { align: 'right' });
+
+        // Dark Navy Hero Card
+        let heroY = 34;
+        setPdfFont(doc, 'Poppins', 'bold', 20, COLORS.surface);
+        const titleLines = doc.splitTextToSize(course.shortTitle || course.title, CONTENT_W - 18);
+        const titleStep = lineHeightMm(20, 1.2);
+        const hasSubtitle = Boolean(course.title && course.title !== course.shortTitle);
+        const subLines = hasSubtitle ? doc.splitTextToSize(course.title, CONTENT_W - 18) : [];
+        const subStep = lineHeightMm(9.5, 1.35);
+
+        setPdfFont(doc, 'Inter', 'normal', 9.2, COLORS.navySubtle);
+        const overviewText = course.overview || enrichData.introduction || '';
+        const overviewLines = doc.splitTextToSize(overviewText, CONTENT_W - 18);
+        const overviewStep = lineHeightMm(9.2, 1.45);
+
+        const heroH =
+            16 + // top padding + badge
+            titleLines.length * titleStep +
+            (subLines.length ? subLines.length * subStep + 2 : 0) +
+            5 + // divider gap
+            overviewLines.length * overviewStep +
+            8; // bottom padding
+
+        doc.setFillColor(...COLORS.navy);
+        doc.roundedRect(MARGIN_X, heroY, CONTENT_W, heroH, 3.2, 3.2, 'F');
+        // Left indigo bar inside dark hero
+        doc.setFillColor(...COLORS.primary);
+        doc.rect(MARGIN_X, heroY + 4, 2.2, heroH - 8, 'F');
+
+        let curY = heroY + 8;
+        // Category pill
+        setPdfFont(doc, 'Poppins', 'bold', 7, COLORS.surface);
+        const catText = String(course.category || '').toUpperCase();
+        const badgeW = Math.min(CONTENT_W - 16, doc.getTextWidth(catText) + 7);
+        doc.setFillColor(...COLORS.primary);
+        doc.roundedRect(MARGIN_X + 8, curY - 3.6, badgeW, 5.4, 2.7, 2.7, 'F');
+        doc.text(catText, MARGIN_X + 11.5, curY);
+        curY += 9.5;
+
+        setPdfFont(doc, 'Poppins', 'bold', 20, COLORS.surface);
+        drawLinesExact(doc, titleLines, MARGIN_X + 8, curY, titleStep);
+        curY += titleLines.length * titleStep + 1;
+
+        if (subLines.length > 0) {
+            setPdfFont(doc, 'Inter', 'normal', 9.5, COLORS.navyTag);
+            drawLinesExact(doc, subLines, MARGIN_X + 8, curY, subStep);
+            curY += subLines.length * subStep + 1.5;
+        }
+
+        doc.setDrawColor(...COLORS.navyDivider);
+        doc.setLineWidth(0.3);
+        doc.line(MARGIN_X + 8, curY, PAGE_W - MARGIN_X - 8, curY);
+        curY += 5.5;
+
+        setPdfFont(doc, 'Inter', 'normal', 9.2, COLORS.navySubtle);
+        drawLinesExact(doc, overviewLines, MARGIN_X + 8, curY, overviewStep);
+
+        y = heroY + heroH + 6;
+
+        // Visual Thumbnail + Program Highlights Row
+        const coverHighlights = [
+            `${modules.length} Structured Module${modules.length === 1 ? '' : 's'} · ${totalTopics} Detailed Topics`,
+            trainingDisplay
+        ];
+        if (exercises.length > 0 || projects.length > 0) {
+            coverHighlights.push(`${exercises.length} Practical Lab Exercise${exercises.length === 1 ? '' : 's'} & ${projects.length} Project${projects.length === 1 ? '' : 's'}`);
+        }
+        coverHighlights.push(`Classroom & Practical Lab Training at Hyderganj`);
+
+        const rowH = 44;
+        if (coverAsset) {
+            const mediaW = 66;
+            const summaryX = MARGIN_X + mediaW + 5;
+            const summaryW = CONTENT_W - mediaW - 5;
+
+            doc.setFillColor(...COLORS.lightBg);
+            doc.setDrawColor(...COLORS.border);
+            doc.setLineWidth(0.3);
+            doc.roundedRect(MARGIN_X, y, mediaW, rowH, 2.4, 2.4, 'FD');
+
+            // Center-crop preview cleanly inside mediaW x rowH box
+            const boxRatio = mediaW / rowH;
+            let drawW = mediaW - 2;
+            let drawH = drawW / coverAsset.ratio;
+            if (drawH > rowH - 2) {
+                drawH = rowH - 2;
+                drawW = drawH * coverAsset.ratio;
+            }
+            const imgX = MARGIN_X + (mediaW - drawW) / 2;
+            const imgY = y + (rowH - drawH) / 2;
+            doc.addImage(coverAsset.dataUrl, coverAsset.format, imgX, imgY, drawW, drawH, undefined, 'FAST');
+
+            doc.setFillColor(...COLORS.surface);
+            doc.setDrawColor(...COLORS.border);
+            doc.roundedRect(summaryX, y, summaryW, rowH, 2.4, 2.4, 'FD');
+            doc.setFillColor(...COLORS.secondary);
+            doc.rect(summaryX, y, summaryW, 1.1, 'F');
+
+            setPdfFont(doc, 'Poppins', 'bold', 7.8, COLORS.secondaryDark);
+            doc.text('PROGRAM HIGHLIGHTS', summaryX + 4.5, y + 6.5);
+
+            let hy = y + 12;
+            setPdfFont(doc, 'Inter', 'normal', 8.4, COLORS.slate);
+            const hlStep = lineHeightMm(8.4, 1.35);
+            for (const hl of coverHighlights) {
+                const hLines = doc.splitTextToSize(hl, summaryW - 12);
+                doc.setFillColor(...COLORS.primary);
+                doc.circle(summaryX + 6, hy - 1, 0.85, 'F');
+                drawLinesExact(doc, hLines, summaryX + 9, hy, hlStep);
+                hy += hLines.length * hlStep + 2.4;
+            }
+        } else {
+            doc.setFillColor(...COLORS.surface);
+            doc.setDrawColor(...COLORS.border);
+            doc.roundedRect(MARGIN_X, y, CONTENT_W, rowH, 2.4, 2.4, 'FD');
+            doc.setFillColor(...COLORS.secondary);
+            doc.rect(MARGIN_X, y, CONTENT_W, 1.1, 'F');
+            setPdfFont(doc, 'Poppins', 'bold', 8, COLORS.secondaryDark);
+            doc.text('PROGRAM HIGHLIGHTS', MARGIN_X + 5, y + 6.5);
+            let hy = y + 12.5;
+            setPdfFont(doc, 'Inter', 'normal', 8.6, COLORS.slate);
+            const hlStep = lineHeightMm(8.6, 1.38);
+            for (const hl of coverHighlights) {
+                const hLines = doc.splitTextToSize(hl, CONTENT_W - 14);
+                doc.setFillColor(...COLORS.primary);
+                doc.circle(MARGIN_X + 6.5, hy - 1, 0.9, 'F');
+                drawLinesExact(doc, hLines, MARGIN_X + 10, hy, hlStep);
+                hy += hLines.length * hlStep + 2.2;
+            }
+        }
+
+        y += rowH + 6;
+
+        // Key Program Metric Boxes (2 Rows)
+        const col3W = (CONTENT_W - 8) / 3;
+        const metricRow1H = 22;
+        const metricsRow1 = [
+            { label: 'COURSE DURATION', value: durationDisplay, accent: false },
+            { label: 'COURSE FEE', value: feeDisplay, accent: true },
+            { label: 'COURSE MODE', value: modeDisplay, accent: false }
+        ];
+        metricsRow1.forEach((m, idx) => {
+            const bx = MARGIN_X + idx * (col3W + 4);
+            doc.setFillColor(...(m.accent ? COLORS.primarySoft : COLORS.surface));
+            doc.setDrawColor(...(m.accent ? COLORS.primaryBorder : COLORS.border));
+            doc.setLineWidth(0.3);
+            doc.roundedRect(bx, y, col3W, metricRow1H, 2.2, 2.2, 'FD');
+
+            setPdfFont(doc, 'Poppins', 'bold', 7, m.accent ? COLORS.primary : COLORS.muted);
+            doc.text(m.label, bx + 4, y + 6);
+
+            setPdfFont(doc, 'Poppins', 'bold', m.accent ? 11.5 : 9.4, m.accent ? COLORS.primary : COLORS.navy);
+            const valLines = doc.splitTextToSize(m.value, col3W - 8);
+            drawLinesExact(doc, valLines.slice(0, 2), bx + 4, y + (m.accent ? 12.5 : 11.5), lineHeightMm(9.4, 1.3));
+        });
+
+        y += metricRow1H + 4;
+
+        const metricRow2H = 21;
+        const leftW = col3W;
+        const rightW = CONTENT_W - leftW - 4;
+        // Eligibility
+        doc.setFillColor(...COLORS.surface);
+        doc.setDrawColor(...COLORS.border);
+        doc.roundedRect(MARGIN_X, y, leftW, metricRow2H, 2.2, 2.2, 'FD');
+        setPdfFont(doc, 'Poppins', 'bold', 7, COLORS.muted);
+        doc.text('ELIGIBILITY', MARGIN_X + 4, y + 6);
+        setPdfFont(doc, 'Poppins', 'bold', 8.8, COLORS.navy);
+        drawLinesExact(doc, doc.splitTextToSize(eligibilityDisplay, leftW - 8).slice(0, 2), MARGIN_X + 4, y + 11.5, lineHeightMm(8.8, 1.28));
+
+        // Certificate Availability
+        doc.setFillColor(...COLORS.surface);
+        doc.setDrawColor(...COLORS.border);
+        doc.roundedRect(MARGIN_X + leftW + 4, y, rightW, metricRow2H, 2.2, 2.2, 'FD');
+        setPdfFont(doc, 'Poppins', 'bold', 7, COLORS.muted);
+        doc.text('CERTIFICATE AVAILABILITY', MARGIN_X + leftW + 8, y + 6);
+        setPdfFont(doc, 'Poppins', 'bold', 9.2, COLORS.navy);
+        drawLinesExact(doc, doc.splitTextToSize(certificateDisplay, rightW - 8).slice(0, 2), MARGIN_X + leftW + 8, y + 11.5, lineHeightMm(9.2, 1.3));
+
+        // Cover Bottom Footer Band
+        const coverFootY = 272;
+        doc.setDrawColor(...COLORS.border);
+        doc.setLineWidth(0.3);
+        doc.line(MARGIN_X, coverFootY, PAGE_W - MARGIN_X, coverFootY);
+
+        setPdfFont(doc, 'Poppins', 'bold', 8.5, COLORS.navy);
+        doc.text(ACADEMY_PROFILE.name, MARGIN_X, coverFootY + 6);
+        setPdfFont(doc, 'Inter', 'normal', 7.8, COLORS.muted);
+        doc.text(ACADEMY_PROFILE.timings, MARGIN_X, coverFootY + 10.5);
+
+        setPdfFont(doc, 'Poppins', 'bold', 8, COLORS.primary);
+        doc.textWithLink(ACADEMY_PROFILE.websiteShort, PAGE_W - MARGIN_X, coverFootY + 6, { align: 'right', url: ACADEMY_PROFILE.website });
+        setPdfFont(doc, 'Inter', 'bold', 8, COLORS.navy);
+        doc.text(`${ACADEMY_PROFILE.phoneDisplay}  •  ${ACADEMY_PROFILE.additionalPhoneDisplay}`, PAGE_W - MARGIN_X, coverFootY + 10.5, { align: 'right' });
+
+        // =====================================================================
+        // PAGE 2 — ABOUT THE COURSE
+        // =====================================================================
+        startInternalPage();
+        drawSectionHeader(
+            'Section 01 • Program Profile',
+            'About the Course',
+            'Complete overview, eligibility details, key program specifications, and educational objectives.'
+        );
+
+        drawSubHeading('Course Introduction');
+        setPdfFont(doc, 'Inter', 'normal', 9.1, COLORS.slate);
+        const introLines = doc.splitTextToSize(enrichData.introduction || course.overview || '', CONTENT_W);
+        const bodyStep = lineHeightMm(9.1, 1.48);
+        ensureSpace(introLines.length * bodyStep + 4);
+        drawLinesExact(doc, introLines, MARGIN_X, y, bodyStep);
+        y += introLines.length * bodyStep + 3;
+
+        if (course.overview && enrichData.introduction && course.overview !== enrichData.introduction) {
+            drawSubHeading('Course Overview');
+            setPdfFont(doc, 'Inter', 'normal', 9.1, COLORS.slate);
+            const ovLines = doc.splitTextToSize(course.overview, CONTENT_W);
+            ensureSpace(ovLines.length * bodyStep + 4);
+            drawLinesExact(doc, ovLines, MARGIN_X, y, bodyStep);
+            y += ovLines.length * bodyStep + 4;
+        }
+
+        // Key Specification Table (2 pairs per row)
         const metaPairs = [
             ['Course Name', course.title],
             ['Category', course.category],
@@ -480,478 +855,612 @@
             ['Eligibility', eligibilityDisplay],
             ['Certification', certificateDisplay]
         ];
-        const metaRowsHtml = [];
+        const halfW = CONTENT_W / 2;
+        const labelW = 26;
+        const valW = halfW - labelW;
+
         for (let i = 0; i < metaPairs.length; i += 2) {
             const left = metaPairs[i];
             const right = metaPairs[i + 1];
-            metaRowsHtml.push(`
-                <tr>
-                    <th>${escapeHtml(left[0])}</th>
-                    <td>${escapeHtml(left[1])}</td>
-                    ${right ? `<th>${escapeHtml(right[0])}</th><td>${escapeHtml(right[1])}</td>` : '<th></th><td></td>'}
-                </tr>
-            `);
+            setPdfFont(doc, 'Inter', 'normal', 8.2, COLORS.navy);
+            const lValLines = doc.splitTextToSize(left[1], valW - 5);
+            const rValLines = right ? doc.splitTextToSize(right[1], valW - 5) : [];
+            const maxLines = Math.max(lValLines.length, rValLines.length, 1);
+            const cellH = maxLines * lineHeightMm(8.2, 1.35) + 4.5;
+            ensureSpace(cellH + 1);
+
+            doc.setDrawColor(...COLORS.border);
+            doc.setLineWidth(0.25);
+
+            // Left label
+            doc.setFillColor(...COLORS.lightBg);
+            doc.rect(MARGIN_X, y, labelW, cellH, 'FD');
+            setPdfFont(doc, 'Poppins', 'bold', 7.3, COLORS.muted);
+            doc.text(left[0], MARGIN_X + 2.5, y + 5.2);
+
+            // Left value
+            doc.setFillColor(...COLORS.surface);
+            doc.rect(MARGIN_X + labelW, y, valW, cellH, 'FD');
+            setPdfFont(doc, 'Inter', 'bold', 8.1, COLORS.navy);
+            drawLinesExact(doc, lValLines, MARGIN_X + labelW + 2.5, y + 5.2, lineHeightMm(8.1, 1.35));
+
+            if (right) {
+                const rx = MARGIN_X + halfW;
+                doc.setFillColor(...COLORS.lightBg);
+                doc.rect(rx, y, labelW, cellH, 'FD');
+                setPdfFont(doc, 'Poppins', 'bold', 7.3, COLORS.muted);
+                doc.text(right[0], rx + 2.5, y + 5.2);
+
+                doc.setFillColor(...COLORS.surface);
+                doc.rect(rx + labelW, y, valW, cellH, 'FD');
+                setPdfFont(doc, 'Inter', 'bold', 8.1, COLORS.navy);
+                drawLinesExact(doc, rValLines, rx + labelW + 2.5, y + 5.2, lineHeightMm(8.1, 1.35));
+            }
+            y += cellH;
+        }
+        y += 6;
+
+        drawSubHeading('Who Can Join? — Eligibility & Prerequisites');
+        setPdfFont(doc, 'Inter', 'normal', 9, COLORS.slate);
+        const joinText = `Designed for students, beginners, and learners looking to build structured practical competence in ${course.title} (${course.category}). Academic Eligibility: ${eligibilityDisplay}.`;
+        const joinLines = doc.splitTextToSize(joinText, CONTENT_W);
+        ensureSpace(joinLines.length * bodyStep + 4);
+        drawLinesExact(doc, joinLines, MARGIN_X, y, bodyStep);
+        y += joinLines.length * bodyStep + 3;
+
+        if (enrichData.prerequisites) {
+            setPdfFont(doc, 'Inter', 'normal', 8.7, COLORS.navy);
+            const preLines = doc.splitTextToSize(`Recommended Prerequisites: ${enrichData.prerequisites}`, CONTENT_W - 8);
+            const preStep = lineHeightMm(8.7, 1.4);
+            const preH = preLines.length * preStep + 5;
+            ensureSpace(preH + 3);
+            doc.setFillColor(...COLORS.primarySoft);
+            doc.roundedRect(MARGIN_X, y, CONTENT_W, preH, 1.6, 1.6, 'F');
+            doc.setFillColor(...COLORS.primary);
+            doc.rect(MARGIN_X, y, 1.2, preH, 'F');
+            drawLinesExact(doc, preLines, MARGIN_X + 4.5, y + 5, preStep);
+            y += preH + 5;
         }
 
-        // Page 4+: Complete Modules & Topics preserving exact order
-        const syllabusModulesHtml = modules.map((mod, mIdx) => {
+        if (objectives.length > 0) {
+            drawSubHeading('Course Objectives');
+            drawNumberedList(objectives, COLORS.primary);
+        }
+
+        if (whatYouLearn.length > 0 && skillGroups.length === 0) {
+            drawSubHeading('Key Topics Overview');
+            drawNumberedList(whatYouLearn, COLORS.secondaryDark);
+        }
+
+        // =====================================================================
+        // PAGE 3 — SKILLS YOU WILL LEARN
+        // =====================================================================
+        if (skillGroups.length > 0) {
+            startInternalPage();
+            drawSectionHeader(
+                'Section 02 • Core Competencies',
+                'Skills You Will Learn',
+                `Practical tools, technical workflows, and job-ready competencies covered directly within ${course.shortTitle || course.title}.`
+            );
+
+            for (const grp of skillGroups) {
+                const isGreen = grp.variant === 'green';
+                const accent = isGreen ? COLORS.secondaryDark : COLORS.primary;
+                const badgeBg = isGreen ? COLORS.secondarySoft : COLORS.primarySoft;
+
+                // Group header
+                ensureSpace(18);
+                doc.setFillColor(...badgeBg);
+                doc.setDrawColor(...COLORS.border);
+                doc.setLineWidth(0.25);
+                doc.roundedRect(MARGIN_X, y, CONTENT_W, 7.5, 1.5, 1.5, 'FD');
+                doc.setFillColor(...accent);
+                doc.rect(MARGIN_X, y, 1.5, 7.5, 'F');
+                setPdfFont(doc, 'Poppins', 'bold', 9.2, accent);
+                doc.text(grp.title, MARGIN_X + 4.5, y + 5.1);
+                y += 9.5;
+
+                // Two-column crisp skill bullets cleanly laid out row by row
+                const colW = (CONTENT_W - 4) / 2;
+                for (let idx = 0; idx < grp.items.length; idx += 2) {
+                    const leftItem = grp.items[idx];
+                    const rightItem = grp.items[idx + 1];
+                    setPdfFont(doc, 'Inter', 'normal', 8.5, COLORS.slate);
+                    const sStep = lineHeightMm(8.5, 1.38);
+                    const lLines = doc.splitTextToSize(leftItem, colW - 8.5);
+                    const rLines = rightItem ? doc.splitTextToSize(rightItem, colW - 8.5) : [];
+                    const boxH = Math.max(lLines.length, rLines.length) * sStep + 4;
+                    ensureSpace(boxH + 2);
+
+                    // Left card
+                    doc.setFillColor(...COLORS.surface);
+                    doc.setDrawColor(...COLORS.border);
+                    doc.roundedRect(MARGIN_X, y, colW, boxH, 1.2, 1.2, 'FD');
+                    setPdfFont(doc, 'Inter', 'bold', 8.5, isGreen ? COLORS.secondaryDark : COLORS.primary);
+                    doc.text('✓', MARGIN_X + 3, y + 4.8);
+                    setPdfFont(doc, 'Inter', 'normal', 8.5, COLORS.slate);
+                    drawLinesExact(doc, lLines, MARGIN_X + 7, y + 4.8, sStep);
+
+                    if (rightItem) {
+                        const rx = MARGIN_X + colW + 4;
+                        doc.setFillColor(...COLORS.surface);
+                        doc.setDrawColor(...COLORS.border);
+                        doc.roundedRect(rx, y, colW, boxH, 1.2, 1.2, 'FD');
+                        setPdfFont(doc, 'Inter', 'bold', 8.5, isGreen ? COLORS.secondaryDark : COLORS.primary);
+                        doc.text('✓', rx + 3, y + 4.8);
+                        setPdfFont(doc, 'Inter', 'normal', 8.5, COLORS.slate);
+                        drawLinesExact(doc, rLines, rx + 7, y + 4.8, sStep);
+                    }
+                    y += boxH + 1.8;
+                }
+                y += 4;
+            }
+        }
+
+        // =====================================================================
+        // PAGE 4 ONWARDS — COMPLETE COURSE SYLLABUS
+        // =====================================================================
+        startInternalPage();
+        drawSectionHeader(
+            'Section 03 • Academic Curriculum',
+            'Complete Course Syllabus',
+            `Official module-wise syllabus preserving all ${modules.length} curriculum modules and all ${totalTopics} instructional topics in sequence.`
+        );
+
+        // Program scope summary strip
+        doc.setFillColor(...COLORS.primarySoft);
+        doc.setDrawColor(...COLORS.primaryBorder);
+        doc.setLineWidth(0.25);
+        doc.roundedRect(MARGIN_X, y, CONTENT_W, 8.2, 1.5, 1.5, 'FD');
+        setPdfFont(doc, 'Poppins', 'bold', 8.4, COLORS.navy);
+        doc.text(`Program: ${course.shortTitle || course.title}`, MARGIN_X + 4, y + 5.4);
+        setPdfFont(doc, 'Poppins', 'bold', 8.4, COLORS.primary);
+        doc.text(`Scope: ${modules.length} Modules  •  ${totalTopics} Topics`, PAGE_W - MARGIN_X - 4, y + 5.4, { align: 'right' });
+        y += 12;
+
+        modules.forEach((mod, mIdx) => {
             const modNum = String(mIdx + 1).padStart(2, '0');
             const cleanModTitle = String(mod.title || '')
                 .replace(/^Module\s+\d+\s*:?\s*/i, '')
                 .replace(/^\(([^)]+)\):\s*/, '$1: ');
             const topics = Array.isArray(mod.topics) ? mod.topics : [];
-            const topicRows = topics.map((topic, tIdx) => `
-                <tr class="brochure-topic-row">
-                    <td class="brochure-topic-num-cell">${String(tIdx + 1).padStart(2, '0')}</td>
-                    <td class="brochure-topic-name-cell">${escapeHtml(topic)}</td>
-                </tr>
-            `).join('');
+            const topicLabel = `${topics.length} Topic${topics.length === 1 ? '' : 's'}`;
 
-            return `
-                <div class="brochure-module-block">
-                    <div class="brochure-module-head">
-                        <div class="brochure-module-title-wrap">
-                            <span class="brochure-module-badge">MODULE ${modNum}</span>
-                            <span class="brochure-module-name">${escapeHtml(cleanModTitle)}</span>
-                        </div>
-                        <span class="brochure-module-count">${topics.length} Topic${topics.length === 1 ? '' : 's'}</span>
-                    </div>
-                    ${mod.summary ? `<p class="brochure-module-summary">${escapeHtml(mod.summary)}</p>` : ''}
-                    <table class="brochure-topics-table">
-                        <tbody>
-                            ${topicRows}
-                        </tbody>
-                    </table>
-                </div>
-            `;
-        }).join('');
+            setPdfFont(doc, 'Poppins', 'bold', 9.4, COLORS.surface);
+            const modTitleLines = doc.splitTextToSize(cleanModTitle, CONTENT_W - 50);
+            const modHeadH = Math.max(8.5, modTitleLines.length * lineHeightMm(9.4, 1.25) + 4);
 
-        // Skills Page (Page 3) — omitted only if genuinely empty (always present here)
-        const skillsPageHtml = skillGroups.length > 0 ? `
-            <section class="brochure-section brochure-page-start">
-                <div class="brochure-section-head">
-                    <div class="brochure-section-eyebrow">Section 02 &bull; Core Competencies</div>
-                    <h2 class="brochure-section-title">Skills You Will Learn</h2>
-                    <p class="brochure-section-subtitle">Practical tools, technical workflows, and job-ready competencies covered directly within ${escapeHtml(course.shortTitle || course.title)}.</p>
-                </div>
-                <div class="brochure-skills-grid">
-                    ${skillGroups.map(group => `
-                        <div class="brochure-skill-card ${group.variant === 'green' ? 'brochure-skill-card--green' : ''}">
-                            <h3 class="brochure-skill-card-title">${escapeHtml(group.title)}</h3>
-                            <ul class="brochure-skill-ul">
-                                ${group.items.map(item => `<li class="brochure-skill-item"><span class="brochure-skill-check">&#10003;</span><span>${escapeHtml(item)}</span></li>`).join('')}
-                            </ul>
-                        </div>
-                    `).join('')}
-                </div>
-            </section>
-        ` : '';
+            // Prevent orphan module header: ensure space for header + summary + at least 2 topics
+            let minNeeded = modHeadH + 16;
+            if (mod.summary) minNeeded += 8;
+            ensureSpace(minNeeded);
 
-        // Practical Training & Projects Page — shows only verified fields
-        const hasTrainingPageContent = trainingCards.length > 0 || exercises.length > 0 || projects.length > 0 || Boolean(enrichData.assessment);
-        const practicalPageHtml = hasTrainingPageContent ? `
-            <section class="brochure-section brochure-page-start">
-                <div class="brochure-section-head">
-                    <div class="brochure-section-eyebrow">Section 04 &bull; Applied Lab Work</div>
-                    <h2 class="brochure-section-title">Practical Training &amp; Projects</h2>
-                    <p class="brochure-section-subtitle">Hands-on computer lab methodology, assignments, projects, and practical assessment structure.</p>
-                </div>
+            const drawModBanner = (isContinuation) => {
+                doc.setFillColor(...COLORS.navy);
+                doc.roundedRect(MARGIN_X, y, CONTENT_W, modHeadH, 1.6, 1.6, 'F');
+                doc.setFillColor(...COLORS.primary);
+                doc.roundedRect(MARGIN_X + 2.5, y + 1.8, 22, 5, 1, 1, 'F');
+                setPdfFont(doc, 'Poppins', 'bold', 7.2, COLORS.surface);
+                doc.text(`MODULE ${modNum}`, MARGIN_X + 13.5, y + 5.2, { align: 'center' });
 
-                ${trainingCards.length > 0 ? `
-                    <div class="brochure-block">
-                        <h3 class="brochure-block-title">Practical Training Methodology &amp; Lab Setup</h3>
-                        <div class="brochure-two-col-grid">
-                            ${trainingCards.map(tc => `
-                                <div class="brochure-project-card">
-                                    <span class="brochure-project-tag">${escapeHtml(tc.title)}</span>
-                                    <p class="brochure-project-text">${escapeHtml(tc.description)}</p>
-                                </div>
-                            `).join('')}
-                        </div>
-                    </div>
-                ` : ''}
+                setPdfFont(doc, 'Poppins', 'bold', 9.2, COLORS.surface);
+                const labelTxt = isContinuation ? `${cleanModTitle} (continued)` : cleanModTitle;
+                const lLines = doc.splitTextToSize(labelTxt, CONTENT_W - 52);
+                drawLinesExact(doc, lLines, MARGIN_X + 27.5, y + 5.3, lineHeightMm(9.2, 1.25));
 
-                ${exercises.length > 0 ? `
-                    <div class="brochure-block">
-                        <h3 class="brochure-block-title">Practical Lab Exercises</h3>
-                        <ol class="brochure-numbered-list">
-                            ${exercises.map((ex, idx) => `
-                                <li class="brochure-numbered-row">
-                                    <span class="brochure-num-pill">${idx + 1}</span>
-                                    <span class="brochure-row-text">${escapeHtml(ex)}</span>
-                                </li>
-                            `).join('')}
-                        </ol>
-                    </div>
-                ` : ''}
+                setPdfFont(doc, 'Inter', 'bold', 7.6, COLORS.navyTag);
+                doc.text(topicLabel, PAGE_W - MARGIN_X - 3.5, y + 5.3, { align: 'right' });
+                y += modHeadH;
+            };
 
-                ${projects.length > 0 ? `
-                    <div class="brochure-block">
-                        <h3 class="brochure-block-title">Assignments &amp; Real-World Projects</h3>
-                        <div class="brochure-two-col-grid">
-                            ${projects.map((proj, idx) => `
-                                <div class="brochure-project-card">
-                                    <span class="brochure-project-tag">Assignment / Project ${String(idx + 1).padStart(2, '0')}</span>
-                                    <p class="brochure-project-text">${escapeHtml(proj)}</p>
-                                </div>
-                            `).join('')}
-                        </div>
-                    </div>
-                ` : ''}
+            drawModBanner(false);
 
-                ${enrichData.assessment ? `
-                    <div class="brochure-block">
-                        <h3 class="brochure-block-title">Assessment &amp; Evaluation</h3>
-                        <div class="brochure-assessment-box">
-                            <p>${escapeHtml(enrichData.assessment)}</p>
-                            <p>${escapeHtml(certificateDisplay)}${cfg.defaultCertificateNote ? ` — ${escapeHtml(cfg.defaultCertificateNote)}` : ''}</p>
-                        </div>
-                    </div>
-                ` : ''}
-            </section>
-        ` : '';
-
-        // Career Opportunities Page
-        const hasCareerPageContent = outcomes.length > 0 || roles.length > 0;
-        const careerPageHtml = hasCareerPageContent ? `
-            <section class="brochure-section brochure-page-start">
-                <div class="brochure-section-head">
-                    <div class="brochure-section-eyebrow">Section 05 &bull; Outcomes &amp; Pathways</div>
-                    <h2 class="brochure-section-title">Career Opportunities</h2>
-                    <p class="brochure-section-subtitle">Practical competencies earned upon completion and relevant job roles aligned to these skills.</p>
-                </div>
-
-                ${outcomes.length > 0 ? `
-                    <div class="brochure-block">
-                        <h3 class="brochure-block-title">Skills &amp; Learning Outcomes</h3>
-                        <ol class="brochure-numbered-list">
-                            ${outcomes.map((out, idx) => `
-                                <li class="brochure-numbered-row">
-                                    <span class="brochure-num-pill">${idx + 1}</span>
-                                    <span class="brochure-row-text">${escapeHtml(out)}</span>
-                                </li>
-                            `).join('')}
-                        </ol>
-                    </div>
-                ` : ''}
-
-                ${roles.length > 0 ? `
-                    <div class="brochure-block">
-                        <h3 class="brochure-block-title">Relevant Job Roles &amp; Professional Pathways</h3>
-                        <div class="brochure-roles-grid">
-                            ${roles.map(role => `<div class="brochure-role-pill">${escapeHtml(role)}</div>`).join('')}
-                        </div>
-                        <p class="brochure-disclaimer">Note: Professional readiness grows with consistent hands-on practice, project quality, and subject accuracy. Sankalp Computer Academy provides structured skill education without making unrealistic job placement or salary guarantees.</p>
-                    </div>
-                ` : ''}
-
-                <div class="brochure-block">
-                    <h3 class="brochure-block-title">Course Completion &amp; Certification Information</h3>
-                    <div class="brochure-assessment-box">
-                        <p>${escapeHtml(certificateDisplay)}. Students complete scheduled module evaluations and practical assignments at the academy lab.</p>
-                        <p>Course Fee Status: ${escapeHtml(feeDisplay)} &bull; Course Duration: ${escapeHtml(durationDisplay)}</p>
-                    </div>
-                </div>
-            </section>
-        ` : '';
-
-        // Final Page — Admission Process + About Sankalp Computer Academy (matches admission.html & contact.html policies)
-        const admissionSteps = [
-            {
-                step: 'Step 01',
-                title: 'Choose Your Course',
-                desc: `Review the syllabus, duration (${durationDisplay}), and career goals for ${course.shortTitle || course.title} or consult faculty.`
-            },
-            {
-                step: 'Step 02',
-                title: 'Contact the Academy',
-                desc: `Message us on WhatsApp (${ACADEMY_PROFILE.phoneDisplay}) or call ${ACADEMY_PROFILE.phoneDisplay} / ${ACADEMY_PROFILE.additionalPhoneDisplay}. Academy Hours — Monday – Saturday: 7:00 AM – 5:00 PM; Sunday: Closed.`
-            },
-            {
-                step: 'Step 03',
-                title: 'Complete Admission Registration',
-                desc: 'Fill in personal, academic qualification, and batch preference details via Online Admission Form or center desk.'
-            },
-            {
-                step: 'Step 04',
-                title: 'Submit Required Documents',
-                desc: 'Provide Passport Size Photograph, Aadhaar Card copy, and qualification details as listed on the Academy Admission Form.'
-            },
-            {
-                step: 'Step 05',
-                title: 'Pay Applicable Course Fees',
-                desc: `Complete applicable fee formalities (${feeDisplay}) and clarify batch schedule and installment rules at the academy office.`
-            },
-            {
-                step: 'Step 06',
-                title: 'Start Your Learning Journey',
-                desc: 'Receive your batch schedule and begin guided classroom + practical computer lab training from day one.'
+            if (mod.summary) {
+                setPdfFont(doc, 'Inter', 'normal', 8.3, COLORS.slate);
+                const sumLines = doc.splitTextToSize(mod.summary, CONTENT_W - 8);
+                const sumStep = lineHeightMm(8.3, 1.35);
+                const sumH = sumLines.length * sumStep + 3.6;
+                doc.setFillColor(...COLORS.primarySoft);
+                doc.setDrawColor(...COLORS.border);
+                doc.rect(MARGIN_X, y, CONTENT_W, sumH, 'FD');
+                drawLinesExact(doc, sumLines, MARGIN_X + 4, y + 4.3, sumStep);
+                y += sumH;
             }
+
+            topics.forEach((topic, tIdx) => {
+                setPdfFont(doc, 'Inter', 'normal', 8.7, COLORS.navy);
+                const tStep = lineHeightMm(8.7, 1.4);
+                const tLines = doc.splitTextToSize(String(topic), CONTENT_W - 15);
+                const tRowH = Math.max(6.4, tLines.length * tStep + 2.6);
+
+                if (ensureSpace(tRowH)) {
+                    drawModBanner(true);
+                }
+
+                doc.setFillColor(...(tIdx % 2 === 1 ? COLORS.lightBg : COLORS.surface));
+                doc.setDrawColor(...COLORS.border);
+                doc.setLineWidth(0.2);
+                doc.rect(MARGIN_X, y, CONTENT_W, tRowH, 'FD');
+
+                setPdfFont(doc, 'Poppins', 'bold', 7.6, COLORS.primary);
+                doc.text(String(tIdx + 1).padStart(2, '0'), MARGIN_X + 4.5, y + 4.3);
+
+                setPdfFont(doc, 'Inter', 'normal', 8.7, COLORS.navy);
+                drawLinesExact(doc, tLines, MARGIN_X + 12, y + 4.3, tStep);
+                y += tRowH;
+            });
+
+            y += 5;
+        });
+
+        // =====================================================================
+        // SECTION 04 — PRACTICAL TRAINING & PROJECTS
+        // =====================================================================
+        const hasTrainingPage = trainingCards.length > 0 || exercises.length > 0 || projects.length > 0 || Boolean(enrichData.assessment);
+        if (hasTrainingPage) {
+            startInternalPage();
+            drawSectionHeader(
+                'Section 04 • Applied Lab Work',
+                'Practical Training & Projects',
+                'Hands-on computer lab methodology, assignments, projects, and practical assessment structure.'
+            );
+
+            if (trainingCards.length > 0) {
+                drawSubHeading('Practical Training Methodology & Lab Setup');
+                const colW = (CONTENT_W - 4) / 2;
+                let maxH = 0;
+                const cardMeta = trainingCards.map(tc => {
+                    setPdfFont(doc, 'Inter', 'normal', 8.5, COLORS.slate);
+                    const lines = doc.splitTextToSize(tc.description || '', colW - 8);
+                    const h = lines.length * lineHeightMm(8.5, 1.4) + 12;
+                    if (h > maxH) maxH = h;
+                    return { tc, lines };
+                });
+                ensureSpace(maxH + 3);
+                cardMeta.forEach((cm, idx) => {
+                    const cx = MARGIN_X + idx * (colW + 4);
+                    doc.setFillColor(...COLORS.lightBg);
+                    doc.setDrawColor(...COLORS.border);
+                    doc.roundedRect(cx, y, colW, maxH, 1.5, 1.5, 'FD');
+                    setPdfFont(doc, 'Poppins', 'bold', 7.5, COLORS.primary);
+                    doc.text(String(cm.tc.title || '').toUpperCase(), cx + 4, y + 5.5);
+                    setPdfFont(doc, 'Inter', 'normal', 8.5, COLORS.slate);
+                    drawLinesExact(doc, cm.lines, cx + 4, y + 10.5, lineHeightMm(8.5, 1.4));
+                });
+                y += maxH + 6;
+            }
+
+            if (exercises.length > 0) {
+                drawSubHeading('Practical Lab Exercises');
+                drawNumberedList(exercises, COLORS.primary);
+            }
+
+            if (projects.length > 0) {
+                drawSubHeading('Assignments & Real-World Projects');
+                for (let idx = 0; idx < projects.length; idx++) {
+                    setPdfFont(doc, 'Inter', 'normal', 8.7, COLORS.slate);
+                    const pLines = doc.splitTextToSize(String(projects[idx]), CONTENT_W - 8);
+                    const pStep = lineHeightMm(8.7, 1.42);
+                    const pH = pLines.length * pStep + 10.5;
+                    ensureSpace(pH + 2);
+                    doc.setFillColor(...COLORS.lightBg);
+                    doc.setDrawColor(...COLORS.border);
+                    doc.roundedRect(MARGIN_X, y, CONTENT_W, pH, 1.5, 1.5, 'FD');
+                    setPdfFont(doc, 'Poppins', 'bold', 7.4, COLORS.primary);
+                    doc.text(`ASSIGNMENT / PROJECT ${String(idx + 1).padStart(2, '0')}`, MARGIN_X + 4, y + 5);
+                    setPdfFont(doc, 'Inter', 'normal', 8.7, COLORS.slate);
+                    drawLinesExact(doc, pLines, MARGIN_X + 4, y + 9.5, pStep);
+                    y += pH + 2.5;
+                }
+                y += 3;
+            }
+
+            if (enrichData.assessment) {
+                drawSubHeading('Assessment & Evaluation');
+                const assessBody = `${enrichData.assessment}\n${certificateDisplay}${cfg.defaultCertificateNote ? ` — ${cfg.defaultCertificateNote}` : ''}`;
+                setPdfFont(doc, 'Inter', 'normal', 8.8, COLORS.navy);
+                const aLines = doc.splitTextToSize(assessBody, CONTENT_W - 10);
+                const aStep = lineHeightMm(8.8, 1.45);
+                const aH = aLines.length * aStep + 7;
+                ensureSpace(aH + 2);
+                doc.setFillColor(...COLORS.secondarySoft);
+                doc.setDrawColor(...COLORS.secondaryBorder);
+                doc.roundedRect(MARGIN_X, y, CONTENT_W, aH, 1.6, 1.6, 'FD');
+                drawLinesExact(doc, aLines, MARGIN_X + 5, y + 6, aStep);
+                y += aH + 4;
+            }
+        }
+
+        // =====================================================================
+        // SECTION 05 — CAREER OPPORTUNITIES
+        // =====================================================================
+        if (outcomes.length > 0 || roles.length > 0) {
+            startInternalPage();
+            drawSectionHeader(
+                'Section 05 • Outcomes & Pathways',
+                'Career Opportunities',
+                'Practical competencies earned upon completion and relevant job roles aligned to these skills.'
+            );
+
+            if (outcomes.length > 0) {
+                drawSubHeading('Skills & Learning Outcomes');
+                drawNumberedList(outcomes, COLORS.primary);
+            }
+
+            if (roles.length > 0) {
+                drawSubHeading('Relevant Job Roles & Professional Pathways');
+                const colW = (CONTENT_W - 4) / 2;
+                for (let idx = 0; idx < roles.length; idx += 2) {
+                    const leftRole = roles[idx];
+                    const rightRole = roles[idx + 1];
+                    setPdfFont(doc, 'Poppins', 'bold', 8.6, COLORS.navy);
+                    const lLines = doc.splitTextToSize(leftRole, colW - 10);
+                    const rLines = rightRole ? doc.splitTextToSize(rightRole, colW - 10) : [];
+                    const pillH = Math.max(lLines.length, rLines.length) * lineHeightMm(8.6, 1.35) + 4.5;
+                    ensureSpace(pillH + 2);
+
+                    doc.setFillColor(...COLORS.surface);
+                    doc.setDrawColor(...COLORS.border);
+                    doc.roundedRect(MARGIN_X, y, colW, pillH, 1.3, 1.3, 'FD');
+                    doc.setFillColor(...COLORS.secondary);
+                    doc.circle(MARGIN_X + 4.2, y + 4.4, 1, 'F');
+                    setPdfFont(doc, 'Poppins', 'bold', 8.6, COLORS.navy);
+                    drawLinesExact(doc, lLines, MARGIN_X + 7.2, y + 5.2, lineHeightMm(8.6, 1.35));
+
+                    if (rightRole) {
+                        const rx = MARGIN_X + colW + 4;
+                        doc.setFillColor(...COLORS.surface);
+                        doc.setDrawColor(...COLORS.border);
+                        doc.roundedRect(rx, y, colW, pillH, 1.3, 1.3, 'FD');
+                        doc.setFillColor(...COLORS.secondary);
+                        doc.circle(rx + 4.2, y + 4.4, 1, 'F');
+                        setPdfFont(doc, 'Poppins', 'bold', 8.6, COLORS.navy);
+                        drawLinesExact(doc, rLines, rx + 7.2, y + 5.2, lineHeightMm(8.6, 1.35));
+                    }
+                    y += pillH + 2;
+                }
+
+                const noteText = 'Note: Professional readiness grows with consistent hands-on practice, project quality, and subject accuracy. Sankalp Computer Academy provides structured skill education without making unrealistic job placement or salary guarantees.';
+                setPdfFont(doc, 'Inter', 'normal', 8, COLORS.muted);
+                const noteLines = doc.splitTextToSize(noteText, CONTENT_W);
+                const noteStep = lineHeightMm(8, 1.42);
+                ensureSpace(noteLines.length * noteStep + 5);
+                y += 2;
+                drawLinesExact(doc, noteLines, MARGIN_X, y, noteStep);
+                y += noteLines.length * noteStep + 5;
+            }
+
+            drawSubHeading('Course Completion & Certification Information');
+            const compText = `${certificateDisplay}. Students complete scheduled module evaluations and practical assignments at the academy lab.\nCourse Fee: ${feeDisplay}  •  Course Duration: ${durationDisplay}`;
+            setPdfFont(doc, 'Inter', 'normal', 8.8, COLORS.navy);
+            const compLines = doc.splitTextToSize(compText, CONTENT_W - 10);
+            const compStep = lineHeightMm(8.8, 1.45);
+            const compH = compLines.length * compStep + 7;
+            ensureSpace(compH + 2);
+            doc.setFillColor(...COLORS.secondarySoft);
+            doc.setDrawColor(...COLORS.secondaryBorder);
+            doc.roundedRect(MARGIN_X, y, CONTENT_W, compH, 1.6, 1.6, 'FD');
+            drawLinesExact(doc, compLines, MARGIN_X + 5, y + 6, compStep);
+        }
+
+        // =====================================================================
+        // FINAL PAGE — ADMISSION PROCESS & CONTACT DETAILS
+        // =====================================================================
+        startInternalPage();
+        drawSectionHeader(
+            'Section 06 • Enrolment & Institute Info',
+            'Start Your Learning Journey with Sankalp Academy',
+            'Official step-by-step admission procedure, required documents checklist, and verified institute contact details.'
+        );
+
+        drawSubHeading('Admission Process');
+        const admissionSteps = [
+            { step: 'STEP 01', title: 'Choose Your Course', desc: `Review the syllabus, duration (${durationDisplay}), and goals for ${course.shortTitle || course.title} or consult faculty.` },
+            { step: 'STEP 02', title: 'Contact the Academy', desc: `Message us on WhatsApp (${ACADEMY_PROFILE.phoneDisplay}) or call ${ACADEMY_PROFILE.phoneDisplay} / ${ACADEMY_PROFILE.additionalPhoneDisplay}.` },
+            { step: 'STEP 03', title: 'Admission Registration', desc: 'Complete personal, academic qualification, and batch preference details via Online Admission Form or center desk.' },
+            { step: 'STEP 04', title: 'Submit Documents', desc: 'Provide Passport Size Photograph, Aadhaar Card copy, and qualification details as listed on the Admission Form.' },
+            { step: 'STEP 05', title: 'Applicable Fee Formalities', desc: `Complete fee formalities (${feeDisplay}) and clarify batch schedule and installment rules at the office.` },
+            { step: 'STEP 06', title: 'Start Learning Journey', desc: 'Receive your batch schedule and begin guided classroom and practical computer lab training.' }
         ];
 
-        const qrSvg = buildQrCodeSvg(ACADEMY_PROFILE.website);
+        const stepColW = (CONTENT_W - 6) / 3;
+        for (let r = 0; r < admissionSteps.length; r += 3) {
+            const rowItems = admissionSteps.slice(r, r + 3);
+            let maxStepH = 0;
+            const prepared = rowItems.map(item => {
+                setPdfFont(doc, 'Inter', 'normal', 7.8, COLORS.slate);
+                const dLines = doc.splitTextToSize(item.desc, stepColW - 7);
+                const h = 15 + dLines.length * lineHeightMm(7.8, 1.34) + 3.5;
+                if (h > maxStepH) maxStepH = h;
+                return { item, dLines };
+            });
+            ensureSpace(maxStepH + 3);
+            prepared.forEach((p, idx) => {
+                const sx = MARGIN_X + idx * (stepColW + 3);
+                doc.setFillColor(...COLORS.surface);
+                doc.setDrawColor(...COLORS.border);
+                doc.roundedRect(sx, y, stepColW, maxStepH, 1.5, 1.5, 'FD');
 
-        return `
-            <div class="brochure-watermark" aria-hidden="true">
-                <img src="${ACADEMY_PROFILE.logoPath}" alt="">
-            </div>
+                doc.setFillColor(...COLORS.primarySoft);
+                doc.roundedRect(sx + 3, y + 3, 14, 4.4, 0.9, 0.9, 'F');
+                setPdfFont(doc, 'Poppins', 'bold', 6.8, COLORS.primary);
+                doc.text(p.item.step, sx + 10, y + 6.1, { align: 'center' });
 
-            <!-- PAGE 1: COVER PAGE -->
-            <section class="brochure-cover-page">
-                <div>
-                    <div class="brochure-cover-toprule" aria-hidden="true">
-                        <div class="brochure-cover-toprule-indigo"></div>
-                        <div class="brochure-cover-toprule-emerald"></div>
-                    </div>
+                setPdfFont(doc, 'Poppins', 'bold', 8.5, COLORS.navy);
+                doc.text(p.item.title, sx + 3, y + 11.8);
 
-                    <div class="brochure-cover-brandrow">
-                        <img src="${ACADEMY_PROFILE.logoPath}" alt="${escapeHtml(ACADEMY_PROFILE.name)} Logo" class="brochure-cover-logo">
-                        <div class="brochure-cover-brandmeta">
-                            <div class="brochure-cover-edition">Official Course Prospectus</div>
-                            <div class="brochure-cover-loc">${escapeHtml(ACADEMY_PROFILE.location)}</div>
-                        </div>
-                    </div>
+                setPdfFont(doc, 'Inter', 'normal', 7.8, COLORS.slate);
+                drawLinesExact(doc, p.dLines, sx + 3, y + 16, lineHeightMm(7.8, 1.34));
+            });
+            y += maxStepH + 3;
+        }
 
-                    <div class="brochure-cover-hero">
-                        <span class="brochure-cover-catpill">${escapeHtml(course.category)}</span>
-                        <h1 class="brochure-cover-shorttitle">${escapeHtml(course.shortTitle || course.title)}</h1>
-                        <p class="brochure-cover-fulltitle">${escapeHtml(course.title)}</p>
-                        <p class="brochure-cover-intro">${escapeHtml(course.overview || enrichData.introduction)}</p>
-                    </div>
+        // Documents Checklist Callout
+        const docChecklist = 'Verified Documents Checklist (Online & Offline Admission): Student Passport Size Photograph, Aadhaar Card copy, and Academic Qualification details.';
+        setPdfFont(doc, 'Inter', 'normal', 8.4, COLORS.navy);
+        const chkLines = doc.splitTextToSize(docChecklist, CONTENT_W - 10);
+        const chkH = chkLines.length * lineHeightMm(8.4, 1.4) + 5.5;
+        ensureSpace(chkH + 6);
+        doc.setFillColor(...COLORS.primarySoft);
+        doc.roundedRect(MARGIN_X, y + 1, CONTENT_W, chkH, 1.5, 1.5, 'F');
+        doc.setFillColor(...COLORS.primary);
+        doc.rect(MARGIN_X, y + 1, 1.3, chkH, 'F');
+        drawLinesExact(doc, chkLines, MARGIN_X + 4.5, y + 6, lineHeightMm(8.4, 1.4));
+        y += chkH + 7;
 
-                    ${coverVisualHtml}
+        // Academy Card with Dark Navy Header, Contact Table, Vector QR Code
+        const contactRows = [
+            ['Address', ACADEMY_PROFILE.location, ACADEMY_PROFILE.mapsUrl],
+            ['Academy Hours', ACADEMY_PROFILE.timings, null],
+            ['Phone', `${ACADEMY_PROFILE.phoneDisplay}  •  ${ACADEMY_PROFILE.additionalPhoneDisplay}`, `tel:${ACADEMY_PROFILE.phoneRaw}`],
+            ['WhatsApp', `${ACADEMY_PROFILE.phoneDisplay} (WhatsApp Enquiry)`, whatsappUrl],
+            ['Email', ACADEMY_PROFILE.email, `mailto:${ACADEMY_PROFILE.email}`],
+            ['Website', ACADEMY_PROFILE.website, ACADEMY_PROFILE.website],
+            ['Instagram', ACADEMY_PROFILE.instagramHandle, ACADEMY_PROFILE.instagramUrl]
+        ];
 
-                    <div class="brochure-cover-specs">
-                        <div class="brochure-cover-spec-card">
-                            <span class="brochure-spec-k">Course Duration</span>
-                            <span class="brochure-spec-v">${escapeHtml(durationDisplay)}</span>
-                        </div>
-                        <div class="brochure-cover-spec-card brochure-cover-spec-card--fee">
-                            <span class="brochure-spec-k">Course Fee</span>
-                            <span class="brochure-spec-v">${escapeHtml(feeDisplay)}</span>
-                        </div>
-                        <div class="brochure-cover-spec-card">
-                            <span class="brochure-spec-k">Course Mode</span>
-                            <span class="brochure-spec-v">${escapeHtml(modeDisplay)}</span>
-                        </div>
-                        <div class="brochure-cover-spec-card">
-                            <span class="brochure-spec-k">Eligibility</span>
-                            <span class="brochure-spec-v">${escapeHtml(eligibilityDisplay)}</span>
-                        </div>
-                        <div class="brochure-cover-spec-card brochure-cover-spec-card--span2">
-                            <span class="brochure-spec-k">Certificate Availability</span>
-                            <span class="brochure-spec-v">${escapeHtml(certificateDisplay)}</span>
-                        </div>
-                    </div>
-                </div>
+        const infoTableW = qrMatrix ? CONTENT_W - 44 : CONTENT_W - 8;
+        let tableH = 0;
+        const measuredRows = contactRows.map(([k, v, url]) => {
+            setPdfFont(doc, 'Inter', 'normal', 8.2, COLORS.navy);
+            const vLines = doc.splitTextToSize(v, infoTableW - 32);
+            const rh = Math.max(5.8, vLines.length * lineHeightMm(8.2, 1.32) + 2.4);
+            tableH += rh;
+            return { k, vLines, rh, url };
+        });
 
-                <div class="brochure-cover-footer">
-                    <div>
-                        <div class="brochure-cover-footer-title">${escapeHtml(ACADEMY_PROFILE.name)}</div>
-                        <div class="brochure-cover-footer-sub">Monday &ndash; Saturday: 7:00 AM &ndash; 5:00 PM &bull; Sunday: Closed</div>
-                    </div>
-                    <div class="brochure-cover-footer-right">
-                        <strong>${escapeHtml(ACADEMY_PROFILE.websiteShort)}</strong><br>
-                        <span class="brochure-cover-footer-phone"><a href="tel:${ACADEMY_PROFILE.phoneRaw}">${escapeHtml(ACADEMY_PROFILE.phoneDisplay)}</a> &bull; <a href="tel:${ACADEMY_PROFILE.additionalPhoneRaw}">${escapeHtml(ACADEMY_PROFILE.additionalPhoneDisplay)}</a></span>
-                    </div>
-                </div>
-            </section>
+        const aboutIntroText = 'Sankalp Computer Academy empowers students in Hyderganj and Ayodhya with structured digital education and practical computer skills training.';
+        setPdfFont(doc, 'Inter', 'normal', 8.4, COLORS.slate);
+        const aboutIntroLines = doc.splitTextToSize(aboutIntroText, infoTableW - 4);
+        const aboutIntroH = aboutIntroLines.length * lineHeightMm(8.4, 1.38) + 4;
+        const cardHeadH = 16;
+        const cardBodyH = Math.max(tableH + aboutIntroH + 10, qrMatrix ? 42 : 20);
+        const totalAcademyH = cardHeadH + cardBodyH;
 
-            <!-- PAGES 2 TO FINAL PAGE WITH REPEATING BRANDED HEADER -->
-            <table class="brochure-internal-frame" role="presentation">
-                <thead class="brochure-running-head">
-                    <tr>
-                        <th>
-                            <div class="brochure-header-bar">
-                                <div class="brochure-header-brand">
-                                    <img src="${ACADEMY_PROFILE.logoPath}" alt="${escapeHtml(ACADEMY_PROFILE.name)}" class="brochure-header-logo">
-                                    <span class="brochure-header-inst">SANKALP COMPUTER ACADEMY</span>
-                                </div>
-                                <div class="brochure-header-course">${escapeHtml(course.title)}</div>
-                            </div>
-                            <div class="brochure-header-divider"></div>
-                        </th>
-                    </tr>
-                </thead>
-                <tbody class="brochure-running-body">
-                    <tr>
-                        <td>
-                            <!-- PAGE 2: ABOUT THE COURSE -->
-                            <section class="brochure-section">
-                                <div class="brochure-section-head">
-                                    <div class="brochure-section-eyebrow">Section 01 &bull; Program Profile</div>
-                                    <h2 class="brochure-section-title">About the Course</h2>
-                                    <p class="brochure-section-subtitle">Complete overview, eligibility details, key program specifications, and educational objectives.</p>
-                                </div>
+        ensureSpace(totalAcademyH + 22);
 
-                                <div class="brochure-block">
-                                    <h3 class="brochure-block-title">Course Introduction</h3>
-                                    <p class="brochure-copy">${escapeHtml(enrichData.introduction || course.overview)}</p>
-                                </div>
+        // Dark card top
+        doc.setFillColor(...COLORS.surface);
+        doc.setDrawColor(...COLORS.border);
+        doc.roundedRect(MARGIN_X, y, CONTENT_W, totalAcademyH, 2.2, 2.2, 'FD');
 
-                                ${course.overview && enrichData.introduction && course.overview !== enrichData.introduction ? `
-                                    <div class="brochure-block">
-                                        <h3 class="brochure-block-title">About This Course &amp; Curriculum Focus</h3>
-                                        <p class="brochure-copy">${escapeHtml(course.overview)}</p>
-                                    </div>
-                                ` : ''}
+        doc.setFillColor(...COLORS.navy);
+        doc.roundedRect(MARGIN_X, y, CONTENT_W, cardHeadH, 2.2, 2.2, 'F');
+        doc.rect(MARGIN_X, y + cardHeadH - 3, CONTENT_W, 3, 'F');
 
-                                <table class="brochure-meta-table">
-                                    <tbody>
-                                        ${metaRowsHtml.join('')}
-                                    </tbody>
-                                </table>
+        setPdfFont(doc, 'Poppins', 'bold', 11.2, COLORS.surface);
+        doc.text('About Sankalp Computer Academy', MARGIN_X + 5, y + 7.2);
+        setPdfFont(doc, 'Inter', 'normal', 7.8, COLORS.navySubtle);
+        doc.text(ACADEMY_PROFILE.location, MARGIN_X + 5, y + 12.2);
 
-                                <div class="brochure-block">
-                                    <h3 class="brochure-block-title">Who Can Join? &mdash; Eligibility &amp; Prerequisites</h3>
-                                    <p class="brochure-copy">Designed for students, beginners, and learners looking to build structured practical competence in ${escapeHtml(course.title)} (${escapeHtml(course.category)}). Academic Eligibility: ${escapeHtml(eligibilityDisplay)}.</p>
-                                    ${enrichData.prerequisites ? `
-                                        <div class="brochure-callout">
-                                            <strong>Recommended Prerequisites:</strong> ${escapeHtml(enrichData.prerequisites)}
-                                        </div>
-                                    ` : ''}
-                                </div>
+        if (logoAsset) {
+            const lh = 9;
+            const lw = lh * logoAsset.ratio;
+            doc.setFillColor(...COLORS.surface);
+            doc.roundedRect(PAGE_W - MARGIN_X - lw - 7, y + 2.6, lw + 4, lh + 2, 1.4, 1.4, 'F');
+            doc.addImage(logoAsset.dataUrl, logoAsset.format, PAGE_W - MARGIN_X - lw - 5, y + 3.6, lw, lh, 'sankalp-logo', 'FAST');
+        }
 
-                                ${objectives.length > 0 ? `
-                                    <div class="brochure-block">
-                                        <h3 class="brochure-block-title">Course Objectives</h3>
-                                        <ol class="brochure-numbered-list">
-                                            ${objectives.map((obj, idx) => `
-                                                <li class="brochure-numbered-row">
-                                                    <span class="brochure-num-pill">${idx + 1}</span>
-                                                    <span class="brochure-row-text">${escapeHtml(obj)}</span>
-                                                </li>
-                                            `).join('')}
-                                        </ol>
-                                    </div>
-                                ` : ''}
+        let cy = y + cardHeadH + 6;
+        setPdfFont(doc, 'Inter', 'normal', 8.4, COLORS.slate);
+        drawLinesExact(doc, aboutIntroLines, MARGIN_X + 5, cy, lineHeightMm(8.4, 1.38));
+        cy += aboutIntroH + 2;
 
-                                ${whatYouLearn.length > 0 && skillGroups.length === 0 ? `
-                                    <div class="brochure-block">
-                                        <h3 class="brochure-block-title">Key Topics Overview</h3>
-                                        <ol class="brochure-numbered-list">
-                                            ${whatYouLearn.map((item, idx) => `
-                                                <li class="brochure-numbered-row">
-                                                    <span class="brochure-num-pill">${idx + 1}</span>
-                                                    <span class="brochure-row-text">${escapeHtml(item)}</span>
-                                                </li>
-                                            `).join('')}
-                                        </ol>
-                                    </div>
-                                ` : ''}
-                            </section>
+        measuredRows.forEach((mr) => {
+            doc.setDrawColor(...COLORS.border);
+            doc.setLineWidth(0.2);
+            setPdfFont(doc, 'Poppins', 'bold', 7.9, COLORS.primary);
+            doc.text(mr.k, MARGIN_X + 5, cy + 3.8);
 
-                            ${skillsPageHtml}
+            setPdfFont(doc, 'Inter', 'bold', 8.1, COLORS.navy);
+            drawLinesExact(doc, mr.vLines, MARGIN_X + 34, cy + 3.8, lineHeightMm(8.1, 1.32));
+            if (mr.url) {
+                doc.link(MARGIN_X + 34, cy, infoTableW - 34, mr.rh, { url: mr.url });
+            }
+            doc.line(MARGIN_X + 5, cy + mr.rh, MARGIN_X + infoTableW + 2, cy + mr.rh);
+            cy += mr.rh;
+        });
 
-                            <!-- PAGE 4 ONWARDS: COMPLETE COURSE SYLLABUS -->
-                            <section class="brochure-section brochure-page-start">
-                                <div class="brochure-section-head">
-                                    <div class="brochure-section-eyebrow">Section 03 &bull; Academic Curriculum</div>
-                                    <h2 class="brochure-section-title">Complete Course Syllabus</h2>
-                                    <p class="brochure-section-subtitle">Official module-wise syllabus preserving all ${modules.length} curriculum modules and all ${totalTopics} instructional topics in sequence.</p>
-                                </div>
+        // Vector QR Code Box on Right
+        if (qrMatrix) {
+            const qrBoxW = 30;
+            const qrBoxX = PAGE_W - MARGIN_X - qrBoxW - 5;
+            const qrBoxY = y + cardHeadH + 6;
+            doc.setFillColor(...COLORS.lightBg);
+            doc.setDrawColor(...COLORS.border);
+            doc.roundedRect(qrBoxX, qrBoxY, qrBoxW, qrBoxW + 8, 1.8, 1.8, 'FD');
 
-                                <div class="brochure-syllabus-meta">
-                                    <span><strong>Program:</strong> ${escapeHtml(course.title)}</span>
-                                    <span><strong>Scope:</strong> ${modules.length} Modules &bull; ${totalTopics} Topics</span>
-                                </div>
+            const qrSizeMm = 24;
+            const modMm = qrSizeMm / qrMatrix.length;
+            const qrX0 = qrBoxX + (qrBoxW - qrSizeMm) / 2;
+            const qrY0 = qrBoxY + 3;
+            doc.setFillColor(...COLORS.surface);
+            doc.rect(qrX0 - 1, qrY0 - 1, qrSizeMm + 2, qrSizeMm + 2, 'F');
 
-                                ${syllabusModulesHtml}
-                            </section>
+            doc.setFillColor(...COLORS.navy);
+            for (let rr = 0; rr < qrMatrix.length; rr++) {
+                for (let cc = 0; cc < qrMatrix.length; cc++) {
+                    if (qrMatrix[rr][cc]) {
+                        doc.rect(qrX0 + cc * modMm, qrY0 + rr * modMm, modMm + 0.03, modMm + 0.03, 'F');
+                    }
+                }
+            }
 
-                            ${practicalPageHtml}
-                            ${careerPageHtml}
+            setPdfFont(doc, 'Poppins', 'bold', 6.4, COLORS.primary);
+            doc.text('Scan to Visit Official Website', qrBoxX + qrBoxW / 2, qrBoxY + qrBoxW + 4.8, { align: 'center' });
+        }
 
-                            <!-- FINAL PAGE: ADMISSION PROCESS & ABOUT SANKALP COMPUTER ACADEMY -->
-                            <section class="brochure-section brochure-page-start">
-                                <div class="brochure-section-head">
-                                    <div class="brochure-section-eyebrow">Section 06 &bull; Enrolment &amp; Institute Info</div>
-                                    <h2 class="brochure-section-title">Start Your Learning Journey with Sankalp Academy</h2>
-                                    <p class="brochure-section-subtitle">Official step-by-step admission procedure, required documents checklist, and verified institute contact details.</p>
-                                </div>
+        y += totalAcademyH + 6;
 
-                                <div class="brochure-block">
-                                    <h3 class="brochure-block-title">Admission Process</h3>
-                                    <div class="brochure-steps-grid">
-                                        ${admissionSteps.map(s => `
-                                            <div class="brochure-step-card">
-                                                <span class="brochure-step-num">${escapeHtml(s.step)}</span>
-                                                <h4 class="brochure-step-title">${escapeHtml(s.title)}</h4>
-                                                <p class="brochure-step-desc">${escapeHtml(s.desc)}</p>
-                                            </div>
-                                        `).join('')}
-                                    </div>
-                                    <div class="brochure-callout">
-                                        <strong>Verified Documents Checklist (Online &amp; Offline Admission):</strong> Student Passport Size Photograph, Aadhaar Card copy, and Academic Qualification details.
-                                    </div>
-                                </div>
+        // Closing Banner
+        ensureSpace(17);
+        doc.setFillColor(...COLORS.secondarySoft);
+        doc.setDrawColor(...COLORS.primaryBorder);
+        doc.roundedRect(MARGIN_X, y, CONTENT_W, 15, 2, 2, 'FD');
+        setPdfFont(doc, 'Poppins', 'bold', 9.6, COLORS.navy);
+        doc.text('BUILD YOUR SKILLS. SHAPE YOUR FUTURE.', PAGE_W / 2, y + 6.5, { align: 'center' });
+        setPdfFont(doc, 'Inter', 'bold', 8, COLORS.primary);
+        doc.text('Your Journey Towards Digital Excellence Starts Here.', PAGE_W / 2, y + 11.4, { align: 'center' });
 
-                                <div class="brochure-academy-card">
-                                    <div class="brochure-academy-card-top">
-                                        <div class="brochure-academy-top-left">
-                                            <h3>About Sankalp Computer Academy</h3>
-                                            <p>Dhobina Chauraha, Fulauna Road, Hyderganj, Ayodhya, Uttar Pradesh, India.</p>
-                                        </div>
-                                        <div class="brochure-academy-logo-badge">
-                                            <img src="${ACADEMY_PROFILE.logoPath}" alt="${escapeHtml(ACADEMY_PROFILE.name)}">
-                                        </div>
-                                    </div>
+        // =====================================================================
+        // FINAL PASS — INTERNAL PAGE RUNNING HEADER & PAGE X OF Y FOOTER
+        // =====================================================================
+        const totalPages = doc.getNumberOfPages();
+        for (let p = 2; p <= totalPages; p++) {
+            doc.setPage(p);
 
-                                    <div class="brochure-academy-body">
-                                        <div class="brochure-academy-info">
-                                            <p class="brochure-copy">Sankalp Computer Academy empowers students in Hyderganj and Ayodhya with structured digital education and job-oriented practical skills under a dedicated one-student-one-system computer lab approach.</p>
-                                            <table class="brochure-contact-list">
-                                                <tbody>
-                                                    <tr>
-                                                        <td>Address</td>
-                                                        <td><a href="${ACADEMY_PROFILE.mapsUrl}">${escapeHtml(ACADEMY_PROFILE.location)}</a></td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td>Academy Hours</td>
-                                                        <td>Monday &ndash; Saturday: 7:00 AM &ndash; 5:00 PM &bull; Sunday: Closed</td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td>Phone</td>
-                                                        <td class="brochure-contact-phones"><a href="tel:${ACADEMY_PROFILE.phoneRaw}">${escapeHtml(ACADEMY_PROFILE.phoneDisplay)}</a> &nbsp;&bull;&nbsp; <a href="tel:${ACADEMY_PROFILE.additionalPhoneRaw}">${escapeHtml(ACADEMY_PROFILE.additionalPhoneDisplay)}</a></td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td>WhatsApp</td>
-                                                        <td><a href="${escapeHtml(whatsappUrl)}">${escapeHtml(ACADEMY_PROFILE.phoneDisplay)} (WhatsApp Enquiry)</a></td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td>Email</td>
-                                                        <td><a href="mailto:${ACADEMY_PROFILE.email}">${escapeHtml(ACADEMY_PROFILE.email)}</a></td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td>Website</td>
-                                                        <td><a href="${ACADEMY_PROFILE.website}">${escapeHtml(ACADEMY_PROFILE.website)}</a></td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td>Instagram</td>
-                                                        <td><a href="${ACADEMY_PROFILE.instagramUrl}">${escapeHtml(ACADEMY_PROFILE.instagramHandle)}</a></td>
-                                                    </tr>
-                                                </tbody>
-                                            </table>
-                                        </div>
-                                        ${qrSvg ? `
-                                            <div class="brochure-qr-panel">
-                                                ${qrSvg}
-                                                <div class="brochure-qr-caption">Scan to Visit<br>Official Website</div>
-                                            </div>
-                                        ` : ''}
-                                    </div>
-                                </div>
+            // Top thin brand rule + running header
+            doc.setFillColor(...COLORS.primary);
+            doc.rect(MARGIN_X, 9.5, CONTENT_W, 0.45, 'F');
 
-                                <div class="brochure-closing-banner">
-                                    <p class="brochure-closing-main">BUILD YOUR SKILLS. SHAPE YOUR FUTURE.</p>
-                                    <p class="brochure-closing-sub">Your Journey Towards Digital Excellence Starts Here.</p>
-                                </div>
-                            </section>
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
-        `;
+            if (logoAsset) {
+                const headLogoH = 5.4;
+                const headLogoW = headLogoH * logoAsset.ratio;
+                doc.addImage(logoAsset.dataUrl, logoAsset.format, MARGIN_X, 11.5, headLogoW, headLogoH, 'sankalp-logo', 'FAST');
+                setPdfFont(doc, 'Poppins', 'bold', 7.5, COLORS.navy);
+                doc.text('SANKALP COMPUTER ACADEMY', MARGIN_X + headLogoW + 3, 15.2);
+            } else {
+                setPdfFont(doc, 'Poppins', 'bold', 7.5, COLORS.navy);
+                doc.text('SANKALP COMPUTER ACADEMY', MARGIN_X, 15.2);
+            }
+
+            setPdfFont(doc, 'Poppins', 'bold', 7.8, COLORS.primary);
+            doc.text(course.shortTitle || course.title, PAGE_W - MARGIN_X, 15.2, { align: 'right' });
+
+            doc.setDrawColor(...COLORS.border);
+            doc.setLineWidth(0.25);
+            doc.line(MARGIN_X, 18.8, PAGE_W - MARGIN_X, 18.8);
+
+            // Footer separator + 3-column metadata with exact Page X of Y
+            doc.line(MARGIN_X, 281, PAGE_W - MARGIN_X, 281);
+            setPdfFont(doc, 'Inter', 'normal', 7, COLORS.muted);
+            doc.textWithLink(ACADEMY_PROFILE.websiteShort, MARGIN_X, 285.5, { url: ACADEMY_PROFILE.website });
+            doc.text(`${ACADEMY_PROFILE.phoneRaw}  •  ${ACADEMY_PROFILE.additionalPhoneRaw}  |  © 2027 Sankalp Academy`, PAGE_W / 2, 285.5, { align: 'center' });
+            setPdfFont(doc, 'Poppins', 'bold', 7.2, COLORS.primary);
+            doc.text(`Page ${p} of ${totalPages}`, PAGE_W - MARGIN_X, 285.5, { align: 'right' });
+        }
+
+        return doc.output('blob');
     }
 
     function showToastMessage(text, isError) {
@@ -961,12 +1470,10 @@
         toast.classList.toggle('is-error', Boolean(isError));
         toast.classList.add('is-visible');
         msgEl.textContent = text;
-        if (!isError) {
-            clearTimeout(toast._hideTimer);
-            toast._hideTimer = setTimeout(() => {
-                toast.classList.remove('is-visible');
-            }, 9000);
-        }
+        clearTimeout(toast._hideTimer);
+        toast._hideTimer = setTimeout(() => {
+            toast.classList.remove('is-visible');
+        }, isError ? 9000 : 6000);
     }
 
     function setButtonsBusy(busy) {
@@ -977,111 +1484,76 @@
             const label = btn.querySelector('.brochure-btn-label');
             if (!label) return;
             if (!btn.dataset.originalLabel) {
-                btn.dataset.originalLabel = label.textContent.trim();
+                btn.dataset.originalLabel = label.textContent.trim() || 'Brochure Download';
             }
             label.textContent = busy
-                ? 'Preparing PDF Prospectus...'
+                ? 'Generating PDF...'
                 : btn.dataset.originalLabel;
         });
     }
 
-    function waitForImages(rootEl, timeoutMs) {
-        const fontWait = (document.fonts && document.fonts.ready)
-            ? document.fonts.ready.catch(() => {})
-            : Promise.resolve();
-
-        if (!rootEl) return fontWait;
-        const imgs = Array.from(rootEl.querySelectorAll('img'));
-        const perImage = imgs.map(img => new Promise(resolve => {
-            if (img.complete) {
-                resolve();
-                return;
-            }
-            const done = () => resolve();
-            img.addEventListener('load', done, { once: true });
-            img.addEventListener('error', done, { once: true });
-        }));
-
-        return Promise.race([
-            Promise.all([fontWait, ...perImage]),
-            new Promise(resolve => setTimeout(resolve, timeoutMs || 2200))
-        ]);
+    function triggerBlobDownload(blob, filename) {
+        const objectUrl = URL.createObjectURL(blob);
+        const anchor = document.createElement('a');
+        anchor.href = objectUrl;
+        anchor.download = filename;
+        anchor.rel = 'noopener';
+        anchor.style.display = 'none';
+        document.body.appendChild(anchor);
+        anchor.click();
+        anchor.remove();
+        setTimeout(() => {
+            URL.revokeObjectURL(objectUrl);
+        }, 15000);
     }
 
-    function prepareBrochureDOM(course, modules, enrichData) {
-        const root = document.getElementById('printBrochureRoot');
-        if (!root) return false;
-        const validation = validateBrochureData(course, modules, enrichData);
-        if (!validation.ok) {
-            showToastMessage(`Cannot generate brochure: ${validation.errors.join(' ')}`, true);
-            return false;
-        }
-        root.innerHTML = buildBrochureHtml(course, modules, enrichData);
-        root.dataset.courseId = course.id;
-        return true;
-    }
-
-    function downloadCourseBrochure(course, modules, enrichData) {
-        const root = document.getElementById('printBrochureRoot');
-        if (!root) {
-            showToastMessage('Print brochure container is missing on this page.', true);
-            return;
+    async function downloadCourseBrochure(course, modules, enrichData) {
+        if (activeDownloadPromise) {
+            return activeDownloadPromise;
         }
 
         const validation = validateBrochureData(course, modules, enrichData);
         if (!validation.ok) {
-            showToastMessage(`Unable to generate PDF: ${validation.errors.join(' ')}`, true);
-            return;
+            showToastMessage(`Unable to generate brochure PDF: ${validation.errors.join(' ')}`, true);
+            return null;
         }
 
+        const filename = buildBrochureFilename(course);
         setButtonsBusy(true);
-        const originalTitle = document.title;
-        const brochureDocTitle = buildBrochureDocumentTitle(course);
-        root.innerHTML = buildBrochureHtml(course, modules, enrichData);
-        root.dataset.courseId = course.id;
+        showToastMessage(`Generating "${filename}"...`, false);
 
-        let cleanedUp = false;
-        const finishPrintCleanup = () => {
-            if (cleanedUp) return;
-            cleanedUp = true;
-            document.title = originalTitle;
-            setButtonsBusy(false);
-            window.removeEventListener('afterprint', finishPrintCleanup);
-            window.removeEventListener('focus', focusFallback);
-        };
-
-        const focusFallback = () => {
-            setTimeout(finishPrintCleanup, 350);
-        };
-
-        window.addEventListener('afterprint', finishPrintCleanup);
-
-        waitForImages(root, 1800).then(() => {
-            document.title = brochureDocTitle;
-            showToastMessage(
-                `Preparing "${brochureDocTitle}.pdf" — Browser Print / Save as PDF dialog is opening. Select "Save as PDF" as your destination.`,
-                false
-            );
-            setTimeout(() => {
-                window.addEventListener('focus', focusFallback, { once: true });
-                try {
-                    window.print();
-                } catch (err) {
-                    finishPrintCleanup();
-                    showToastMessage('Print dialog could not open automatically. Please press Ctrl+P (or Share -> Print) and select "Save as PDF".', true);
+        activeDownloadPromise = (async () => {
+            try {
+                const pdfBlob = await generateCoursePdfBlob(course, modules, enrichData);
+                if (!pdfBlob || pdfBlob.size === 0) {
+                    throw new Error('Generated PDF document was empty.');
                 }
-            }, 80);
-        });
+                triggerBlobDownload(pdfBlob, filename);
+                showToastMessage(`Downloaded "${filename}" (${Math.round(pdfBlob.size / 1024)} KB).`, false);
+                return { filename, size: pdfBlob.size };
+            } catch (err) {
+                console.error('[AcademyCourseBrochure] PDF generation failed:', err);
+                showToastMessage(
+                    `Failed to generate brochure PDF automatically. Please retry or contact us on WhatsApp (${ACADEMY_PROFILE.phoneDisplay}).`,
+                    true
+                );
+                return null;
+            } finally {
+                setButtonsBusy(false);
+                activeDownloadPromise = null;
+            }
+        })();
+
+        return activeDownloadPromise;
     }
 
     global.AcademyCourseBrochure = {
         ACADEMY_PROFILE,
+        buildBrochureFilename,
         buildBrochureDocumentTitle,
-        buildQrCodeSvg,
         categorizeVerifiedSkills,
         validateBrochureData,
-        buildBrochureHtml,
-        prepareBrochureDOM,
+        generateCoursePdfBlob,
         downloadCourseBrochure
     };
 })(window);

@@ -483,20 +483,19 @@
     <!-- Screen Print Guidance Notification -->
     <div id="brochureStatusToast" class="brochure-status-toast" role="status" aria-live="polite">
         <i data-lucide="file-text" class="w-5 h-5"></i>
-        <span id="brochureStatusText">Opening Print &amp; Save as PDF preview...</span>
+        <span id="brochureStatusText">Generating brochure PDF...</span>
     </div>
 
-    <!-- Dedicated Print-Only Multi-Page Course Prospectus Container -->
-    <div id="printBrochureRoot" class="print-brochure-root" aria-hidden="true"></div>
-
     <!-- Scripts -->
+    <script src="scripts/vendor/jspdf.umd.min.js?v=1"></script>
+    <script src="scripts/vendor/pdf-fonts.js?v=1"></script>
     <script src="scripts/courses-data.js?v=34"></script>
     <script src="scripts/syllabuses-part-1.js?v=31"></script>
     <script src="scripts/syllabuses-part-2.js?v=31"></script>
     <script src="scripts/syllabuses-part-3.js?v=31"></script>
     <script src="scripts/course-card.js?v=33"></script>
     <script src="scripts/course-details-data.js?v=34"></script>
-    <script src="scripts/course-brochure.js?v=6"></script>
+    <script src="scripts/course-brochure.js?v=7"></script>
     <script src="scripts/main.js?v=34"></script>
     <script>
         lucide.createIcons();
@@ -961,14 +960,8 @@
                 });
             }
 
-            // Dedicated Institutional Course Brochure & Syllabus PDF Generator
+            // Dedicated Direct-Download Institutional Course Brochure PDF Generator
             if (window.AcademyCourseBrochure) {
-                window.AcademyCourseBrochure.prepareBrochureDOM(course, syllabusModules, enrichData);
-
-                window.addEventListener('beforeprint', () => {
-                    window.AcademyCourseBrochure.prepareBrochureDOM(course, syllabusModules, enrichData);
-                });
-
                 document.querySelectorAll('[data-brochure-download]').forEach(btnEl => {
                     btnEl.addEventListener('click', () => {
                         window.AcademyCourseBrochure.downloadCourseBrochure(course, syllabusModules, enrichData);
