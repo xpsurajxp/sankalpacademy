@@ -7,105 +7,6 @@
 
     Object.assign(registry, {
         // =====================================================================
-        // 11. Financial Accounting & Taxation
-        // =====================================================================
-        'financial-accounting-taxation': {
-            introduction: 'Focused training combining core financial accounting standards (Final Accounts with adjustments, Depreciation, Ratio Overview) with practical Indian direct and indirect taxation concepts—covering GST registration, HSN/SAC rules, GSTR return concepts, Input Tax Credit (ITC), TDS sections, and Income Tax basics.',
-            objectives: [
-                'Prepare accurate Trading Accounts, Profit & Loss Statements, and Balance Sheets with year-end adjustments.',
-                'Apply accounting concepts for depreciation, accruals, provisions, and capital vs revenue expenditures.',
-                'Understand GST architecture including CGST, SGST, IGST, Reverse Charge (RCM), and ITC eligibility concepts.',
-                'Structure data cleanly for GST summary sheets (GSTR-1 / GSTR-3B) and quarterly TDS payment compliance.',
-                'Learn Income Tax five heads of income, deductions overview, and statutory document archiving.'
-            ],
-            whatStudentsWillLearn: [
-                'Accounting Standards basics, Final Accounts preparation & closing adjustments',
-                'GST structure: Tax slabs, Supply concepts, E-Way Bill rules & Input Tax Credit (ITC)',
-                'GSTR-1 Sales Summary, GSTR-2B Matching & GSTR-3B Offset concepts',
-                'Direct Taxes: Five Heads of Income & basic Slab/Deduction structure overview',
-                'TDS Calculation, Thresholds, Deduction Rates (194C/194J/194I) & Challan tracking',
-                'Tally & Excel integration for tax audit readiness and compliance documentation'
-            ],
-            prerequisites: '12th pass or commerce learners familiar with basic spreadsheets and bookkeeping terms.',
-            modules: [
-                {
-                    title: 'Module 01: Core Financial Accounting & Final Accounts',
-                    summary: 'Preparing complete closing financial statements with year-end adjustments.',
-                    topics: [
-                        'Accounting Concepts, Capital vs Revenue Items & Accrual Basis',
-                        'Rectification of Errors & Trial Balance Verification',
-                        'Depreciation Methods (SLM vs WDV Concepts)',
-                        'Year-End Adjustments: Outstanding Expenses, Prepaid Items & Closing Stock',
-                        'Preparing Trading Account, Profit & Loss Statement & Balance Sheet'
-                    ]
-                },
-                {
-                    title: 'Module 02: Goods & Services Tax (GST) Framework & Invoicing',
-                    summary: 'Practical indirect tax structure, HSN/SAC classification, and ITC eligibility.',
-                    topics: [
-                        'GST Overview: Intra-State (CGST/SGST) vs Inter-State (IGST) Supply Rules',
-                        'Regular Dealer vs Composition Scheme Threshold Concepts',
-                        'Tax Invoice Rules, Debit/Credit Notes & E-Way Bill Generation Concepts',
-                        'Input Tax Credit (ITC) Set-off Priority Rules & Blocked Credit Overview',
-                        'Reverse Charge Mechanism (RCM) Scenarios in Business Accounting'
-                    ]
-                },
-                {
-                    title: 'Module 03: GST Return Working Sheets & Reconciliations',
-                    summary: 'Preparing clean tax registers and spotting return discrepancies before filing.',
-                    topics: [
-                        'Structuring B2B, B2C, Exempt & Export Sales Data for GSTR-1 Concepts',
-                        'Purchase Register Matching against GSTR-2B Statements',
-                        'Computing Monthly Net GST Liability & Cash/Credit Ledger Offsets (GSTR-3B)',
-                        'Annual Return Summary Overview & Supporting Tax Documentation'
-                    ]
-                },
-                {
-                    title: 'Module 04: Income Tax Basics, TDS & Compliance Recordkeeping',
-                    summary: 'Practical introduction to Indian direct tax concepts and statutory registers.',
-                    topics: [
-                        'Income Tax Terminology: Assessment Year, Financial Year, PAN & Assessee',
-                        'Overview of Five Heads of Income (Salary, House Property, Business/Profession, Gains, Other)',
-                        'Chapter VI-A Deductions Overview & Old vs New Tax Regime Comparison Concepts',
-                        'TDS Applicability: Sections 192, 194C, 194I & 194J Deduction Calculations',
-                        'Managing Monthly Tax Challan Records, Form 26AS / AIS Reconciliation Awareness'
-                    ]
-                }
-            ],
-            practicalExercises: [
-                'Draft a complete Profit & Loss account and Balance Sheet from an unadjusted Trial Balance with 6 year-end adjustments.',
-                'Compute monthly GST net payable tax applying IGST/CGST/SGST ITC set-off order cleanly.',
-                'Prepare a sample GSTR-1 invoice breakup Excel sheet (B2B, B2C Small, B2C Large, HSN Summary).',
-                'Calculate monthly contractor (194C) and professional fee (194J) TDS deductions with due-date tracking.'
-            ],
-            projects: [
-                'Annual Business Closing Book: Final Accounts workbook complete with Depreciation schedule and closing Balance Sheet.',
-                'Tax Working Paper Bundle: Monthly GST computation sheet paired with TDS deduction schedule.'
-            ],
-            skills: [
-                'Final Accounts & Adjustment Entries',
-                'GST Computation & ITC Set-off Rules',
-                'GSTR Data Preparation & Matching',
-                'TDS Section Calculation & Recordkeeping',
-                'Income Tax Framework Literacy',
-                'Audit & Compliance Working Papers'
-            ],
-            careerOpportunities: [
-                'Taxation & Compliance Assistant',
-                'Junior GST Billing & Returns Coordinator',
-                'Accounts & Audit Firm Trainee',
-                'Commercial Bookkeeping Executive'
-            ],
-            assessment: 'Includes Accounting Final Accounts Practical, Tax Liability Computation Exam, and Working Paper Project Review.',
-            learningOutcomes: [
-                'Construct accurate closing financial statements with standard adjustment entries.',
-                'Compute GST liability, apply ITC priority rules cleanly, and verify tax working papers.',
-                'Track TDS deductions and organize tax records methodically for CA/audit reviews.'
-            ],
-            relatedIds: ['tally-prime', 'advanced-computerized-accounting', 'adfa']
-        },
-
-        // =====================================================================
         // 12. AutoCAD – Computer-Aided Design and Drafting
         // =====================================================================
         'autocad': {
@@ -409,7 +310,7 @@
                 'Safely persist structured records in CSV/TXT files while preventing input crashes via exception handling.',
                 'Leverage built-in libraries, object classes, and starter NumPy arrays for clean multi-module code.'
             ],
-            relatedIds: ['programming-languages', 'o-level', 'ai-fundamentals']
+            relatedIds: ['programming-languages', 'o-level', 'artificial-intelligence']
         },
 
         // =====================================================================
@@ -927,7 +828,7 @@
                 'Plan structured social media, content, and email campaigns around measurable conversion goals.',
                 'Set up keyword-focused Google Ads structures and interpret Web Analytics metrics logically.'
             ],
-            relatedIds: ['ai-tools-digital-marketing', 'web-designing-frontend-development', 'ai-assisted-content-creation']
+            relatedIds: ['artificial-intelligence', 'web-designing-frontend-development', 'graphic-designing']
         },
 
         // =====================================================================
@@ -1035,7 +936,7 @@
                 'Build cohesive brand identity kits and persuasive visual advertisements grounded in design principles.',
                 'Integrate AI graphic generation tastefully alongside manual vector/raster finishing for commercial quality.'
             ],
-            relatedIds: ['desktop-publishing-dtp', 'ai-powered-graphic-design', '2d-animation-motion-graphics']
+            relatedIds: ['desktop-publishing-dtp', 'artificial-intelligence', '2d-animation-motion-graphics']
         }
     });
 })(window);

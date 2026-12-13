@@ -141,7 +141,7 @@
         // 02. ADCA Plus – Advanced Diploma in Computer Applications Plus
         // =====================================================================
         'adca-plus': {
-            introduction: 'ADCA Plus extends far beyond the standard ADCA track with 15 months of multi-domain depth: combining complete office automation and Advance Excel analytics with deep Tally Prime GST accounting, full three-tool print & publishing mastery (Photoshop, CorelDRAW, InDesign), front-end web engineering with CSS Frameworks and JavaScript/Angular concepts, introductory Python, Cyber Security, and AI tools.',
+            introduction: 'ADCA Plus extends far beyond the standard ADCA track with 12 months of multi-domain depth: combining complete office automation and Advance Excel analytics with deep Tally Prime GST accounting, full three-tool print & publishing mastery (Photoshop, CorelDRAW, InDesign), front-end web engineering with CSS Frameworks and JavaScript/Angular concepts, introductory Python, Cyber Security, and AI tools.',
             objectives: [
                 'Master high-efficiency office automation, multi-sheet Excel dashboards, and bilingual typing accuracy.',
                 'Execute complete commercial accounting, GST/TDS compliance, payroll, and banking reconciliations in Tally Prime.',
@@ -378,7 +378,7 @@
         // 04. DCA Plus – Diploma in Computer Applications Plus
         // =====================================================================
         'dca-plus': {
-            introduction: 'DCA Plus bridges the gap between foundational DCA literacy and full-length 1-year ADCA programs—expanding upon core Windows and MS Office mastery with structured bilingual English & Hindi typing, intermediate Excel reporting, Mail Merge automation, introductory Photoshop layout edits, Tally accounting orientation, and everyday e-Governance portals.',
+            introduction: 'DCA Plus bridges the gap between foundational DCA literacy and full-length 12-month ADCA programs—expanding upon core Windows and MS Office mastery with structured bilingual English & Hindi typing, intermediate Excel reporting, Mail Merge automation, introductory Photoshop layout edits, Tally accounting orientation, and everyday e-Governance portals.',
             objectives: [
                 'Strengthen core Windows, Internet, and MS Office proficiency beyond basic usage.',
                 'Build measurable speed and accuracy in both English and Hindi typing for office/exam readiness.',
@@ -823,117 +823,7 @@
                 'Manage purchase, sales, cash, bank, and stock movement vouchers accurately.',
                 'Produce GST-ready printed invoices and extract clean Trial Balance & P&L summaries.'
             ],
-            relatedIds: ['adfa', 'tally-prime', 'financial-accounting-taxation']
-        },
-
-        // =====================================================================
-        // 08. ADFA – Advanced Diploma in Financial Accounting
-        // =====================================================================
-        'adfa': {
-            introduction: 'Unlike the 6-month DFA course focused on core entry-level Tally and MS Office, the 12-month Advanced Diploma in Financial Accounting (ADFA) develops full-spectrum financial accounting capability across GST/TDS/TCS/Payroll/BRS in Tally Prime, Advance Excel financial automation, Cyber Security hygiene, and starter technical coding (HTML, CSS, JavaScript & Python basics).',
-            objectives: [
-                'Master foundational computer systems alongside advanced MS Office reporting tools.',
-                'Execute complete commercial accounting, multi-tax GST/TDS/TCS, payroll, and bank reconciliation in Tally Prime.',
-                'Automate complex accounting summaries, tax sheets, and reconciliations in Advance MS Excel.',
-                'Apply Cyber Security and FutureSkills practices to protect financial records.',
-                'Build introductory web and Python scripting awareness for modern tech-enabled business roles.'
-            ],
-            whatStudentsWillLearn: [
-                'Full computer fundamentals, Windows OS, DOS basics, and secure system management',
-                'Advanced MS Office reporting including complex Excel formulas, Pivot Tables & lookups',
-                'Comprehensive Tally Prime: GST returns data prep, TDS, TCS, Payroll, Cost Centres & Banking BRS',
-                'Multi-godown inventory control, batch/expiry tracking & debit/credit note adjustments',
-                'Cyber Security fundamentals, digital finance safety & FutureSkills orientation',
-                'Front-end web basics (HTML5, CSS3, JavaScript) and Python scripting introduction'
-            ],
-            prerequisites: '12th pass or commerce/accounting learners seeking deeper technical & financial training.',
-            modules: [
-                {
-                    title: 'Module 01: Computer Fundamentals, OS & FutureSkills Awareness',
-                    summary: 'Core system fluency, digital file management, and cyber defense.',
-                    topics: [
-                        'Computer Fundamentals, Architecture, Hardware & Storage',
-                        'Windows Explorer Management, Control Panel & DOS Utilities',
-                        'WordPad, Notepad, Paint & PDF Archiving Best Practices',
-                        'Introduction to FutureSkills & Cloud Record Backups',
-                        'Introduction to Cyber Security: Phishing, Ransomware & Password Safety'
-                    ]
-                },
-                {
-                    title: 'Module 02: MS Office & Advance Excel for Accounting',
-                    summary: 'Producing official financial documents, slide reports, and dynamic Excel models.',
-                    topics: [
-                        'MS Word: Agreements, Audit Letters, Tables & Bulk Mail Merge',
-                        'MS PowerPoint: Board-Ready Quarterly Financial Review Slides',
-                        'MS Excel: VLOOKUP, XLOOKUP/INDEX-MATCH, SUMIFS & Nested IF Rules',
-                        'Pivot Tables, Data Cleaning & Party Outstanding Aging Reports'
-                    ]
-                },
-                {
-                    title: 'Module 03: Tally Prime Complete Accounting & Inventory Control',
-                    summary: 'Enterprise-ready accounting configurations, cost centers, and order cycles.',
-                    topics: [
-                        'Company Configuration, Security Control & Tally Audit Checks',
-                        'Purchase Order, Receipt Note, Rejection In/Out & Sales Order Processing',
-                        'Multi-Godown Transfers, Batch-Wise Details & Price Levels',
-                        'Cost Centres, Cost Categories & Budget Control Analysis',
-                        'Bank Reconciliation Statements (BRS), Cheque Printing & Interest Calculation'
-                    ]
-                },
-                {
-                    title: 'Module 04: Statutory Taxation (GST, TDS, TCS) & Payroll',
-                    summary: 'Practical compliance entries and employee salary computations inside Tally Prime.',
-                    topics: [
-                        'Comprehensive GST Setup: Regular vs Composition, HSN/SAC & Tax Slabs',
-                        'GSTR-1, GSTR-2B Matching Concepts & GSTR-3B Summary Inspection',
-                        'TDS Deduction Flows, Nature of Payment Ledgers & Challan Reconciliation',
-                        'TCS Applicability & Accounting Entry Workflows',
-                        'Payroll Masters: Attendance, Pay Heads (Basic, HRA, PF/ESI Concepts) & Pay Slips'
-                    ]
-                },
-                {
-                    title: 'Module 05: Web Technology & Python Foundations for Tech-Accounts Roles',
-                    summary: 'Versatile starter coding skills complementing modern accounting offices.',
-                    topics: [
-                        'HTML5 Page Structure, Invoice Views & Financial Data Tables',
-                        'CSS3 Styling Rules for Clean Responsive Web Pages',
-                        'JavaScript Interaction Basics (Calculator & Validation Scripts)',
-                        'Introduction to Python: Variables, Conditionals, Loops & Simple CSV Calculation'
-                    ]
-                }
-            ],
-            practicalExercises: [
-                'Reconcile a 30-entry mock bank statement against Tally Prime Cash/Bank Book via BRS.',
-                'Configure a 5-employee payroll structure generating monthly salary pay slips with deduction breakdowns.',
-                'Audit intra-state, interstate, and exempt supplies in Tally and validate against GSTR-1/3B reports.',
-                'Build an Excel Accounts Receivable Aging workbook using SUMIFS and Pivot Tables.',
-                'Create a static HTML/CSS/JavaScript EMI/GST calculator utility and write a starter Python expense script.'
-            ],
-            projects: [
-                'Complete Corporate Accounts Simulation: Multi-godown company setup with GST, TDS entries, payroll run, and reconciled Final Accounts.',
-                'Excel + Tally MIS Dashboard: Linked sales/tax tracker with visual charts and party outstanding summary.'
-            ],
-            skills: [
-                'Full Tally Prime (GST, TDS, TCS, Payroll, Cost Centres, BRS)',
-                'Advance Excel Reporting, Lookups & Pivot Dashboards',
-                'MS Office Documentation & Presentations',
-                'Cyber Security & Data Backup Governance',
-                'HTML5, CSS3 & Starter JavaScript Web Pages',
-                'Python Coding Introduction'
-            ],
-            careerOpportunities: [
-                'Accounts & GST Executive',
-                'Tally Prime & MIS Coordinator',
-                'Payroll & Back-Office Accounts Assistant',
-                'Office Automation & Tech Accounts Support'
-            ],
-            assessment: 'Conducted via Periodic Theory Assessments, Advanced Accounting & Excel Lab Practicals, and Comprehensive Corporate Accounts Project Evaluation.',
-            learningOutcomes: [
-                'Independently manage full-cycle accounting books including statutory tax entries and bank reconciliations.',
-                'Deliver clean MIS reports and debtor/creditor aging analyses using Advance Excel.',
-                'Protect sensitive accounting databases while applying foundational web and Python scripting literacy.'
-            ],
-            relatedIds: ['dfa', 'advanced-computerized-accounting', 'financial-accounting-taxation']
+            relatedIds: ['tally-prime', 'adca', 'dca']
         },
 
         // =====================================================================
@@ -1033,106 +923,7 @@
                 'Produce GST, TDS, and payroll entries confidently with clean audit-ready reports.',
                 'Inspect GSTR reports to catch missing HSNs, mismatched taxes, or voucher errors before filing.'
             ],
-            relatedIds: ['advanced-computerized-accounting', 'financial-accounting-taxation', 'dfa']
-        },
-
-        // =====================================================================
-        // 10. Advanced Computerized Accounting
-        // =====================================================================
-        'advanced-computerized-accounting': {
-            introduction: 'Designed for learners stepping beyond routine bookkeeping into modern financial operations: combining multi-branch Tally Prime management (Cost Centres, Manufacturing BOM, Credit Limits, Budgets) with Advance Excel MIS analysis, Pivot Dashboards, XLOOKUP/Power Query reconciliations, and automated audit checks.',
-            objectives: [
-                'Configure enterprise accounting controls including Cost Centres, Budgets, Scenarios, and Price Levels in Tally.',
-                'Automate multi-sheet financial reconciliations using Advance MS Excel lookup and logical formulas.',
-                'Transform raw accounting exports into clear interactive MIS Pivot Tables and visual KPI dashboards.',
-                'Perform automated GST portal vs Books ITC matching and vendor outstanding aging analysis.',
-                'Establish secure audit trails, user role permissions, and financial backup workflows.'
-            ],
-            whatStudentsWillLearn: [
-                'Tally Cost Centres, Profit Center Tracking, Budgets & Multi-Currency Basics',
-                'Manufacturing Journals, Bill of Materials (BOM) & Interest Calculations',
-                'Advance Excel Formulas: XLOOKUP, INDEX-MATCH, SUMIFS, Text/Date Cleaning',
-                'Interactive Pivot Tables, Slicers, Dashboards & Power Query Basics',
-                'Books vs GSTR-2B ITC Reconciliation Worksheets & Debtor Aging Models',
-                'Voucher Security Controls, Tally Audit & Scenario Forecasting'
-            ],
-            prerequisites: 'Foundational familiarity with Tally Prime or basic accounting principles and MS Excel.',
-            modules: [
-                {
-                    title: 'Module 01: Enterprise Accounting Controls in Tally Prime',
-                    summary: 'Multi-department cost tracking, manufacturing journals, and credit governance.',
-                    topics: [
-                        'Configuring Cost Categories & Cost Centres for Branch/Project Profitability',
-                        'Budget Allocation, Variance Tracking & Cash Flow Projections',
-                        'Bill of Materials (BOM) & Manufacturing Stock Journal Entries',
-                        'Multi-Currency Setup, Exchange Gain/Loss & Credit Limit Controls',
-                        'Multi-Price Lists (Retail, Wholesale, Dealer) & Interest Calculations'
-                    ]
-                },
-                {
-                    title: 'Module 02: Advance Excel Functions for Financial Operations',
-                    summary: 'Replacing manual arithmetic with reliable formula-driven financial templates.',
-                    topics: [
-                        'Data Standardization: TRIM, CLEAN, Text-to-Columns & Date Parsing',
-                        'Dynamic Lookups: VLOOKUP, HLOOKUP, XLOOKUP & INDEX-MATCH',
-                        'Multi-Condition Aggregations: SUMIFS, COUNTIFS, AVERAGEIFS & IFERROR',
-                        'Logical Nested Tests for Overdue Bills & Tax Bracket Automation',
-                        'Data Validation Dropdowns & Protected Formula Worksheets'
-                    ]
-                },
-                {
-                    title: 'Module 03: Excel Pivot Dashboards, What-If & Power Query',
-                    summary: 'Turning large voucher exports into executive management reports.',
-                    topics: [
-                        'Cleaning & Combining Multiple Monthly CSV/Excel Voucher Exports',
-                        'Introductory Power Query Transformations & Appending Sheets',
-                        'Pivot Tables, Calculated Fields, Timelines & Interactive Slicers',
-                        'What-If Modeling (Goal Seek & Scenario Manager) for Profit Planning',
-                        'Introductory Macro Concepts for Repetitive Formatting'
-                    ]
-                },
-                {
-                    title: 'Module 04: Reconciliations, ITC Audits & Data Governance',
-                    summary: 'Matching accounting records cleanly against external bank and tax registers.',
-                    topics: [
-                        'Automated Two-List Bank & Ledger Matching in Excel',
-                        'Books Purchase Register vs GSTR-2B ITC Reconciliation Concepts',
-                        'Accounts Receivable / Payable Aging Analysis (0–30, 31–60, 60+ Days)',
-                        'Tally Role-Based Access Controls, Security Levels & Backup Verification'
-                    ]
-                }
-            ],
-            practicalExercises: [
-                'Set up 3 department Cost Centres in Tally Prime and generate a branch profitability breakdown.',
-                'Reconcile a 100-row sample Books Purchase Register against mock GSTR-2B CSV rows using XLOOKUP/COUNTIF.',
-                'Build a manufacturing BOM journal transforming raw components into finished units with stock cost valuation.',
-                'Design a single-screen Monthly Executive MIS Dashboard featuring Pivot Charts and Aging Slicers.'
-            ],
-            projects: [
-                'Automated Reconciliation Suite: Excel template flagging missing invoices, tax mismatches, and duplicate entries.',
-                'Multi-Branch Financial Pack: Combined Tally Cost Centre reports paired with interactive Excel MIS KPI workbook.'
-            ],
-            skills: [
-                'Cost Centres, Budgets & Manufacturing BOM in Tally',
-                'Advance Excel Lookups (XLOOKUP / INDEX-MATCH)',
-                'MIS Pivot Dashboards & Power Query Basics',
-                'GST Books vs Portal ITC Matching Concepts',
-                'Debtor/Creditor Aging & Cash Flow Models',
-                'Accounting Data Security & Audit Trails'
-            ],
-            careerOpportunities: [
-                'Senior Accounts & MIS Executive',
-                'Reconciliation & Audit Support Analyst',
-                'Operations & Billing Reporting Coordinator',
-                'Tally & Excel Financial Administrator'
-            ],
-            assessment: 'Practical Reconciliation Test, MIS Dashboard Build Evaluation, and Advanced Tally Enterprise Scenario Exam.',
-            learningOutcomes: [
-                'Reconcile large transaction registers against bank and GST summaries rapidly using Excel lookup models.',
-                'Track profitability across branches, projects, and manufacturing batches with accuracy.',
-                'Present complex monthly financial metrics cleanly via executive dashboards.'
-            ],
-            relatedIds: ['tally-prime', 'financial-accounting-taxation', 'adfa']
+            relatedIds: ['dfa', 'adca', 'adca-plus']
         }
     });
 })(window);

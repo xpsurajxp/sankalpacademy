@@ -8,20 +8,19 @@
 
     const ACADEMY_PROFILE = {
         name: 'Sankalp Computer Academy',
-        location: 'Hyderganj Market, Ayodhya, Uttar Pradesh, India',
+        location: 'Dhobina Chauraha, Fulauna Road, Hyderganj, Ayodhya, Uttar Pradesh, India.',
         phoneDisplay: '+91 8808800266',
         phoneRaw: '8808800266',
         whatsappNumber: '918808800266',
         additionalPhoneDisplay: '+91 8808807636',
         additionalPhoneRaw: '8808807636',
-        additionalWhatsappNumber: '918808807636',
         email: 'sankalpacademy.in@gmail.com',
         website: 'https://www.sankalpacademy.online/',
         websiteShort: 'www.sankalpacademy.online',
         instagramHandle: '@academysankalp.in',
         instagramUrl: 'https://www.instagram.com/academysankalp.in/',
-        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Hyderganj+Market%2C+Ayodhya%2C+Uttar+Pradesh%2C+India',
-        timings: 'Mon – Sat, 8:00 AM – 8:00 PM',
+        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Dhobina+Chauraha%2C+Fulauna+Road%2C+Hyderganj%2C+Ayodhya%2C+Uttar+Pradesh%2C+India',
+        timings: 'Monday – Saturday: 7:00 AM – 5:00 PM | Sunday: Closed',
         logoPath: 'assets/logo.png',
         copyright: '© 2027 Sankalp Computer Academy. All Rights Reserved.'
     };
@@ -666,7 +665,7 @@
             {
                 step: 'Step 02',
                 title: 'Contact the Academy',
-                desc: `Message or call Primary WhatsApp & Call (${ACADEMY_PROFILE.phoneDisplay}), or reach Additional Contact (${ACADEMY_PROFILE.additionalPhoneDisplay}) during ${ACADEMY_PROFILE.timings}.`
+                desc: `Message us on WhatsApp (${ACADEMY_PROFILE.phoneDisplay}) or call ${ACADEMY_PROFILE.phoneDisplay} / ${ACADEMY_PROFILE.additionalPhoneDisplay}. Academy Hours — Monday – Saturday: 7:00 AM – 5:00 PM; Sunday: Closed.`
             },
             {
                 step: 'Step 03',
@@ -749,12 +748,11 @@
                 <div class="brochure-cover-footer">
                     <div>
                         <div class="brochure-cover-footer-title">${escapeHtml(ACADEMY_PROFILE.name)}</div>
-                        <div class="brochure-cover-footer-sub">Practical Digital Education &amp; Skill Training Center &bull; Hyderganj, Ayodhya</div>
+                        <div class="brochure-cover-footer-sub">Monday &ndash; Saturday: 7:00 AM &ndash; 5:00 PM &bull; Sunday: Closed</div>
                     </div>
                     <div class="brochure-cover-footer-right">
                         <strong>${escapeHtml(ACADEMY_PROFILE.websiteShort)}</strong><br>
-                        <span class="brochure-cover-footer-primary">Primary WhatsApp &amp; Call: ${escapeHtml(ACADEMY_PROFILE.phoneDisplay)}</span><br>
-                        <span class="brochure-cover-footer-secondary">Additional Contact: ${escapeHtml(ACADEMY_PROFILE.additionalPhoneDisplay)}</span>
+                        <span class="brochure-cover-footer-phone"><a href="tel:${ACADEMY_PROFILE.phoneRaw}">${escapeHtml(ACADEMY_PROFILE.phoneDisplay)}</a> &bull; <a href="tel:${ACADEMY_PROFILE.additionalPhoneRaw}">${escapeHtml(ACADEMY_PROFILE.additionalPhoneDisplay)}</a></span>
                     </div>
                 </div>
             </section>
@@ -892,7 +890,7 @@
                                     <div class="brochure-academy-card-top">
                                         <div class="brochure-academy-top-left">
                                             <h3>About Sankalp Computer Academy</h3>
-                                            <p>Trusted Practical Computer Training Institute in Hyderganj, Ayodhya</p>
+                                            <p>Dhobina Chauraha, Fulauna Road, Hyderganj, Ayodhya, Uttar Pradesh, India.</p>
                                         </div>
                                         <div class="brochure-academy-logo-badge">
                                             <img src="${ACADEMY_PROFILE.logoPath}" alt="${escapeHtml(ACADEMY_PROFILE.name)}">
@@ -901,7 +899,7 @@
 
                                     <div class="brochure-academy-body">
                                         <div class="brochure-academy-info">
-                                            <p class="brochure-copy">Sankalp Computer Academy empowers students in Hyderganj and Ayodhya with structured digital education and job-oriented practical skills under a dedicated one-student-one-system computer lab approach (${escapeHtml(ACADEMY_PROFILE.timings)}).</p>
+                                            <p class="brochure-copy">Sankalp Computer Academy empowers students in Hyderganj and Ayodhya with structured digital education and job-oriented practical skills under a dedicated one-student-one-system computer lab approach.</p>
                                             <table class="brochure-contact-list">
                                                 <tbody>
                                                     <tr>
@@ -909,12 +907,16 @@
                                                         <td><a href="${ACADEMY_PROFILE.mapsUrl}">${escapeHtml(ACADEMY_PROFILE.location)}</a></td>
                                                     </tr>
                                                     <tr>
-                                                        <td>Primary WhatsApp &amp; Call</td>
-                                                        <td class="brochure-contact-primary"><a href="tel:${ACADEMY_PROFILE.phoneRaw}"><strong>${escapeHtml(ACADEMY_PROFILE.phoneRaw)}</strong></a> (${escapeHtml(ACADEMY_PROFILE.phoneDisplay)}) &nbsp;&bull;&nbsp; <a href="${escapeHtml(whatsappUrl)}">WhatsApp Enquiry</a></td>
+                                                        <td>Academy Hours</td>
+                                                        <td>Monday &ndash; Saturday: 7:00 AM &ndash; 5:00 PM &bull; Sunday: Closed</td>
                                                     </tr>
                                                     <tr>
-                                                        <td>Additional Contact</td>
-                                                        <td class="brochure-contact-secondary"><a href="tel:${ACADEMY_PROFILE.additionalPhoneRaw}">${escapeHtml(ACADEMY_PROFILE.additionalPhoneRaw)}</a> (${escapeHtml(ACADEMY_PROFILE.additionalPhoneDisplay)})</td>
+                                                        <td>Phone</td>
+                                                        <td class="brochure-contact-phones"><a href="tel:${ACADEMY_PROFILE.phoneRaw}">${escapeHtml(ACADEMY_PROFILE.phoneDisplay)}</a> &nbsp;&bull;&nbsp; <a href="tel:${ACADEMY_PROFILE.additionalPhoneRaw}">${escapeHtml(ACADEMY_PROFILE.additionalPhoneDisplay)}</a></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>WhatsApp</td>
+                                                        <td><a href="${escapeHtml(whatsappUrl)}">${escapeHtml(ACADEMY_PROFILE.phoneDisplay)} (WhatsApp Enquiry)</a></td>
                                                     </tr>
                                                     <tr>
                                                         <td>Email</td>

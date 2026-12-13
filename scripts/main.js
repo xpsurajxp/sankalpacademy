@@ -107,7 +107,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 
-// Shared helper to populate any course <select> dropdown from the official 30-course catalog
+// Shared helper to populate any course <select> dropdown from the official 23-course catalog
 window.populateCourseDropdown = function(selectEl, options = {}) {
     if (!selectEl) return;
     const {

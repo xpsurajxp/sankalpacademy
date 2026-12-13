@@ -101,7 +101,7 @@
                 'Manage complex long-form books, newspapers, and commercial stationery jobs smoothly under print deadlines.',
                 'Export clean CMYK PDFs with proper bleeds, embedded/curved fonts, and crisp print resolutions.'
             ],
-            relatedIds: ['graphic-designing', 'adca', 'ai-powered-graphic-design']
+            relatedIds: ['graphic-designing', 'adca', 'artificial-intelligence']
         },
 
         // =====================================================================
@@ -202,7 +202,7 @@
                 'Design custom transitions, green-screen composites, and animated titles across After Effects and Fusion.',
                 'Read RGB scopes confidently to match shots and build consistent cinematic colour grades.'
             ],
-            relatedIds: ['audio-editing-sound-design', '2d-animation-motion-graphics', 'ai-tools-video-image-creation']
+            relatedIds: ['audio-editing-sound-design', '2d-animation-motion-graphics', 'artificial-intelligence']
         },
 
         // =====================================================================
@@ -301,7 +301,7 @@
                 'Repair problematic recordings using Spectral Display and adaptive noise filters.',
                 'Mix voice, background music, and sound effects together cleanly at balanced web loudness standards.'
             ],
-            relatedIds: ['video-editing-post-production', '2d-animation-motion-graphics', 'ai-tools-video-image-creation']
+            relatedIds: ['video-editing-post-production', '2d-animation-motion-graphics', 'artificial-intelligence']
         },
 
         // =====================================================================
@@ -502,482 +502,148 @@
         },
 
         // =====================================================================
-        // 26. Artificial Intelligence (AI) Fundamentals
+        // 23. Artificial Intelligence (AI)
         // =====================================================================
-        'ai-fundamentals': {
-            introduction: 'Build rock-solid AI literacy grounded in how modern Artificial Intelligence works—moving past buzzwords to understand Machine Learning vs Deep Learning, Large Language Models (LLMs), structured prompt engineering, practical workplace automation for study/office tasks, hallucination checking, privacy boundaries, and ethical AI usage.',
+        'artificial-intelligence': {
+            introduction: 'A comprehensive 1-month practical Artificial Intelligence (AI) program combining all five essential applied AI tracks into one cohesive curriculum: Artificial Intelligence (AI) Fundamentals, AI-Powered Graphic Design, AI Tools for Video & Image Creation, AI-Assisted Content Creation, and AI Tools for Digital Marketing—grounded in structured prompt engineering, human verification, data privacy, and real-world productivity.',
             objectives: [
-                'Explain core AI concepts accurately: Narrow AI, Machine Learning, Neural Networks, and Generative AI.',
-                'Understand how Large Language Models predict tokens, where context windows apply, and why errors occur.',
-                'Master repeatable prompt engineering frameworks (Role, Context, Task, Constraints, Output Format).',
-                'Use AI tools responsibly to summarize study material, structure documents, check formulas, and draft outlines.',
-                'Evaluate outputs critically for factual accuracy, copyright risks, data privacy, and algorithmic bias.'
+                'Understand core AI, Machine Learning, Neural Network, Diffusion Model, and Large Language Model (LLM) concepts accurately.',
+                'Master repeatable prompt engineering frameworks (Role, Context, Task, Constraints, Output Format) for study, office, and coding support.',
+                'Apply AI visual prompting, Photoshop Generative Fill, scene staging, upscaling, and clean typography integration for graphic design.',
+                'Produce cohesive storyboards, text-to-image scenes, image-to-video motion B-roll, enhanced voiceovers, and auto-captions for video creation.',
+                'Draft voice-matched articles, scripts, social carousels, and slide decks while eliminating AI clichés and verifying factual accuracy.',
+                'Automate SEO keyword clustering, Google/Meta ad copy variations, email nurture sequences, and anonymized analytics summaries safely.'
             ],
             whatStudentsWillLearn: [
-                'AI History & Core Pillars: Rule-Based Systems vs Supervised/Unsupervised Machine Learning vs Deep Learning',
-                'How Generative AI Works: Diffusion Models (Visuals) & Transformer LLMs (Text & Code)',
-                'Prompt Engineering Mastery: Zero-shot, Few-shot, Role framing & Step-by-Step Reasoning prompts',
-                'Everyday Study & Office Productivity: Summarization, Email Drafting, Excel Formula Help & Slide Outlining',
-                'AI Limitations & Fact-Checking: Recognizing hallucinations, outdated cutoffs & verification habits',
-                'Ethics, Data Privacy & Responsible AI Practices (Protecting personal/client data)'
+                'AI Fundamentals: Machine Learning vs Deep Learning, LLM Tokens/Context Windows, Structured & Few-Shot Prompting, Hallucination Checks & Privacy Safety',
+                'AI-Powered Graphic Design: Visual Prompt Architecture, Photoshop Generative Fill/Expand, Product Mockups, Artifact Repair & Vector Cleanup',
+                'AI Tools for Video & Image Creation: Visual Storyboarding, Text-to-Image Scenes, Image-to-Video Camera Motion, AI Voiceover Cleanup & Smart Captions',
+                'AI-Assisted Content Creation: Editorial Personas, Outline-First Blogs, Spoken Video Scripts, Slide Deck Storyboards & Human Editorial Polish',
+                'AI Tools for Digital Marketing: Buyer Personas, SEO Intent Clustering, Google RSA & Meta Ad Copy Matrices, Email Flows & Anonymized CSV Summaries',
+                'Safe & Responsible AI Practices: Fact-checking citations, protecting Aadhaar/banking/client PII, and commercial compliance awareness'
             ],
-            prerequisites: '10th / 12th pass learners, students, educators, or professionals with basic internet/PC fluency.',
+            prerequisites: '10th / 12th pass students, creators, designers, marketers, or working professionals with basic computer and internet fluency.',
             modules: [
                 {
-                    title: 'Module 01: Foundations of AI & Machine Learning',
-                    summary: 'Demystifying how AI systems learn patterns from data.',
+                    title: 'Module 01: AI Fundamentals',
+                    summary: 'How modern AI & LLMs work, structured prompt engineering, workplace workflows, verification, and privacy.',
                     topics: [
                         'What Is Artificial Intelligence? Narrow AI vs Theoretical General AI',
                         'Traditional Programming Logic vs Machine Learning Data Training',
                         'Supervised, Unsupervised & Reinforcement Learning Overview with Everyday Examples',
-                        'Neural Networks & Deep Learning Basics Explained Visually'
-                    ]
-                },
-                {
-                    title: 'Module 02: How Generative AI & Large Language Models Work',
-                    summary: 'Understanding text, image, and multimodal AI capabilities and limits.',
-                    topics: [
+                        'Neural Networks & Deep Learning Basics Explained Visually',
                         'Generative AI Overview: Discriminative vs Generative Systems',
                         'Large Language Models (LLMs), Tokens, Context Windows & Temperature Concepts',
-                        'Introduction to Diffusion Models Behind AI Image Tools',
-                        'Overview of Leading AI Ecosystems & Browser Tools'
-                    ]
-                },
-                {
-                    title: 'Module 03: Structured Prompt Engineering & Workplace Workflows',
-                    summary: 'Getting reliable, well-structured answers cleanly from AI assistants.',
-                    topics: [
+                        'Introduction to Diffusion Models Behind AI Image Tools & Leading AI Ecosystems',
                         'Core Prompt Architecture: Role + Context + Task + Format + Constraints',
                         'Few-Shot Prompting (Providing Examples) & Iterative Refinement Loops',
                         'Practical Office Tasks: Explaining Excel Formulas, Structuring Study Notes & Polishing Emails',
-                        'Translating, Simplifying Complex Concepts & Brainstorming Study Quizzes'
+                        'Translating, Simplifying Complex Concepts & Brainstorming Study Quizzes',
+                        'Understanding AI Hallucinations & Mandatory Source Verification Checklists',
+                        'Data Privacy Rules: Never Pasting Aadhaar, Banking, Passwords or Confidential Records',
+                        'Algorithmic Bias, Plagiarism Risks & Transparent Disclosure Habits'
                     ]
                 },
                 {
-                    title: 'Module 04: Accuracy Verification, Privacy & AI Ethics',
-                    summary: 'Working safely and credibly without falling for AI hallucinations.',
-                    topics: [
-                        'Understanding AI Hallucinations & Mandatory Source Verification Checklists',
-                        'Data Privacy Rules: Never Pasting Aadhaar, Banking, Passwords or Confidential Records',
-                        'Algorithmic Bias, Plagiarism Risks & Transparent Disclosure Habits',
-                        'Planning Personal Career Resilience Alongside Evolving AI Tools'
-                    ]
-                }
-            ],
-            practicalExercises: [
-                'Convert a vague 1-line request into a structured 5-part prompt generating a study timetable in table format.',
-                'Audit 3 sample AI paragraphs deliberately seeded with factual/math inaccuracies and document corrected sources.',
-                'Use Few-Shot examples to train an AI assistant to reformat raw unorganized notes into crisp meeting minutes.',
-                'Draft a classroom data-privacy checklist flagging sensitive items never to input into public chatbots.'
-            ],
-            projects: [
-                'Personal AI Study & Productivity Toolkit: Curated library of 10 tested, structured prompt templates for office, writing, and study workflows.',
-                'Fact-Checking & AI Safety Dossier: Before/after demonstration comparing unprompted raw AI outputs against verified human-refined deliverables.'
-            ],
-            skills: [
-                'AI & Machine Learning Conceptual Fluency',
-                'Structured & Few-Shot Prompt Engineering',
-                'Study & Office Workflow Acceleration',
-                'Excel Formula & Document AI Troubleshooting',
-                'Hallucination Detection & Fact Verification',
-                'Data Privacy & Ethical AI Habits'
-            ],
-            careerOpportunities: [
-                'AI-Proficient Office & Admin Executive',
-                'Digital Literacy & Study Support Facilitator',
-                'Readiness for Specialized AI Design / Marketing / Coding Tracks',
-                'Workplace Productivity Coordinator'
-            ],
-            assessment: 'Conceptual AI Literacy Quiz, Prompt Refinement Practical Exam, and Final Verification Project Review.',
-            learningOutcomes: [
-                'Explain accurately how machine learning and generative AI systems operate without misconceptions.',
-                'Engineer clear, repeatable prompts producing reliable tabular, summarized, or formatted drafts cleanly.',
-                'Protect private data strictly while verifying generated facts before publication or workplace use.'
-            ],
-            relatedIds: ['ai-assisted-content-creation', 'ai-powered-graphic-design', 'python-programming']
-        },
-
-        // =====================================================================
-        // 27. AI-Powered Graphic Design
-        // =====================================================================
-        'ai-powered-graphic-design': {
-            introduction: 'Combine timeless visual design standards with cutting-edge generative image AI tools—teaching visual style prompting, moodboard prototyping, Photoshop Generative Fill & outpainting, AI background replacement, product packaging mockups, typography/layout integration, and vector cleanup for crisp client delivery.',
-            objectives: [
-                'Craft descriptive visual prompts controlling camera angle, studio lighting, art direction, and composition.',
-                'Use AI generation rapidly for brand moodboards, product staging concepts, and seamless background scenes.',
-                'Master non-destructive Photoshop Generative Fill, object removal, and outpainting workflows cleanly.',
-                'Refine raw AI outputs—fixing artifacts, upscaling resolution, pairing sharp real fonts, and vectorizing symbols.',
-                'Navigate image licensing, ethical illustration practices, and print CMYK safety requirements.'
-            ],
-            whatStudentsWillLearn: [
-                'Visual Prompt Architecture: Subject, Medium, Lighting, Lens, Palette, Mood & Aspect Ratios',
-                'Adobe Firefly / Photoshop Generative Workflows: Generative Expand, Object Removal & Scene Replacement',
-                'AI Concepting & Mockup Tools: Creating fast Packaging, T-Shirt & Interior Wall Mockups',
-                'Commercial Integration: Why never to trust AI-rendered garbled text — always layering clean typography manually',
-                'Resolution Upscaling, Hand/Edge Artifact Repair & Raster-to-Vector Tracing Cleanups',
-                'Print & Social Finalization: Converting generated artwork safely to CMYK or sharp social exports'
-            ],
-            prerequisites: 'Basic computer use; graphic design or Canva/Photoshop familiarity helpful.',
-            modules: [
-                {
-                    title: 'Module 01: Visual Prompting & Art Direction for Designers',
-                    summary: 'Controlling aesthetics, lighting, and visual styles intentionally via text prompts.',
+                    title: 'Module 02: AI-Powered Graphic Design',
+                    summary: 'Visual style prompting, generative scene staging, artifact fixing, real typography pairing, and commercial prep.',
                     topics: [
                         'Visual Prompt Anatomy: Subject, Framing, Lighting, Texture & Aesthetic Style Terms',
                         'Aspect Ratio Planning for Instagram Reels (9:16), Banners (16:9) & Posters (4:5)',
-                        'Generating Rapid Visual Moodboards & Art Direction Explorations',
-                        'Reference Image Weighting & Keeping Visual Consistency Across Assets'
-                    ]
-                },
-                {
-                    title: 'Module 02: Generative Editing & Background Staging',
-                    summary: 'Seamless retouching, scene replacement, and canvas expansion inside modern tools.',
-                    topics: [
+                        'Generating Rapid Visual Moodboards & Reference Image Style Consistency',
                         'Photoshop Generative Fill: Adding Props, Extending Backgrounds & Removing Clutter',
                         'Clean Subject Masking paired with AI-Generated Product Studios & Shadows',
-                        'Recoloring Objects & Seasonal Campaign Theme Switching',
-                        'Generating Realistic Branded Packaging, Storefront & Apparel Mockups'
-                    ]
-                },
-                {
-                    title: 'Module 03: Typography Pairing, Artifact Fixing & Vector Cleanup',
-                    summary: 'Transforming rough AI imagery into agency-grade commercial graphic files.',
-                    topics: [
+                        'Recoloring Objects, Seasonal Campaign Switching & Branded Packaging/Apparel Mockups',
                         'Fixing Common AI Flaws: Crooked Lines, Garbled AI Text & Unnatural Hands/Objects',
                         'Removing Flawed Text & Composing Sharp Real Typography Layers in Photoshop / Canva / Illustrator',
                         'AI Image Upscaling (2x/4x) for Larger Posters & Sharp Edge Denoising',
-                        'Tracing AI Logo Ideas cleanly into Editable Vector Curves inside Illustrator / CorelDRAW'
+                        'Tracing AI Logo Ideas cleanly into Editable Vector Curves inside Illustrator / CorelDRAW',
+                        'Color Space Verification (RGB Screen Exports vs CMYK Pre-Press Adjustments) & Client Asset Packs'
                     ]
                 },
                 {
-                    title: 'Module 04: Commercial Print Prep, Ethics & Client Delivery',
-                    summary: 'Shipping legally aware, crisp print and digital deliverables.',
-                    topics: [
-                        'Color Space Verification: RGB Screen Exports vs CMYK Pre-Press Adjustments',
-                        'Copyright Awareness, Commercial Rights Overview & Honest Portfolio Disclosure',
-                        'Preparing Structured Multi-Format Client Packs (Social Kit + Print PDF)'
-                    ]
-                }
-            ],
-            practicalExercises: [
-                'Generate 3 cohesive visual brand moodboards with consistent color palettes and lighting directions.',
-                'Take an ordinary product smartphone photo, remove its background, and stage it seamlessly into a sunny tabletop scene with realistic shadows.',
-                'Take an AI-generated poster art background and assemble sharp legible typography, brand logo, and offer badge cleanly inside Photoshop/Canva.',
-                'Take a minimal flat emblem inspiration and trace clean editable Bezier vector curves inside Illustrator/CorelDRAW.'
-            ],
-            projects: [
-                'Commercial Campaign Creative Kit: Event/Product hero poster paired with 3 social carousel variants blending AI-generated environments and real typography.',
-                'Product Packaging Showcase: Branded label overlaid cleanly onto AI-staged studio product mockups.'
-            ],
-            skills: [
-                'Visual Style & Composition Prompting',
-                'Generative Fill, Expand & Studio Scene Staging',
-                'AI Mockup & Background Creation',
-                'Artifact Retouching & Real Typography Integration',
-                'Image Upscaling & Vector Tracing Cleanup',
-                'Commercial Print & Social Export Standards'
-            ],
-            careerOpportunities: [
-                'AI-Enhanced Graphic Designer',
-                'Social Media Creative & Ad Designer',
-                'E-Commerce Product Visualization Designer',
-                'Freelance Poster & Packaging Creative'
-            ],
-            assessment: 'Visual Prompt Control Test, Artifact Repair & Typography Integration Practical, and Commercial Ad Project Review.',
-            learningOutcomes: [
-                'Direct AI visual tools intentionally using lighting, lens, and layout art-direction vocabulary.',
-                'Combine generative staging smoothly with manual Photoshop retouching and sharp vector branding.',
-                'Ship high-resolution print and social graphics completely free of garbled AI text or visual flaws.'
-            ],
-            relatedIds: ['graphic-designing', 'ai-tools-video-image-creation', 'ai-fundamentals']
-        },
-
-        // =====================================================================
-        // 28. AI Tools for Video & Image Creation
-        // =====================================================================
-        'ai-tools-video-image-creation': {
-            introduction: 'Hands-on creative studio training bridging modern AI visual generators with practical video production—teaching storyboarding, text-to-image scene plates, image-to-video camera motion synthesis, crisp AI narration & auto-subtitles, resolution enhancement, and polished reel/short assembly inside real editing timelines.',
-            objectives: [
-                'Plan cohesive visual storyboards and scene sequences before generating AI media assets.',
-                'Generate consistent visual plates using Text-to-Image tools matched to video aspect ratios (16:9 & 9:16).',
-                'Bring still scenes to life responsibly using Image-to-Video camera motion and speed controls.',
-                'Produce clear multi-language voiceovers, audio cleanup, and rhythmic auto-captions for modern viewers.',
-                'Assemble, color-match, and polish AI clips seamlessly with real footage inside timeline video editors.'
-            ],
-            whatStudentsWillLearn: [
-                'Visual Storyboarding: Shot breakdown, framing sizes (Wide, Medium, Close-up) & visual pacing',
-                'Text-to-Image Scene Creation: Character framing & consistent environment style prompting',
-                'Image-to-Video & Text-to-Video Workflows: Motion intensity, pan/zoom prompts & seamless looping',
-                'AI Audio & Speech Tools: Natural narration synthesis, background music generation & clean audio leveling',
-                'Auto-Captioning, AI Video Reframing & Frame Upscaling / Stabilization Helpers',
-                'Hybrid Editing Pipeline: Combining AI visual inserts seamlessly into Premiere / CapCut / Resolve timelines'
-            ],
-            prerequisites: 'Basic computer literacy; ideal for video creators, educators, and social media editors.',
-            modules: [
-                {
-                    title: 'Module 01: Visual Storyboarding & AI Scene Image Creation',
-                    summary: 'Mapping narrative beat-by-beat and generating coherent scene artwork.',
+                    title: 'Module 03: AI Tools for Video & Image Creation',
+                    summary: 'Storyboarding, scene plates, image-to-video motion synthesis, speech enhancement, subtitles, and timeline polish.',
                     topics: [
                         'Narrative Structure for Short Reels (Hook, Visual Value, CTA) & Explainers',
                         'Shot Lists & Aspect Ratios (Vertical 9:16 Reels vs Widescreen 16:9 YouTube)',
-                        'Prompting Consistent Photographic/Cinematic Lighting Across Multiple Story Frames',
-                        'Managing Seed, Reference Images & Style Consistency Techniques'
-                    ]
-                },
-                {
-                    title: 'Module 02: Image-to-Video & Generative Motion Synthesis',
-                    summary: 'Animating static imagery with intentional camera movement and realism.',
-                    topics: [
+                        'Prompting Consistent Photographic/Cinematic Lighting with Seed & Style Controls',
                         'Text-to-Video vs Image-to-Video (Why Starting with a Strong Image Wins)',
                         'Directing Camera Motion Prompts (Slow Dolly In, Orbit, Drone Pan, Parallax)',
-                        'Controlling Motion Strength to Minimize Morphing Artifacts',
-                        'Using Generative Video Effectively as B-Roll Cutaways Inside Real Videos'
-                    ]
-                },
-                {
-                    title: 'Module 03: AI Voiceovers, Soundscapes & Smart Subtitles',
-                    summary: 'Polished voice narration, royalty-free audio generation, and rhythmic captions.',
-                    topics: [
+                        'Controlling Motion Strength to Minimize Morphing Artifacts & Using Generative B-Roll',
                         'Selecting Clear AI Narration Voices, Pacing & Emotional Punctuation Formatting',
-                        'AI Audio Speech Enhancers (Cleaning Room Noise on Smartphone Voice Recordings)',
-                        'Ethical Boundaries Regarding Voice Cloning & Likeness Consent',
-                        'Automated Speech-to-Text Subtitle Generation, Spelling Cleanup & Kinetic Caption Styling'
+                        'AI Audio Speech Enhancers (Cleaning Room Noise) & Voice Cloning Consent Ethics',
+                        'Automated Speech-to-Text Subtitle Generation, Spelling Cleanup & Kinetic Captions',
+                        'Assembling AI Clips Alongside Real Shots Inside Timeline Editors with SFX & Audio Ducking',
+                        'AI Video Upscaling, Frame Interpolation, Colour Matching & Final Export Bitrates'
                     ]
                 },
                 {
-                    title: 'Module 04: Timeline Assembly, Upscaling & Delivery Polish',
-                    summary: 'Stitching generated shots, color matching, and shipping cohesive final videos.',
-                    topics: [
-                        'Assembling AI Clips Alongside Real Camera Shots Inside Timeline Editors',
-                        'Trimming Glitches, Adding Match Sound Effects (SFX) & Background Audio Ducking',
-                        'AI Video Upscaling, Basic Frame Interpolation & Matching Colour Tones Across Clips',
-                        'Final Export Bitrates & Transparent Disclosure Best Practices'
-                    ]
-                }
-            ],
-            practicalExercises: [
-                'Draft a 5-scene storyboard shot list for a historical or educational short explainer video.',
-                'Generate 5 stylistically unified 9:16 images and animate 3 of them smoothly via Image-to-Video camera prompts.',
-                'Record or synthesize a 45-second narration, clean background noise with an AI speech enhancer, and apply styled bilingual/English captions.',
-                'Assemble the full video with transitions, music ducking, SFX whooshes, and color balance in a timeline editor.'
-            ],
-            projects: [
-                'Educational Story Short (45–60 Seconds): Seamless vertical reel blending consistent AI visual scenes, AI/enhanced narration, synced captions, and timeline SFX.',
-                'Hybrid Product/Service Promo Video: Real smartphone footage enhanced cleanly with AI B-roll scenes and auto-captioned pacing.'
-            ],
-            skills: [
-                'Visual Storyboarding & Shot Breakdown',
-                'Text-to-Image Style Consistency Prompting',
-                'Image-to-Video Motion Direction',
-                'AI Speech Synthesis, Audio Enhancement & Captions',
-                'Artifact Culling & Timeline B-Roll Editing',
-                'Ethical Media Production & Export Polish'
-            ],
-            careerOpportunities: [
-                'AI Visual & Short-Form Video Creator',
-                'Social Media Reels & Faceless YouTube Producer',
-                'Creative Storyboard & B-Roll Assistant',
-                'Educational Media Production Editor'
-            ],
-            assessment: 'Storyboarding Plan Evaluation, Hybrid AI Video Assembly Practical, and Audio/Caption Synchronization Review.',
-            learningOutcomes: [
-                'Plan cohesive visual sequences rather than random disconnected AI clips.',
-                'Combine consistent image plates, controlled motion generation, enhanced dialogue, and accurate captions cleanly.',
-                'Cull uncanny AI artifacts tightly inside standard video timelines to deliver polished media.'
-            ],
-            relatedIds: ['video-editing-post-production', 'ai-powered-graphic-design', 'ai-assisted-content-creation']
-        },
-
-        // =====================================================================
-        // 29. AI-Assisted Content Creation
-        // =====================================================================
-        'ai-assisted-content-creation': {
-            introduction: 'Empower writers, teachers, students, and digital creators to research faster and write clearer without sacrificing human authenticity—covering audience persona framing, structured outlines, blogs, video scripts, newsletters, slide presentations, tone localization, plagiarism/AI-cliche cleanup, and strict factual review.',
-            objectives: [
-                'Structure audience-focused content briefs specifying tone, reading level, cultural relevance, and clear goals.',
-                'Draft organized blog articles, tutorials, social carousels, newsletters, and explainer video scripts efficiently.',
-                'Adapt clarity across audiences—converting technical notes cleanly into beginner-friendly study guides or posts.',
-                'Detect and eliminate robotic "AI clichés", repetitive phrasing, and hallucinated citations via sharp human editing.',
-                'Generate structured slide outlines and educational presentation decks cleanly.'
-            ],
-            whatStudentsWillLearn: [
-                'Editorial Prompt Engineering: Personas, Brand Voice Samples & Outline-First Multi-Step Writing',
-                'Long-Form Articles & Blogs: Hooks, Scannable Subheadings, Bullet Clarity & Real Examples',
-                'Video & Podcast Scripts: Spoken-word cadence, 3-second Reel hooks, Retention Loops & CTAs',
-                'Social & Educational Content: Carousel slide condensation, Email newsletters & FAQ guides',
-                'Presentation Design Assistants: Structuring bullet-to-slide storyboards cleanly',
-                'Human Editorial Polish: Eliminating robotic phrasing, Fact-Checking & Plagiarism/Originality Safety'
-            ],
-            prerequisites: '10th / 12th pass with comfortable reading and basic writing skills.',
-            modules: [
-                {
-                    title: 'Module 01: Editorial Voice, Audience Framing & Research Prompts',
-                    summary: 'Moving away from generic one-click essays into voice-matched content briefs.',
+                    title: 'Module 04: AI-Assisted Content Creation',
+                    summary: 'Voice-matched writing briefs, blogs, spoken video scripts, slide storyboards, and anti-cliché human editing.',
                     topics: [
                         'Why Single-Prompt Generic Articles Fail Reader Trust',
                         'Building Detailed Voice Personas & Supplying Real Writing Samples (Style Matching)',
                         'Multi-Step Outline-First Generation (Brainstorm -> Outline -> Section Draft)',
-                        'Summarizing Long Reference Notes, Reports & Study Chapters Cleanly'
-                    ]
-                },
-                {
-                    title: 'Module 02: Web Articles, Educational Guides & Storytelling Copy',
-                    summary: 'Structuring scannable blogs, tutorials, and persuasive local business pages.',
-                    topics: [
-                        'Headline Formulas & Strong Introduction Hooks',
-                        'Organizing Readable Guides: Short Paragraphs, Subheadings & Summary Tables',
-                        'Simplifying Technical/Academic Topics for Beginner Students',
-                        'Local Context & Cultural Relevance Adaptation (Avoiding Generic Western Tone)'
-                    ]
-                },
-                {
-                    title: 'Module 03: Video Scripts, Social Carousels & Slide Decks',
-                    summary: 'Writing conversational scripts crafted for spoken delivery and visual slides.',
-                    topics: [
-                        'Writing for the Ear vs Reading: Natural Video & YouTube Script Rhythm',
-                        'Structuring 30–60 Second Reels (Hook, Core Tip, Demonstration, Next Step)',
-                        'Condensing Long Articles into Crisp 7-Slide Instagram/LinkedIn Carousels',
-                        'Drafting Clean PowerPoint / Google Slides Presentation Storyboards & Speaker Notes'
-                    ]
-                },
-                {
-                    title: 'Module 04: Human Editing, Anti-Cliché Polish & Factual Integrity',
-                    summary: 'Turning AI first drafts into accurate, trustworthy human communication.',
-                    topics: [
+                        'Summarizing Long Reference Notes, Reports & Study Chapters Cleanly',
+                        'Headline Formulas, Introduction Hooks & Scannable Subheadings / Summary Tables',
+                        'Simplifying Technical Topics for Beginners & Local Cultural Context Adaptation',
+                        'Writing for the Ear vs Reading: Natural Video Scripts & 30–60 Second Reel Rhythm',
+                        'Condensing Articles into 7-Slide Carousels & Drafting Presentation Storyboards',
                         'Spotting Robotic AI Buzzwords ("Delve", "Tapestry", Fluff Intros) & Rewriting Naturally',
-                        'Fact-Checking Statistics, Dates, Policies & Technical Claims Before Publishing',
-                        'Originality & Plagiarism Hygiene Practices',
+                        'Fact-Checking Statistics, Dates & Originality / Plagiarism Hygiene Practices',
                         'Creating Clean Monthly Content Calendars for Education or Small Business Brands'
                     ]
-                }
-            ],
-            practicalExercises: [
-                'Supply a real sample paragraph of your own writing and prompt AI to draft an original explainer matching that exact human voice.',
-                'Convert a dense 2-page technical brochure into a 5-step beginner student guide and a spoken 45-second script.',
-                'Edit a robotic AI-generated draft removing fluff sentences, unsupported claims, and unnatural vocabulary cleanly.',
-                'Prepare a 10-slide educational workshop outline with clean slide titles, key bullet takeaways, and speaker notes.'
-            ],
-            projects: [
-                'Multi-Format Content Package: One comprehensive topic developed into a formatted long-form blog post, 6-slide presentation deck, and 60-second spoken video script.',
-                'Editorial Style Guide & Cleanup Portfolio: Custom persona prompt bank paired with before/after human editorial rewrites.'
-            ],
-            skills: [
-                'Editorial & Persona Prompt Engineering',
-                'Outline-First Long-Form Article Structuring',
-                'Spoken-Word Video & Reel Scriptwriting',
-                'Social Carousel & Slide Deck Storyboarding',
-                'Robotic Cliché Removal & Human Voice Editing',
-                'Factual Verification & Originality Discipline'
-            ],
-            careerOpportunities: [
-                'AI-Assisted Content Writer & Editor',
-                'YouTube & Reel Scriptwriting Assistant',
-                'Educational Study Material Coordinator',
-                'Social Media & Newsletter Content Associate'
-            ],
-            assessment: 'Style-Matching Prompt Test, AI Draft Human-Editing Critique, and Multi-Format Portfolio Submission.',
-            learningOutcomes: [
-                'Produce clear, human-sounding articles, scripts, and educational guides dramatically faster using structured outlines.',
-                'Catch factual fabrications, repetitive phrasing, and robotic tone reliably during editorial review.',
-                'Repurpose core ideas seamlessly across written blogs, slide presentations, social carousels, and spoken scripts.'
-            ],
-            relatedIds: ['ai-fundamentals', 'ai-tools-digital-marketing', 'digital-marketing']
-        },
-
-        // =====================================================================
-        // 30. AI Tools for Digital Marketing
-        // =====================================================================
-        'ai-tools-digital-marketing': {
-            introduction: 'Modern performance marketing enhanced cleanly with practical AI tools—combining buyer persona synthesis, SEO keyword clustering & schema outlines, multi-variant Google & Meta ad copywriting, personalized email flows, social calendar automation, and plain-English analytics interpretation.',
-            objectives: [
-                'Synthesize actionable Ideal Customer Profiles (ICPs), pain points, and search objections rapidly.',
-                'Automate SEO keyword clustering, search-intent grouping, meta descriptions, and internal link maps.',
-                'Generate persuasive A/B test ad variations for Google Search Ads and Meta social campaigns.',
-                'Create personalized email drip sequences and local WhatsApp promotional message templates.',
-                'Use AI analytics assistants safely to summarize campaign CSV metrics and formulate clear client takeaways.'
-            ],
-            whatStudentsWillLearn: [
-                'AI Audience Research: Buyer personas, buying triggers & objection-handling matrices',
-                'AI-Accelerated SEO: Topical keyword clusters, title/meta variants, FAQ ideas & Local GBP posts',
-                'Ad Copy & Landing Pages: High-CTR headline variations, value-prop hooks & A/B testing structure',
-                'Social Media Automation Basics: Batch caption calendars, hashtag research & creative hook variations',
-                'Email & WhatsApp Nurture Copy: Welcome sequences, event reminders & re-engagement follow-ups',
-                'Campaign Data Summarization: Reading anonymized CTR/CPC CSV tables with AI & strategic verification'
-            ],
-            prerequisites: 'Basic digital literacy; familiarity with Digital Marketing fundamentals strongly enhances learning.',
-            modules: [
-                {
-                    title: 'Module 01: AI Customer Persona Discovery & Market Positioning',
-                    summary: 'Mapping audience motivations, doubts, and localized buying language cleanly.',
-                    topics: [
-                        'Defining Business Offer, Local Audience Demographics & Unique Selling Points',
-                        'Generating Detailed Buyer Personas & Customer Pain-Point Matrices',
-                        'Competitor Messaging Analysis (Evaluating Public Landing Copy Weaknesses)',
-                        'Drafting Messaging Frameworks Tailored to Local & Regional Indian Audiences'
-                    ]
                 },
                 {
-                    title: 'Module 02: AI-Powered SEO Research & Content Structuring',
-                    summary: 'Grouping search keywords cleanly and scaling on-page optimization elements.',
+                    title: 'Module 05: AI Tools for Digital Marketing',
+                    summary: 'Buyer persona discovery, SEO keyword clustering, paid ad copywriting, email nurture flows, and CSV analytics.',
                     topics: [
+                        'Defining Business Offer, Local Audience Demographics & Buyer Pain-Point Matrices',
+                        'Competitor Messaging Evaluation & Localized Frameworks for Indian Audiences',
                         'Transforming Raw Keyword Lists into Intent Clusters (Informational vs Commercial)',
-                        'Writing High-CTR SEO Title Tags & Meta Descriptions Within Character Limits',
-                        'Generating Local Google Business Profile (GBP) Updates & Q&A Entries',
-                        'Creating Structured Article Briefs & FAQ Sections Cleanly (Zero Keyword Stuffing)'
-                    ]
-                },
-                {
-                    title: 'Module 03: Paid Ad Copywriting (SEM/SMM) & Conversion Messaging',
-                    summary: 'Crafting diverse ad angles and landing page variations for real testing.',
-                    topics: [
-                        'Google Ads Responsive Search Ad (RSA) Prompting: 15 Distinct Headlines & 4 Descriptions',
-                        'Meta / Instagram Ad Copy Angles: Problem-Agitate-Solve vs Social Proof vs Direct Offer',
-                        'Landing Page Section Copy: Clear Hero Headlines, Benefit Bullets & Honest CTAs',
-                        'Planning Simple A/B Test Matrixes Without Promising Unrealistic Results'
-                    ]
-                },
-                {
-                    title: 'Module 04: Social Scheduling, Email Flows & Analytics Summaries',
-                    summary: 'Automating recurring promotional calendars and turning spreadsheets into insights.',
-                    topics: [
-                        'Batch-Generating a 30-Day Social Media Post Matrix Across Platforms',
+                        'Writing High-CTR SEO Title Tags, Meta Descriptions & Local Google Business Profile Updates',
+                        'Google Ads Responsive Search Ad (RSA) Prompting & Meta/Instagram Ad Copy Angles',
+                        'Landing Page Section Copy & Honest A/B Test Matrix Planning',
+                        'Batch-Generating 30-Day Social Media Post Matrices Across Platforms',
                         'Email Marketing Drip Sequences & Ethical WhatsApp Broadcast Templates',
-                        'Using AI Code/Data Tools Safely on Anonymized Campaign CSVs (No Customer PII)',
-                        'Translating Raw CTR, CPC & Cost-Per-Lead Tables into Executive Action Bullet Points'
+                        'Using AI Tools Safely on Anonymized Campaign CSVs (No Customer PII)',
+                        'Translating Raw CTR, CPC & Cost-Per-Lead Tables into Executive Action Takeaways'
                     ]
                 }
             ],
             practicalExercises: [
-                'Cluster 40 unorganized search keywords into 5 logical SEO topic pages and draft meta tags under 60/155 chars.',
-                'Generate 3 distinct Meta Ad copy variations (Educational, Urgent Batch Date, Career Focus) keeping honest non-exaggerated copy.',
-                'Write a 4-email student nurture sequence welcoming course enquiries cleanly without spammy triggers.',
-                'Upload/analyze anonymized mock campaign metrics CSV to summarize the highest-converting ad angle cleanly.'
+                'Convert a vague request into a structured 5-part prompt, verify AI claims for hallucinations, and audit sensitive data privacy rules.',
+                'Generate a product campaign poster by combining an AI-staged visual background with clean manual typography and sharp exports.',
+                'Create a 5-scene storyboard, animate 3 clips via Image-to-Video camera prompts, and assemble a captioned vertical Reel.',
+                'Write an outline-first explainer article paired with a 45-second spoken script and edit out robotic AI phrasing manually.',
+                'Cluster search keywords into SEO topics, draft multi-variant Google/Meta ad copy, and summarize an anonymized campaign CSV report.'
             ],
             projects: [
-                'AI-Accelerated Local Campaign Kit: Full persona brief, clustered SEO outline, Google RSA ad sheet, and 14-day social calendar for an academy or small business.',
-                'Campaign Optimization Review Deck: Interpreted CTR/CPC performance summary recommending concrete next-week ad copy and landing page tests.'
+                'Integrated AI Creative & Productivity Kit: Reusable prompt bank paired with a multi-format campaign poster, captioned AI Reel, edited blog/script pack, and local SEO/ad copy plan.'
             ],
             skills: [
-                'AI Buyer Persona & Offer Mapping',
-                'Automated SEO Keyword Clustering & On-Page Meta Prompts',
-                'A/B Google & Social Ad Copywriting',
-                'Email Nurture & Social Calendar Systems',
-                'Privacy-Safe Analytics CSV Interpretation',
-                'Honest Marketing Compliance & Editorial Oversight'
+                'AI & LLM Conceptual Fluency',
+                'Structured & Few-Shot Prompt Engineering',
+                'AI Graphic Design, Generative Fill & Typography Pairing',
+                'Storyboarding, Image-to-Video Motion & Auto-Captions',
+                'Voice-Matched AI Content Creation & Human Editing',
+                'AI-Assisted SEO Clustering, Ad Copywriting & CSV Analytics'
             ],
             careerOpportunities: [
-                'AI-Enabled Digital Marketing Executive',
-                'Performance Ad Copy & Campaign Assistant',
-                'SEO Content Strategist Associate',
-                'Small-Business Growth & Social Coordinator'
+                'AI-Proficient Office & Productivity Coordinator',
+                'AI-Enhanced Graphic & Social Creative Designer',
+                'Short-Form Video & Faceless Media Producer',
+                'AI-Assisted Content & Scriptwriting Associate',
+                'AI-Enabled Digital Marketing Executive'
             ],
-            assessment: 'Keyword Clustering & Meta Tag Practical, Ad Copy A/B Matrix Task, Anonymized Analytics Analysis, and Full Campaign Kit Review.',
+            assessment: 'Conducted via Conceptual AI Literacy Assessment, Structured Prompt & Verification Practical, Creative Design/Video Assembly Task, and Integrated Campaign Portfolio Review.',
             learningOutcomes: [
-                'Build organized SEO clusters, diverse ad test matrices, and monthly calendars cleanly at multi-fold efficiency.',
-                'Review anonymized campaign performance spreadsheets logically to guide iterative optimization.',
-                'Safeguard client customer data strictly while maintaining authentic, trustworthy marketing copy.'
+                'Write reliable, structured prompts for study, office productivity, content creation, and marketing while catching hallucinations and protecting private data.',
+                'Combine AI-generated imagery and Image-to-Video B-roll with manual typography, clean voiceovers, and synced captions cleanly inside real creative workflows.',
+                'Audit marketing keywords, test ad copy variations, and interpret anonymized campaign CSV performance tables with human editorial judgment.'
             ],
-            relatedIds: ['digital-marketing', 'ai-assisted-content-creation', 'ai-powered-graphic-design']
+            relatedIds: ['digital-marketing', 'graphic-designing', 'python-programming']
         }
     });
 })(window);

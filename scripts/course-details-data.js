@@ -63,7 +63,7 @@
             {
                 icon: 'monitor',
                 title: 'Offline Computer Lab Sessions',
-                description: `Instructor-guided classes paired with hands-on practical lab time at our Hyderganj Market center in Ayodhya.`
+                description: `Instructor-guided classes paired with hands-on practical lab time at our Dhobina Chauraha, Fulauna Road, Hyderganj, Ayodhya center.`
             },
             {
                 icon: 'cpu',
@@ -98,11 +98,11 @@
         return [
             {
                 question: `Who can join ${course.shortTitle || course.title}?`,
-                answer: `${entry.prerequisites || eligibilityText}. Batches run Monday to Saturday between 8:00 AM and 8:00 PM at Hyderganj Market, Ayodhya.`
+                answer: `${entry.prerequisites || eligibilityText}. Academy Hours — Monday – Saturday: 7:00 AM – 5:00 PM (Sunday: Closed) at Dhobina Chauraha, Fulauna Road, Hyderganj, Ayodhya, Uttar Pradesh, India.`
             },
             {
                 question: `What are the duration and course fee details?`,
-                answer: `${durationDesc} ${feeDesc} Primary WhatsApp & Call: +91 8808800266 (Additional Contact: +91 8808807636) for latest batch schedule.`
+                answer: `${durationDesc} ${feeDesc} Call +91 8808800266 / +91 8808807636 or message on WhatsApp (+91 8808800266) for latest batch schedule.`
             },
             {
                 question: `Is practical computer lab training included?`,

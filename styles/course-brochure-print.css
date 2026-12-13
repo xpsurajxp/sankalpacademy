@@ -77,7 +77,7 @@
     }
 
     @bottom-center {
-      content: "Primary: 8808800266 (Addl: 8808807636)  |  \00A9  2027 Sankalp Academy";
+      content: "8808800266  \2022  8808807636  |  \00A9  2027 Sankalp Academy";
       font-family: 'Inter', 'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 6.5pt;
       font-weight: 500;
@@ -249,7 +249,9 @@
   }
 
   .brochure-cover-loc {
-    font-size: 8.5pt;
+    font-size: 7.4pt;
+    line-height: 1.35;
+    max-width: 112mm;
     color: #64748B;
     margin-top: 1.5pt;
   }
@@ -464,15 +466,12 @@
     color: #4F46E5;
   }
 
-  .brochure-cover-footer-primary {
-    font-weight: 700;
+  .brochure-cover-footer-phone,
+  .brochure-cover-footer-phone a {
+    font-weight: 600;
     color: #111827;
-    font-size: 8.2pt;
-  }
-
-  .brochure-cover-footer-secondary {
-    font-size: 7.2pt;
-    color: #64748B;
+    font-size: 8pt;
+    text-decoration: none;
   }
 
   /* --------------------------------------------------------------------------
@@ -1129,16 +1128,9 @@
     color: #4F46E5;
   }
 
-  .brochure-contact-primary a {
-    font-weight: 700;
+  .brochure-contact-phones a {
+    font-weight: 600;
     color: #111827;
-  }
-
-  .brochure-contact-secondary,
-  .brochure-contact-secondary a {
-    font-size: 7.6pt;
-    color: #64748B;
-    font-weight: 400;
   }
 
   .brochure-contact-list a {

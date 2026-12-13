@@ -6,10 +6,10 @@
     const POPULAR_COURSE_IDS = [
         'adca-plus',
         'o-level',
-        'video-editing-post-production',
         'tally-prime',
         'ccc',
-        'graphic-designing'
+        'graphic-designing',
+        'artificial-intelligence'
     ];
 
     function escapeHtml(value) {
