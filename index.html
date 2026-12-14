@@ -7,6 +7,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sankalp Academy | Hyderganj ki Trusted Computer Academy</title>
     <meta name="description" content="Sankalp Computer Academy at Dhobina Chauraha, Fulauna Road, Hyderganj, Ayodhya provides 100% practical computer training, ADCA, Tally Prime, Web Development, and Digital Skills.">
+    <link rel="canonical" href="https://www.sankalpacademy.online/">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "EducationalOrganization",
+      "name": "Sankalp Computer Academy",
+      "url": "https://www.sankalpacademy.online/",
+      "logo": "https://www.sankalpacademy.online/assets/logo.png",
+      "email": "sankalpacademy.in@gmail.com",
+      "telephone": ["+91-8808800266", "+91-8808807636"],
+      "openingHours": "Mo-Sa 07:00-17:00",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Dhobina Chauraha, Fulauna Road",
+        "addressLocality": "Hyderganj, Ayodhya",
+        "addressRegion": "Uttar Pradesh",
+        "addressCountry": "IN"
+      }
+    }
+    </script>
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,7 +38,7 @@
     
     <!-- Custom CSS -->
     <link rel="stylesheet" href="styles/utilities.css?v=12">
-    <link rel="stylesheet" href="styles/main.css?v=19">
+    <link rel="stylesheet" href="styles/main.css?v=22">
     <link rel="stylesheet" href="styles/home-extras.css?v=17">
 </head>
 <body>
@@ -70,6 +90,7 @@
     <main id="main-content">
     <!-- Hero Section -->
     <section class="hero">
+        <div class="hero-backdrop" aria-hidden="true"></div>
         <div class="container">
             <div class="hero-content">
                 <p class="hero-eyebrow">Hyderganj's Trusted Computer Academy</p>
@@ -95,15 +116,6 @@
                     <span class="hero-trust-item">
                         <i data-lucide="book-open-check" class="w-4 h-4"></i> 23 Official Courses
                     </span>
-                </div>
-            </div>
-            
-            <div class="hero-image-wrapper">
-                <div class="hero-media-frame">
-                    <picture>
-                        <source srcset="assets/hero-instructor.webp" type="image/webp">
-                        <img src="assets/hero-instructor.jpg" alt="Faculty teaching at Sankalp Computer Academy classroom in Hyderganj" width="819" height="1024" fetchpriority="high" decoding="async" class="hero-image">
-                    </picture>
                 </div>
             </div>
         </div>
@@ -281,7 +293,7 @@
     <div id="galleryLightbox" class="gallery-lightbox" role="dialog" aria-modal="true" aria-labelledby="galleryLightboxCaption">
         <div class="gallery-lightbox-dialog">
             <div class="gallery-lightbox-media">
-                <img id="galleryLightboxImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="">
+                <img id="galleryLightboxImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" width="1200" height="900">
             </div>
             <div class="gallery-lightbox-bar">
                 <p id="galleryLightboxCaption" class="gallery-lightbox-caption"></p>
@@ -412,7 +424,7 @@
                             </div>
                             <div>
                                 <p class="contact-info-label">Academy Hours</p>
-                                <p class="contact-info-value">Monday &ndash; Saturday: 7:00 AM &ndash; 5:00 PM<br>Sunday: Closed</p>
+                                <p class="contact-info-value">Monday &ndash; Saturday: 7:00 AM &ndash; 5:00 PM</p>
                             </div>
                         </div>
                     </div>
@@ -524,7 +536,6 @@
                             <div class="site-footer-hours">
                                 <span class="site-footer-hours-title">Academy Hours</span>
                                 <span>Monday &ndash; Saturday: 7:00 AM &ndash; 5:00 PM</span>
-                                <span>Sunday: Closed</span>
                             </div>
                         </li>
                     </ul>
@@ -548,9 +559,9 @@
         <i data-lucide="phone" class="w-5 h-5"></i>
     </a>
 
-    <script src="scripts/courses-data.js?v=34"></script>
+    <script src="scripts/courses-data.js?v=35"></script>
     <script src="scripts/course-card.js?v=33"></script>
-    <script src="scripts/main.js?v=34"></script>
+    <script src="scripts/main.js?v=35"></script>
     <script>
         lucide.createIcons();
 
@@ -637,6 +648,18 @@
             const phoneError = document.getElementById('enquiryPhoneError');
             const courseError = document.getElementById('enquiryCourseError');
             const feedbackBox = document.getElementById('enquiryFormFeedback');
+            const submitBtn = form.querySelector('button[type="submit"]');
+
+            let lastSubmissionFingerprint = '';
+            let lastPreparedWaUrl = '';
+            let isCooldownActive = false;
+
+            const escapeHtml = (value) => String(value == null ? '' : value)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
 
             const setFieldError = (input, errorEl, message) => {
                 if (message) {
@@ -673,6 +696,7 @@
 
             form.addEventListener('submit', function(e) {
                 e.preventDefault();
+                if (isCooldownActive) return;
 
                 const name = nameInput.value.trim();
                 const rawPhone = phoneInput.value.trim();
@@ -716,6 +740,15 @@
                     return;
                 }
 
+                const fingerprint = `${name.toLowerCase()}|${normalizedPhone}|${course}`;
+                if (lastSubmissionFingerprint === fingerprint && lastPreparedWaUrl) {
+                    showFeedback(
+                        'success',
+                        `Enquiry for <strong>${escapeHtml(course)}</strong> (${escapeHtml(name)}) was just prepared. Edit any detail to send another enquiry, or <a href="${lastPreparedWaUrl}" target="_blank" rel="noopener noreferrer">open WhatsApp again</a>.`
+                    );
+                    return;
+                }
+
                 const messageLines = [
                     'Hello Sankalp Computer Academy,',
                     '',
@@ -728,15 +761,22 @@
                 ].join('\n');
 
                 const whatsappUrl = `https://wa.me/918808800266?text=${encodeURIComponent(messageLines)}`;
+                isCooldownActive = true;
+                lastSubmissionFingerprint = fingerprint;
+                lastPreparedWaUrl = whatsappUrl;
+                if (submitBtn) submitBtn.disabled = true;
 
                 window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
 
                 showFeedback(
                     'success',
-                    `Enquiry prepared for <strong>${course}</strong> on WhatsApp (+91 8808800266). <a href="${whatsappUrl}" target="_blank" rel="noopener noreferrer">Open WhatsApp again</a>.`
+                    `Enquiry prepared for <strong>${escapeHtml(course)}</strong> (Student: ${escapeHtml(name)}, Mobile: +91 ${normalizedPhone}) on WhatsApp (+91 8808800266). <a href="${whatsappUrl}" target="_blank" rel="noopener noreferrer">Open WhatsApp again</a>.`
                 );
 
-                this.reset();
+                window.setTimeout(() => {
+                    isCooldownActive = false;
+                    if (submitBtn) submitBtn.disabled = false;
+                }, 1800);
             });
         })();
     </script>

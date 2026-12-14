@@ -98,7 +98,7 @@
         return [
             {
                 question: `Who can join ${course.shortTitle || course.title}?`,
-                answer: `${entry.prerequisites || eligibilityText}. Academy Hours — Monday – Saturday: 7:00 AM – 5:00 PM (Sunday: Closed) at Dhobina Chauraha, Fulauna Road, Hyderganj, Ayodhya, Uttar Pradesh, India.`
+                answer: `${entry.prerequisites || eligibilityText}. Academy Hours — Monday – Saturday: 7:00 AM – 5:00 PM at Dhobina Chauraha, Fulauna Road, Hyderganj, Ayodhya, Uttar Pradesh, India.`
             },
             {
                 question: `What are the duration and course fee details?`,

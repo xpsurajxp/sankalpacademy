@@ -7,6 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Notebooks | Sankalp Computer Academy</title>
     <meta name="description" content="Access course-wise notebooks and study materials at Sankalp Computer Academy, Dhobina Chauraha, Fulauna Road, Hyderganj, Ayodhya, Uttar Pradesh, India.">
+    <link rel="canonical" href="https://www.sankalpacademy.online/notebook.html">
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,7 +19,7 @@
     
     <!-- Custom CSS -->
     <link rel="stylesheet" href="styles/utilities.css?v=12">
-    <link rel="stylesheet" href="styles/main.css?v=19">
+    <link rel="stylesheet" href="styles/main.css?v=20">
     <link rel="stylesheet" href="styles/home-extras.css?v=17">
     
     <style>
@@ -282,7 +283,6 @@
                             <div class="site-footer-hours">
                                 <span class="site-footer-hours-title">Academy Hours</span>
                                 <span>Monday &ndash; Saturday: 7:00 AM &ndash; 5:00 PM</span>
-                                <span>Sunday: Closed</span>
                             </div>
                         </li>
                     </ul>
@@ -298,17 +298,17 @@
 
     <!-- Floating WhatsApp Button -->
     <a href="https://wa.me/918808800266?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20Sankalp%20Computer%20Academy%20%F0%9F%91%8B%0A%0A%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20%E0%A4%86%E0%A4%AA%E0%A4%95%E0%A5%87%20computer%20courses%20%E0%A4%94%E0%A4%B0%20admission%20%E0%A4%95%E0%A5%87%20%E0%A4%AC%E0%A4%BE%E0%A4%B0%E0%A5%87%20%E0%A4%AE%E0%A5%87%E0%A4%82%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%8F%E0%A5%A4%0A%0A%E0%A4%95%E0%A5%83%E0%A4%AA%E0%A4%AF%E0%A4%BE%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20courses%2C%20fees%20%E0%A4%94%E0%A4%B0%20admission%20process%20%E0%A4%95%E0%A5%80%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%A6%E0%A5%87%E0%A4%82%E0%A5%A4%0A%0A%E0%A4%A7%E0%A4%A8%E0%A5%8D%E0%A4%AF%E0%A4%B5%E0%A4%BE%E0%A4%A6%20%F0%9F%99%8F" target="_blank" rel="noopener noreferrer" class="floating-cta-btn floating-wa-btn" aria-label="WhatsApp Us">
-        <i data-lucide="message-circle" class="w-8 h-8"></i>
+        <i data-lucide="message-circle" class="w-6 h-6"></i>
     </a>
     
     <!-- Floating Mobile Call Button (Visible only on mobile) -->
-    <a href="tel:8808800266" class="floating-cta-btn floating-call-btn md:hidden" aria-label="Call Us">
-        <i data-lucide="phone" class="w-6 h-6"></i>
+    <a href="tel:8808800266" class="floating-cta-btn floating-call-btn" aria-label="Call Us">
+        <i data-lucide="phone" class="w-5 h-5"></i>
     </a>
 
     <script src="scripts/notebooks-data.js?v=31"></script>
-    <script src="scripts/courses-data.js?v=34"></script>
-    <script src="scripts/main.js?v=34"></script>
+    <script src="scripts/courses-data.js?v=35"></script>
+    <script src="scripts/main.js?v=35"></script>
     <script>
         lucide.createIcons();
 
@@ -333,17 +333,26 @@
                 }
             }
 
+            const escapeHtml = (value) => String(value == null ? '' : value)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+
+            let lastPdfTrigger = null;
+
             if (notebooksGrid && window.notebooksData) {
                 const notebooksHTML = window.notebooksData.map((notebook) => `
                     <div class="card">
                         <div class="card-content" style="padding-top: var(--spacing-xl);">
-                            <div style="background: rgba(42, 95, 187, 0.1); width: 48px; height: 48px; border-radius: var(--radius-full); display: flex; align-items: center; justify-content: center; color: var(--primary); margin-bottom: 1rem;">
+                            <div style="background: rgba(79, 70, 229, 0.1); width: 48px; height: 48px; border-radius: var(--radius-full); display: flex; align-items: center; justify-content: center; color: var(--primary); margin-bottom: 1rem;">
                                 <i data-lucide="book-open" class="w-6 h-6"></i>
                             </div>
-                            <h2 class="card-title">${notebook.course} Notebook</h2>
-                            <p class="card-desc">${notebook.description}</p>
+                            <h2 class="card-title">${escapeHtml(notebook.course)} Notebook</h2>
+                            <p class="card-desc">${escapeHtml(notebook.description)}</p>
                             <div class="card-actions" style="margin-top: 1.5rem; justify-content: flex-start;">
-                                <button type="button" class="btn btn-outline w-full" onclick="openPdf('${notebook.course}', '${notebook.driveLink}')" style="width: 100%;">
+                                <button type="button" class="btn btn-outline w-full js-open-notebook" data-course="${escapeHtml(notebook.course)}" data-drive-link="${escapeHtml(notebook.driveLink)}" style="width: 100%;">
                                     <i data-lucide="eye" class="w-4 h-4"></i> Read Notebook
                                 </button>
                             </div>
@@ -353,6 +362,13 @@
                 
                 notebooksGrid.innerHTML = notebooksHTML;
                 lucide.createIcons();
+
+                notebooksGrid.addEventListener('click', (e) => {
+                    const trigger = e.target.closest('.js-open-notebook');
+                    if (!trigger) return;
+                    lastPdfTrigger = trigger;
+                    openPdf(trigger.dataset.course || '', trigger.dataset.driveLink || '');
+                });
             }
 
             // Global function to open PDF
@@ -364,6 +380,7 @@
                 }
                 pdfModal.classList.add('show');
                 document.body.style.overflow = 'hidden'; // Prevent scrolling
+                if (pdfCloseBtn) pdfCloseBtn.focus();
             };
 
             // Close Modal
@@ -372,6 +389,10 @@
                 document.body.style.overflow = '';
                 // Optional: clear iframe to stop loading/playing
                 setTimeout(() => { pdfFrame.src = 'about:blank'; }, 300);
+                if (lastPdfTrigger && typeof lastPdfTrigger.focus === 'function') {
+                    lastPdfTrigger.focus();
+                    lastPdfTrigger = null;
+                }
             };
 
             pdfCloseBtn.addEventListener('click', closePdf);

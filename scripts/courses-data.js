@@ -12,7 +12,7 @@
         primaryContact: '8808800266',
         additionalContact: '8808807636',
         location: 'Dhobina Chauraha, Fulauna Road, Hyderganj, Ayodhya, Uttar Pradesh, India.',
-        timings: 'Monday – Saturday: 7:00 AM – 5:00 PM | Sunday: Closed',
+        timings: 'Monday – Saturday: 7:00 AM – 5:00 PM',
         defaultDurationLabel: 'Flexible (Contact Academy)',
         defaultFeeLabel: 'Contact for Fee',
         defaultEligibility: '10th / 12th Pass (Verify at Academy)',

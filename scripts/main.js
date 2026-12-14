@@ -1,5 +1,11 @@
-// Disable right-click context menu globally
-document.addEventListener('contextmenu', event => event.preventDefault());
+/**
+ * Sankalp Computer Academy — Global Header Navigation, Active Links,
+ * Shared Course Dropdown Helper & Accessible Admission Enquiry Modal
+ */
+
+if (typeof window.lucide === 'undefined') {
+    window.lucide = { createIcons: function () {} };
+}
 
 document.addEventListener('DOMContentLoaded', () => {
     // =========================================================
@@ -106,7 +112,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 });
 
-
 // Shared helper to populate any course <select> dropdown from the official 23-course catalog
 window.populateCourseDropdown = function(selectEl, options = {}) {
     if (!selectEl) return;
@@ -147,7 +152,7 @@ window.populateCourseDropdown = function(selectEl, options = {}) {
     }
 };
 
-// Modern Admission Enquiry Modal Logic
+// Accessible Admission Enquiry Modal Logic
 document.addEventListener('DOMContentLoaded', () => {
     if (!document.getElementById('globalApplyModal')) {
         const modalHtml = `
@@ -155,8 +160,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 <div class="modal-content">
                     <button class="modal-close" onclick="closeApplyModal()" type="button" aria-label="Close modal"><i data-lucide="x"></i></button>
                     <h2 id="modalTitleHeading" class="modal-title">Admission Enquiry</h2>
-                    <p class="modal-subtitle">Please fill in your details for admission at Sankalp Academy.</p>
-                    <form id="globalApplyForm" onsubmit="submitApplyModal(event)">
+                    <p class="modal-subtitle">Please fill in your details for admission at Sankalp Computer Academy.</p>
+                    <form id="globalApplyForm" onsubmit="submitApplyModal(event)" novalidate>
+                        <div id="modalEnquiryFeedback" class="modal-feedback" role="alert" aria-live="polite"></div>
                         <div class="form-group">
                             <label for="modalStudentName">Student Name</label>
                             <input type="text" id="modalStudentName" class="form-input" placeholder="Enter your full name" autocomplete="name" required>
@@ -173,7 +179,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         </div>
                         <div class="form-group">
                             <label for="modalMessage">Message (optional)</label>
-                            <textarea id="modalMessage" class="form-textarea" placeholder="Write any questions you have"></textarea>
+                            <textarea id="modalMessage" class="form-textarea" placeholder="Write any questions you have" maxlength="500"></textarea>
                         </div>
                         <button type="submit" class="btn-whatsapp-submit">
                             <i data-lucide="message-circle" class="w-5 h-5 mr-2"></i> Send Enquiry on WhatsApp
@@ -188,8 +194,8 @@ document.addEventListener('DOMContentLoaded', () => {
         if (modalCourseSelect) {
             window.populateCourseDropdown(modalCourseSelect, {
                 placeholder: 'Select a course',
-                otherValue: 'Other',
-                otherLabel: 'Other / Not Sure'
+                otherValue: 'Other / Need Course Guidance',
+                otherLabel: 'Other / Need Course Guidance'
             });
         }
 
@@ -208,13 +214,23 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 });
 
+let lastApplyTrigger = null;
+let lastModalFingerprint = '';
+let lastModalUrl = '';
+
 window.openApplyModal = function() {
     const modal = document.getElementById('globalApplyModal');
     if (modal) {
+        lastApplyTrigger = document.activeElement instanceof HTMLElement ? document.activeElement : null;
         modal.classList.remove('active');
         void modal.offsetWidth;
         modal.classList.add('active');
         document.body.style.overflow = 'hidden';
+
+        const nameField = document.getElementById('modalStudentName');
+        if (nameField) {
+            setTimeout(() => nameField.focus(), 60);
+        }
     }
 };
 
@@ -223,25 +239,84 @@ window.closeApplyModal = function() {
     if (modal) {
         modal.classList.remove('active');
         document.body.style.overflow = '';
+        if (lastApplyTrigger && typeof lastApplyTrigger.focus === 'function') {
+            lastApplyTrigger.focus();
+            lastApplyTrigger = null;
+        }
     }
 };
 
 window.submitApplyModal = function(e) {
     e.preventDefault();
-    const name = document.getElementById('modalStudentName').value.trim();
-    const phone = document.getElementById('modalMobile').value.trim();
-    const course = document.getElementById('modalCourse').value;
-    const message = document.getElementById('modalMessage').value.trim();
 
-    let whatsappText = `Hello Sankalp Academy,\n\nStudent Name: ${name}\nMobile: ${phone}\n\nI would like to make an admission enquiry for the ${course} course.\n\nPlease provide me with the course details, fees, and admission process.`;
+    const nameEl = document.getElementById('modalStudentName');
+    const phoneEl = document.getElementById('modalMobile');
+    const courseEl = document.getElementById('modalCourse');
+    const msgEl = document.getElementById('modalMessage');
+    const feedbackEl = document.getElementById('modalEnquiryFeedback');
 
-    if (message) {
-        whatsappText += `\n\nMy Question: ${message}`;
+    const escapeHtml = (value) => String(value == null ? '' : value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+
+    const setFeedback = (type, htmlText) => {
+        if (!feedbackEl) return;
+        feedbackEl.className = `modal-feedback is-visible is-${type}`;
+        feedbackEl.innerHTML = htmlText;
+    };
+
+    const name = nameEl ? nameEl.value.trim() : '';
+    const rawPhone = phoneEl ? phoneEl.value.trim() : '';
+    let digits = rawPhone.replace(/[\s\-().+]/g, '');
+    if (digits.startsWith('91') && digits.length === 12) digits = digits.slice(2);
+    else if (digits.startsWith('0') && digits.length === 11) digits = digits.slice(1);
+
+    const course = courseEl ? courseEl.value : '';
+    const message = msgEl ? msgEl.value.trim() : '';
+
+    if (name.length < 2) {
+        setFeedback('error', 'Please enter the student name (at least 2 characters).');
+        if (nameEl) nameEl.focus();
+        return;
     }
 
+    if (!/^[6-9]\d{9}$/.test(digits)) {
+        setFeedback('error', 'Please enter a valid 10-digit Indian mobile number (starting with 6–9).');
+        if (phoneEl) phoneEl.focus();
+        return;
+    }
+
+    if (!course) {
+        setFeedback('error', 'Please select a course from the list.');
+        if (courseEl) courseEl.focus();
+        return;
+    }
+
+    const fingerprint = `${name.toLowerCase()}|${digits}|${course}|${message.toLowerCase()}`;
+    if (fingerprint === lastModalFingerprint && lastModalUrl) {
+        setFeedback(
+            'success',
+            `WhatsApp enquiry for <strong>${escapeHtml(course)}</strong> is ready. <a href="${lastModalUrl}" target="_blank" rel="noopener noreferrer">Open WhatsApp again</a>.`
+        );
+        return;
+    }
+
+    let whatsappText = `Hello Sankalp Computer Academy,\n\nStudent Name: ${name}\nMobile Number: +91 ${digits}\nInterested Course: ${course}\n\nPlease share the course details, fees, and admission process.`;
+    if (message) {
+        whatsappText += `\n\nMessage: ${message}`;
+    }
     whatsappText += `\n\nThank you.`;
 
-    window.open(`https://wa.me/918808800266?text=${encodeURIComponent(whatsappText)}`, '_blank', 'noopener,noreferrer');
-    window.closeApplyModal();
-    document.getElementById('globalApplyForm').reset();
+    const waUrl = `https://wa.me/918808800266?text=${encodeURIComponent(whatsappText)}`;
+    lastModalFingerprint = fingerprint;
+    lastModalUrl = waUrl;
+
+    window.open(waUrl, '_blank', 'noopener,noreferrer');
+    setFeedback(
+        'success',
+        `WhatsApp opened with your enquiry for <strong>${escapeHtml(course)}</strong>. <a href="${waUrl}" target="_blank" rel="noopener noreferrer">Open WhatsApp again</a>.`
+    );
 };

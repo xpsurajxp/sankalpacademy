@@ -8,7 +8,7 @@
     <title>Course Details | Sankalp Computer Academy</title>
     <meta name="description" id="metaDescription" content="View detailed course syllabus, modules, practical exercises, projects, and admission details for computer courses at Sankalp Computer Academy.">
     <meta name="keywords" id="metaKeywords" content="Sankalp Computer Academy, computer courses Hyderganj Ayodhya, ADCA syllabus, Python, Tally Prime">
-    <link rel="canonical" id="canonicalLink" href="https://www.sankalpacademy.online/courses.html">
+    <link rel="canonical" id="canonicalLink" href="https://www.sankalpacademy.online/course-details.html">
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,10 +20,9 @@
     
     <!-- Custom CSS -->
     <link rel="stylesheet" href="styles/utilities.css?v=12">
-    <link rel="stylesheet" href="styles/main.css?v=19">
+    <link rel="stylesheet" href="styles/main.css?v=20">
     <link rel="stylesheet" href="styles/home-extras.css?v=17">
-    <link rel="stylesheet" href="styles/course-details.css?v=13">
-    <link rel="stylesheet" href="styles/course-brochure-print.css?v=9">
+    <link rel="stylesheet" href="styles/course-details.css?v=14">
 </head>
 <body class="bg-background course-details-page">
     <div class="screen-only-wrapper">
@@ -439,7 +438,6 @@
                             <div class="site-footer-hours">
                                 <span class="site-footer-hours-title">Academy Hours</span>
                                 <span>Monday &ndash; Saturday: 7:00 AM &ndash; 5:00 PM</span>
-                                <span>Sunday: Closed</span>
                             </div>
                         </li>
                     </ul>
@@ -489,14 +487,14 @@
     <!-- Scripts -->
     <script src="scripts/vendor/jspdf.umd.min.js?v=1"></script>
     <script src="scripts/vendor/pdf-fonts.js?v=1"></script>
-    <script src="scripts/courses-data.js?v=34"></script>
+    <script src="scripts/courses-data.js?v=35"></script>
     <script src="scripts/syllabuses-part-1.js?v=31"></script>
     <script src="scripts/syllabuses-part-2.js?v=31"></script>
     <script src="scripts/syllabuses-part-3.js?v=31"></script>
     <script src="scripts/course-card.js?v=33"></script>
-    <script src="scripts/course-details-data.js?v=34"></script>
-    <script src="scripts/course-brochure.js?v=7"></script>
-    <script src="scripts/main.js?v=34"></script>
+    <script src="scripts/course-details-data.js?v=35"></script>
+    <script src="scripts/course-brochure.js?v=8"></script>
+    <script src="scripts/main.js?v=35"></script>
     <script>
         lucide.createIcons();
 
@@ -628,6 +626,43 @@
             if (canonicalEl) {
                 canonicalEl.setAttribute('href', `https://www.sankalpacademy.online/course-details.html?id=${encodeURIComponent(course.slug)}`);
             }
+
+            // Inject Dynamic Course Structured Data (JSON-LD)
+            const ldJson = {
+                '@context': 'https://schema.org',
+                '@type': 'Course',
+                name: course.title,
+                description: course.overview || '',
+                url: `https://www.sankalpacademy.online/course-details.html?id=${encodeURIComponent(course.slug)}`,
+                provider: {
+                    '@type': 'EducationalOrganization',
+                    name: 'Sankalp Computer Academy',
+                    url: 'https://www.sankalpacademy.online/',
+                    telephone: '+91-8808800266',
+                    address: {
+                        '@type': 'PostalAddress',
+                        streetAddress: 'Dhobina Chauraha, Fulauna Road',
+                        addressLocality: 'Hyderganj, Ayodhya',
+                        addressRegion: 'Uttar Pradesh',
+                        addressCountry: 'IN'
+                    }
+                }
+            };
+            const numericFee = String(course.fee || '').replace(/[^\d]/g, '');
+            if (numericFee && Number(numericFee) > 0) {
+                ldJson.offers = {
+                    '@type': 'Offer',
+                    price: numericFee,
+                    priceCurrency: 'INR'
+                };
+            }
+            const existingLd = document.getElementById('courseJsonLd');
+            if (existingLd) existingLd.remove();
+            const ldScript = document.createElement('script');
+            ldScript.type = 'application/ld+json';
+            ldScript.id = 'courseJsonLd';
+            ldScript.textContent = JSON.stringify(ldJson);
+            document.head.appendChild(ldScript);
 
             // Populate Hero Elements
             document.getElementById('breadcrumbCourse').textContent = course.shortTitle || course.title;

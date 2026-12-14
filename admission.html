@@ -7,13 +7,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Online Admission | Sankalp Computer Academy</title>
     <meta name="description" content="Apply online for admission at Sankalp Computer Academy, Dhobina Chauraha, Fulauna Road, Hyderganj, Ayodhya, Uttar Pradesh, India. Enroll in practical computer courses.">
+    <link rel="canonical" href="https://www.sankalpacademy.online/admission.html">
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
     <link rel="stylesheet" href="styles/utilities.css?v=12">
-    <link rel="stylesheet" href="styles/main.css?v=19">
+    <link rel="stylesheet" href="styles/main.css?v=20">
     <link rel="stylesheet" href="styles/home-extras.css?v=17">
     
     <style>
@@ -47,11 +48,16 @@
             grid-template-columns: 1fr 1fr;
             gap: var(--spacing-lg);
         }
+
+        .form-grid > * {
+            min-width: 0;
+        }
         
         .form-group {
             display: flex;
             flex-direction: column;
             gap: 0.5rem;
+            min-width: 0;
         }
         
         .form-group.full-width {
@@ -65,6 +71,12 @@
         }
         
         .form-input, .form-select {
+            width: 100%;
+            max-width: 100%;
+            min-width: 0;
+            box-sizing: border-box;
+            background-color: #FFFFFF;
+            color: var(--heading);
             padding: 0.75rem 1rem;
             border: 1px solid #cbd5e1;
             border-radius: var(--radius-md);
@@ -76,7 +88,7 @@
         .form-input:focus, .form-select:focus {
             outline: none;
             border-color: var(--primary);
-            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14);
         }
         
         .file-upload {
@@ -261,7 +273,7 @@
 
                     <div class="text-center mt-6 p-4 rounded-xl bg-gray-50 border border-gray-200" style="font-size: 0.875rem; color: var(--body-text);">
                         <p><strong style="color: var(--heading);">Call &amp; WhatsApp:</strong> <a href="tel:8808800266" style="color: var(--heading); font-weight: 600;">+91 8808800266</a> &nbsp;&bull;&nbsp; <a href="tel:8808807636" style="color: var(--heading); font-weight: 600;">+91 8808807636</a></p>
-                        <p style="font-size: 0.8125rem; margin-top: 0.375rem;"><strong>Academy Hours:</strong> Monday &ndash; Saturday: 7:00 AM &ndash; 5:00 PM &bull; Sunday: Closed</p>
+                        <p style="font-size: 0.8125rem; margin-top: 0.375rem;"><strong>Academy Hours:</strong> Monday &ndash; Saturday: 7:00 AM &ndash; 5:00 PM</p>
                         <p style="font-size: 0.78125rem; margin-top: 0.25rem;"><strong>Address:</strong> <a href="https://www.google.com/maps/search/?api=1&query=Dhobina+Chauraha%2C+Fulauna+Road%2C+Hyderganj%2C+Ayodhya%2C+Uttar+Pradesh%2C+India" target="_blank" rel="noopener noreferrer" style="color: var(--primary); text-decoration: underline;">Dhobina Chauraha, Fulauna Road, Hyderganj, Ayodhya, Uttar Pradesh, India.</a></p>
                     </div>
 
@@ -348,7 +360,6 @@
                             <div class="site-footer-hours">
                                 <span class="site-footer-hours-title">Academy Hours</span>
                                 <span>Monday &ndash; Saturday: 7:00 AM &ndash; 5:00 PM</span>
-                                <span>Sunday: Closed</span>
                             </div>
                         </li>
                     </ul>
@@ -364,16 +375,16 @@
 
     <!-- Floating WhatsApp Button -->
     <a href="https://wa.me/918808800266?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20Sankalp%20Computer%20Academy%20%F0%9F%91%8B%0A%0A%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20%E0%A4%86%E0%A4%AA%E0%A4%95%E0%A5%87%20computer%20courses%20%E0%A4%94%E0%A4%B0%20admission%20%E0%A4%95%E0%A5%87%20%E0%A4%AC%E0%A4%BE%E0%A4%B0%E0%A5%87%20%E0%A4%AE%E0%A5%87%E0%A4%82%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%8F%E0%A5%A4%0A%0A%E0%A4%95%E0%A5%83%E0%A4%AA%E0%A4%AF%E0%A4%BE%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20courses%2C%20fees%20%E0%A4%94%E0%A4%B0%20admission%20process%20%E0%A4%95%E0%A5%80%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%A6%E0%A5%87%E0%A4%82%E0%A5%A4%0A%0A%E0%A4%A7%E0%A4%A8%E0%A5%8D%E0%A4%AF%E0%A4%B5%E0%A4%BE%E0%A4%A6%20%F0%9F%99%8F" target="_blank" rel="noopener noreferrer" class="floating-cta-btn floating-wa-btn" aria-label="WhatsApp Us">
-        <i data-lucide="message-circle" class="w-8 h-8"></i>
+        <i data-lucide="message-circle" class="w-6 h-6"></i>
     </a>
     
     <!-- Floating Mobile Call Button (Visible only on mobile) -->
-    <a href="tel:8808800266" class="floating-cta-btn floating-call-btn md:hidden" aria-label="Call Us">
-        <i data-lucide="phone" class="w-6 h-6"></i>
+    <a href="tel:8808800266" class="floating-cta-btn floating-call-btn" aria-label="Call Us">
+        <i data-lucide="phone" class="w-5 h-5"></i>
     </a>
 
-    <script src="scripts/courses-data.js?v=34"></script>
-    <script src="scripts/main.js?v=34"></script>
+    <script src="scripts/courses-data.js?v=35"></script>
+    <script src="scripts/main.js?v=35"></script>
     <script>
         lucide.createIcons();
 
@@ -437,9 +448,22 @@
                 feedback.innerHTML = htmlMessage;
             }
 
+            let lastSubmissionFingerprint = '';
+            let lastPreparedWaUrl = '';
+            let isSubmittingCooldown = false;
+
+            const escapeHtml = (value) => String(value == null ? '' : value)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+
             if (form) {
+                const submitBtn = form.querySelector('button[type="submit"]');
                 form.addEventListener('submit', function (e) {
                     e.preventDefault();
+                    if (isSubmittingCooldown) return;
 
                     const requiredIds = [
                         'admissionCourse', 'studentName', 'dob', 'fatherName',
@@ -480,12 +504,24 @@
                     }
 
                     const val = (id) => document.getElementById(id).value.trim();
+                    const courseVal = val('admissionCourse');
+                    const studentVal = val('studentName');
+                    const fingerprint = `${courseVal}|${studentVal.toLowerCase()}|${mobileDigits}|${val('emailAddress').toLowerCase()}`;
+                    if (lastSubmissionFingerprint === fingerprint && lastPreparedWaUrl) {
+                        showFeedback(
+                            false,
+                            '<p style="font-weight:600;margin-bottom:0.5rem;">WhatsApp application message for ' + escapeHtml(studentVal) + ' (' + escapeHtml(courseVal) + ') is already ready. Edit any field to submit a new application, or reopen below.</p>' +
+                            '<a href="' + lastPreparedWaUrl + '" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="display:inline-flex;padding:0.5rem 1rem;font-size:0.875rem;">Open WhatsApp Chat</a>'
+                        );
+                        return;
+                    }
+
                     const lines = [
                         'Namaste Sankalp Computer Academy,',
                         'I would like to submit an Online Admission Application:',
                         '',
-                        'Course: ' + val('admissionCourse'),
-                        'Student Name: ' + val('studentName'),
+                        'Course: ' + courseVal,
+                        'Student Name: ' + studentVal,
                         'Date of Birth: ' + val('dob'),
                         'Father\'s Name: ' + val('fatherName'),
                         'Mother\'s Name: ' + val('motherName'),
@@ -508,12 +544,22 @@
                     }
 
                     const waUrl = 'https://wa.me/918808800266?text=' + encodeURIComponent(lines.join('\n'));
+                    isSubmittingCooldown = true;
+                    lastSubmissionFingerprint = fingerprint;
+                    lastPreparedWaUrl = waUrl;
+                    if (submitBtn) submitBtn.disabled = true;
+
                     showFeedback(
                         false,
-                        '<p style="font-weight:600;margin-bottom:0.5rem;">Application details ready! Opening WhatsApp (+91 8808800266)...</p>' +
+                        '<p style="font-weight:600;margin-bottom:0.5rem;">Application details prepared for ' + escapeHtml(studentVal) + ' (' + escapeHtml(courseVal) + '). Opening WhatsApp (+91 8808800266)...</p>' +
                         '<a href="' + waUrl + '" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="display:inline-flex;padding:0.5rem 1rem;font-size:0.875rem;">Open WhatsApp Chat</a>'
                     );
                     window.open(waUrl, '_blank', 'noopener,noreferrer');
+
+                    window.setTimeout(() => {
+                        isSubmittingCooldown = false;
+                        if (submitBtn) submitBtn.disabled = false;
+                    }, 1800);
                 });
             }
         })();
