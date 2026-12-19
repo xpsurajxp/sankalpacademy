@@ -354,7 +354,7 @@
                         'Call by Value vs Call by Address Foundations & Recursion',
                         'Storage Classes Explained: auto, extern, static & register',
                         '1D Arrays (Searching & Sorting Basics) and 2D Matrix Addition/Transpose',
-                        'Null-Terminated Strings (\0) & Standard string.h Operations'
+                        'Null-Terminated Strings (\\0) & Standard string.h Operations'
                     ]
                 },
                 {

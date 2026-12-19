@@ -63,7 +63,7 @@
             {
                 icon: 'monitor',
                 title: 'Offline Computer Lab Sessions',
-                description: `Instructor-guided classes paired with hands-on practical lab time at our Dhobina Chauraha, Fulauna Road, Hyderganj, Ayodhya center.`
+                description: `Instructor-guided classes paired with hands-on practical lab time at our Hyderganj Fulauna Road, Ayodhya center.`
             },
             {
                 icon: 'cpu',
@@ -98,7 +98,7 @@
         return [
             {
                 question: `Who can join ${course.shortTitle || course.title}?`,
-                answer: `${entry.prerequisites || eligibilityText}. Academy Hours — Monday – Saturday: 7:00 AM – 5:00 PM at Dhobina Chauraha, Fulauna Road, Hyderganj, Ayodhya, Uttar Pradesh, India.`
+                answer: `${entry.prerequisites || eligibilityText}. Academy Hours — Monday – Saturday: 7:00 AM – 5:00 PM at Hyderganj Fulauna Road, Ayodhya.`
             },
             {
                 question: `What are the duration and course fee details?`,

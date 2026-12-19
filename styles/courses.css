@@ -103,7 +103,65 @@
   flex-shrink: 0;
 }
 
+.courses-hero-actions {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--space-6);
+}
+
+.courses-master-brochure-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 46px;
+  padding: 0.75rem 1.5rem;
+  background-color: var(--primary);
+  border: 1px solid rgba(165, 180, 252, 0.55);
+  border-radius: var(--radius-md);
+  font-family: var(--font-heading);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: #FFFFFF;
+  cursor: pointer;
+  white-space: nowrap;
+  max-width: 100%;
+  box-shadow: 0 8px 20px rgba(79, 70, 229, 0.3);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.courses-master-brochure-btn:hover:not(:disabled) {
+  background-color: var(--primary-hover);
+  border-color: #C7D2FE;
+  color: #FFFFFF;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(79, 70, 229, 0.38);
+}
+
+.courses-master-brochure-btn:focus-visible {
+  outline: 2px solid #C7D2FE;
+  outline-offset: 2px;
+}
+
+.courses-master-brochure-btn:disabled {
+  opacity: 0.78;
+  cursor: wait;
+}
+
+.courses-master-brochure-btn svg {
+  color: #FFFFFF;
+  flex-shrink: 0;
+}
+
 @media (max-width: 480px) {
+  .courses-hero-actions {
+    width: 100%;
+  }
+
+  .courses-master-brochure-btn {
+    width: 100%;
+  }
+
   .courses-hero-highlights {
     gap: 0.4375rem;
   }

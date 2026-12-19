@@ -224,6 +224,18 @@
                         'Cyber Security Threats: Phishing, Malware, Two-Factor Auth & Data Hygiene',
                         'Introduction to Artificial Intelligence & Responsible Prompting Workflows'
                     ]
+                },
+                {
+                    title: 'Module 07: Advanced Multimedia and Advertising',
+                    topics: []
+                },
+                {
+                    title: 'Module 08: Video Editing',
+                    topics: []
+                },
+                {
+                    title: 'Module 09: Advertising Animation',
+                    topics: []
                 }
             ],
             practicalExercises: [

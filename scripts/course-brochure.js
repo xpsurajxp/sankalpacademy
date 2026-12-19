@@ -9,7 +9,8 @@
 
     const ACADEMY_PROFILE = {
         name: 'Sankalp Computer Academy',
-        location: 'Dhobina Chauraha, Fulauna Road, Hyderganj, Ayodhya, Uttar Pradesh, India.',
+        tagline: 'Beyond Computers. Into Possibilities.',
+        location: 'Hyderganj Fulauna Road, Ayodhya',
         phoneDisplay: '+91 8808800266',
         phoneRaw: '8808800266',
         whatsappNumber: '918808800266',
@@ -20,7 +21,7 @@
         websiteShort: 'www.sankalpacademy.online',
         instagramHandle: '@academysankalp.in',
         instagramUrl: 'https://www.instagram.com/academysankalp.in/',
-        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Dhobina+Chauraha%2C+Fulauna+Road%2C+Hyderganj%2C+Ayodhya%2C+Uttar+Pradesh%2C+India',
+        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Hyderganj+Fulauna+Road%2C+Ayodhya',
         timings: 'Monday – Saturday: 7:00 AM – 5:00 PM',
         logoPath: 'assets/logo.png',
         directorPhotoPath: 'assets/suraj-sir.jpg',
@@ -330,8 +331,8 @@
         }
         if (!Array.isArray(modules) || modules.length === 0) {
             errors.push('Course syllabus modules are missing for this program.');
-        } else if (modules.some(m => !Array.isArray(m.topics) || m.topics.length === 0)) {
-            errors.push('One or more syllabus modules have no topics listed.');
+        } else if (!modules.some(m => m && (m.title || (Array.isArray(m.topics) && m.topics.length > 0)))) {
+            errors.push('Syllabus modules have no valid module headings or topics listed.');
         }
         if (!ACADEMY_PROFILE.phoneRaw || !ACADEMY_PROFILE.email || !ACADEMY_PROFILE.website) {
             errors.push('Academy contact configuration is incomplete.');
@@ -342,9 +343,38 @@
         };
     }
 
+    function resolveBundledPdfAsset(src, mime) {
+        const assets = global.SANKALP_PDF_ASSETS;
+        if (!assets || !src) return null;
+        const cleanSrc = String(src).toLowerCase();
+        if (cleanSrc.includes('suraj-sir') || cleanSrc.includes('hero-instructor') || cleanSrc.includes('director-image')) {
+            return assets.directorPhoto || null;
+        }
+        if (cleanSrc.includes('logo')) {
+            return mime === 'image/png'
+                ? (assets.logoWatermark || assets.logoHeader || null)
+                : (assets.logoHeader || assets.logoWatermark || null);
+        }
+        return null;
+    }
+
+    function blobToDataUrl(blob) {
+        return new Promise((resolve) => {
+            try {
+                const reader = new FileReader();
+                reader.onloadend = () => resolve(typeof reader.result === 'string' ? reader.result : null);
+                reader.onerror = () => resolve(null);
+                reader.readAsDataURL(blob);
+            } catch (_) {
+                resolve(null);
+            }
+        });
+    }
+
     /**
      * Load local or CORS-enabled remote image, wait for decode, and export crisp DataURL without throwing.
-     * Supports optional background matting (e.g. #FFFFFF for transparent PNG header logos) for universal PDF viewer support.
+     * Supports optional background matting (e.g. #FFFFFF for transparent PNG header logos), raw fetch binary,
+     * and verified bundled fallback assets (for file:// and offline resilience).
      */
     function loadImageAsAsset(src, options = {}) {
         const {
@@ -352,7 +382,9 @@
             maxWidth = 900,
             quality = 0.9,
             timeoutMs = 8000,
-            bgFill = null
+            bgFill = null,
+            fallbackPaths = [],
+            fallbackAsset = null
         } = options;
 
         const rasterizeLoadedImage = async (imgEl) => {
@@ -409,15 +441,18 @@
             };
             img.onerror = () => finish(null);
             img.src = imgSrc;
+            if (img.complete && img.naturalWidth > 0) {
+                rasterizeLoadedImage(img).then(finish).catch(() => finish(null));
+            }
         });
 
-        return (async () => {
-            if (!src) return null;
+        const tryLoadSingleSource = async (candidateSrc) => {
+            if (!candidateSrc) return null;
 
             let useCors = false;
-            if (/^https?:\/\//i.test(src)) {
+            if (/^https?:\/\//i.test(candidateSrc)) {
                 try {
-                    const u = new URL(src, window.location.href);
+                    const u = new URL(candidateSrc, window.location.href);
                     useCors = u.origin !== window.location.origin;
                 } catch (_) {
                     useCors = true;
@@ -425,13 +460,13 @@
             }
 
             // 1. Primary load via Image() + decode()
-            const primary = await loadViaImageTag(src, useCors);
+            const primary = await loadViaImageTag(candidateSrc, useCors);
             if (primary) return primary;
 
-            // 2. Retry local asset via fetch() -> ObjectURL (bypasses slow image queue edge cases)
+            // 2. Retry local asset via fetch() -> ObjectURL or raw DataURL (bypasses slow image queue / canvas fallback)
             if (!useCors && typeof fetch === 'function') {
                 try {
-                    const resp = await fetch(src, { cache: 'force-cache' });
+                    const resp = await fetch(candidateSrc, { cache: 'force-cache' });
                     if (resp.ok) {
                         const blob = await resp.blob();
                         const objUrl = URL.createObjectURL(blob);
@@ -441,18 +476,40 @@
                         } finally {
                             URL.revokeObjectURL(objUrl);
                         }
+
+                        if (blob.type === 'image/jpeg' || blob.type === 'image/png') {
+                            const rawUrl = await blobToDataUrl(blob);
+                            if (rawUrl) {
+                                const fmt = blob.type === 'image/jpeg' ? 'JPEG' : 'PNG';
+                                const dims = await new Promise((resolve) => {
+                                    const probe = new Image();
+                                    probe.onload = () => resolve({ w: probe.naturalWidth || 800, h: probe.naturalHeight || 800 });
+                                    probe.onerror = () => resolve(null);
+                                    probe.src = rawUrl;
+                                });
+                                if (dims && dims.w > 0 && dims.h > 0) {
+                                    return {
+                                        dataUrl: rawUrl,
+                                        format: fmt,
+                                        width: dims.w,
+                                        height: dims.h,
+                                        ratio: dims.w / dims.h
+                                    };
+                                }
+                            }
+                        }
                     }
                 } catch (_) {
-                    // Fall through to DOM fallback
+                    // Fall through to DOM / bundled fallback
                 }
             }
 
-            // 3. Fallback to an already-loaded DOM image matching asset basename (e.g. header <picture> logo)
+            // 3. Fallback to an already-loaded DOM image matching asset basename
             if (!useCors && typeof document !== 'undefined') {
-                const fileName = src.split('/').pop();
+                const fileName = candidateSrc.split('/').pop();
                 const domCandidate = Array.from(document.querySelectorAll('img')).find((el) => {
                     const cur = el.currentSrc || el.getAttribute('src') || '';
-                    return fileName && cur.includes(fileName.replace(/\.png$/i, '')) && el.complete && el.naturalWidth > 0;
+                    return fileName && cur.includes(fileName.replace(/\.(png|jpe?g|webp)$/i, '')) && el.complete && el.naturalWidth > 0;
                 });
                 if (domCandidate) {
                     try {
@@ -465,6 +522,21 @@
             }
 
             return null;
+        };
+
+        return (async () => {
+            if (!src) return fallbackAsset || null;
+
+            const candidates = [src].concat(Array.isArray(fallbackPaths) ? fallbackPaths : []);
+            for (let i = 0; i < candidates.length; i++) {
+                const loaded = await tryLoadSingleSource(candidates[i]);
+                if (loaded && loaded.dataUrl && loaded.width > 0 && loaded.height > 0) {
+                    return loaded;
+                }
+            }
+
+            // 4. Verified bundled offline/cross-protocol fallback asset (e.g., file:// protocol)
+            return fallbackAsset || resolveBundledPdfAsset(src, mime);
         })();
     }
 
@@ -536,29 +608,35 @@
         const qrMatrix = buildQrMatrix(ACADEMY_PROFILE.website);
 
         // Fetch crisp header logo (white-matted JPEG), transparent watermark logo (PNG), cover image, and Director portrait concurrently
+        const bundled = global.SANKALP_PDF_ASSETS || {};
         const [headerLogoAsset, watermarkLogoAsset, coverAsset, directorAsset] = await Promise.all([
             loadImageAsAsset(ACADEMY_PROFILE.logoPath, {
                 mime: 'image/jpeg',
                 maxWidth: 900,
                 quality: 0.96,
                 timeoutMs: 8000,
-                bgFill: '#FFFFFF'
+                bgFill: '#FFFFFF',
+                fallbackPaths: ['assets/logo.webp'],
+                fallbackAsset: bundled.logoHeader || null
             }),
             loadImageAsAsset(ACADEMY_PROFILE.logoPath, {
                 mime: 'image/png',
                 maxWidth: 700,
                 quality: 0.92,
-                timeoutMs: 8000
+                timeoutMs: 8000,
+                fallbackAsset: bundled.logoWatermark || null
             }),
             course.image
                 ? loadImageAsAsset(course.image, { mime: 'image/jpeg', maxWidth: 800, quality: 0.86, timeoutMs: 6000 })
                 : Promise.resolve(null),
             loadImageAsAsset(ACADEMY_PROFILE.directorPhotoPath, {
                 mime: 'image/jpeg',
-                maxWidth: 800,
-                quality: 0.9,
+                maxWidth: 819,
+                quality: 0.92,
                 timeoutMs: 8000,
-                bgFill: '#FFFFFF'
+                bgFill: '#FFFFFF',
+                fallbackPaths: ['assets/hero-instructor.jpg', 'assets/suraj-sir.webp'],
+                fallbackAsset: bundled.directorPhoto || null
             })
         ]);
 
@@ -575,7 +653,7 @@
 
         doc.setProperties({
             title: `${course.title} — Course Brochure & Syllabus`,
-            subject: `${course.category} — Official Course Syllabus`,
+            subject: `${course.category} — ${ACADEMY_PROFILE.tagline} — Official Course Syllabus`,
             author: ACADEMY_PROFILE.name,
             creator: ACADEMY_PROFILE.name
         });
@@ -590,7 +668,7 @@
                 const wmY = (PAGE_H - wmH) / 2 + 6;
                 doc.saveGraphicsState();
                 doc.setGState(new doc.GState({ opacity: 0.045 }));
-                doc.addImage(wmAsset.dataUrl, wmAsset.format, wmX, wmY, wmW, wmH, 'sankalp-logo-wm', 'FAST');
+                doc.addImage(wmAsset.dataUrl, wmAsset.format, wmX, wmY, wmW, wmH, `sankalp-wm-${wmAsset.format}`, 'FAST');
                 doc.restoreGraphicsState();
             } catch (_) {
                 try { doc.restoreGraphicsState(); } catch (__) {}
@@ -690,16 +768,18 @@
         if (coverLogo) {
             const logoH = 13.5;
             const logoW = logoH * coverLogo.ratio;
-            doc.addImage(coverLogo.dataUrl, coverLogo.format, MARGIN_X, 15.2, logoW, logoH, 'sankalp-logo-hdr', 'FAST');
+            doc.addImage(coverLogo.dataUrl, coverLogo.format, MARGIN_X, 15.2, logoW, logoH, `sankalp-hdr-${coverLogo.format}`, 'FAST');
         } else {
             setPdfFont(doc, 'Poppins', 'bold', 13, COLORS.primary);
             doc.text(ACADEMY_PROFILE.name, MARGIN_X, 23);
         }
 
-        setPdfFont(doc, 'Poppins', 'bold', 7.8, COLORS.primary);
-        doc.text('OFFICIAL COURSE PROSPECTUS', PAGE_W - MARGIN_X, 19.5, { align: 'right' });
-        setPdfFont(doc, 'Inter', 'normal', 7.5, COLORS.muted);
-        doc.text(ACADEMY_PROFILE.location, PAGE_W - MARGIN_X, 24.5, { align: 'right' });
+        setPdfFont(doc, 'Poppins', 'bold', 7.6, COLORS.primary);
+        doc.text('OFFICIAL COURSE PROSPECTUS', PAGE_W - MARGIN_X, 17.4, { align: 'right' });
+        setPdfFont(doc, 'Poppins', 'bold', 8, COLORS.navy);
+        doc.text(ACADEMY_PROFILE.tagline, PAGE_W - MARGIN_X, 22.1, { align: 'right' });
+        setPdfFont(doc, 'Inter', 'normal', 7.3, COLORS.muted);
+        doc.text(ACADEMY_PROFILE.location, PAGE_W - MARGIN_X, 26.7, { align: 'right' });
 
         // Dark Navy Hero Card
         let heroY = 34;
@@ -886,7 +966,7 @@
         doc.line(MARGIN_X, coverFootY, PAGE_W - MARGIN_X, coverFootY);
 
         setPdfFont(doc, 'Poppins', 'bold', 8.5, COLORS.navy);
-        doc.text(ACADEMY_PROFILE.name, MARGIN_X, coverFootY + 6);
+        doc.text(`${ACADEMY_PROFILE.name}  •  ${ACADEMY_PROFILE.location}`, MARGIN_X, coverFootY + 6);
         setPdfFont(doc, 'Inter', 'normal', 7.8, COLORS.muted);
         doc.text(ACADEMY_PROFILE.timings, MARGIN_X, coverFootY + 10.5);
 
@@ -1102,14 +1182,16 @@
                 .replace(/^Module\s+\d+\s*:?\s*/i, '')
                 .replace(/^\(([^)]+)\):\s*/, '$1: ');
             const topics = Array.isArray(mod.topics) ? mod.topics : [];
-            const topicLabel = `${topics.length} Topic${topics.length === 1 ? '' : 's'}`;
+            const hasTopics = topics.length > 0;
+            const topicLabel = hasTopics ? `${topics.length} Topic${topics.length === 1 ? '' : 's'}` : '';
 
             setPdfFont(doc, 'Poppins', 'bold', 9.4, COLORS.surface);
             const modTitleLines = doc.splitTextToSize(cleanModTitle, CONTENT_W - 50);
-            const modHeadH = Math.max(8.5, modTitleLines.length * lineHeightMm(9.4, 1.25) + 4);
+            const contTitleLines = doc.splitTextToSize(`${cleanModTitle} (continued)`, CONTENT_W - 52);
+            const modHeadH = Math.max(8.5, Math.max(modTitleLines.length, contTitleLines.length) * lineHeightMm(9.4, 1.25) + 4);
 
-            // Prevent orphan module header: ensure space for header + summary + at least 2 topics
-            let minNeeded = modHeadH + 16;
+            // Prevent orphan module header: ensure space for header + summary + at least 2 topics (or header alone for heading-only modules)
+            let minNeeded = modHeadH + (hasTopics ? 16 : 3);
             if (mod.summary) minNeeded += 8;
             ensureSpace(minNeeded);
 
@@ -1126,8 +1208,10 @@
                 const lLines = doc.splitTextToSize(labelTxt, CONTENT_W - 52);
                 drawLinesExact(doc, lLines, MARGIN_X + 27.5, y + 5.3, lineHeightMm(9.2, 1.25));
 
-                setPdfFont(doc, 'Inter', 'bold', 7.6, COLORS.navyTag);
-                doc.text(topicLabel, PAGE_W - MARGIN_X - 3.5, y + 5.3, { align: 'right' });
+                if (topicLabel) {
+                    setPdfFont(doc, 'Inter', 'bold', 7.6, COLORS.navyTag);
+                    doc.text(topicLabel, PAGE_W - MARGIN_X - 3.5, y + 5.3, { align: 'right' });
+                }
                 y += modHeadH;
             };
 
@@ -1148,7 +1232,8 @@
             topics.forEach((topic, tIdx) => {
                 setPdfFont(doc, 'Inter', 'normal', 8.7, COLORS.navy);
                 const tStep = lineHeightMm(8.7, 1.4);
-                const tLines = doc.splitTextToSize(String(topic), CONTENT_W - 15);
+                const cleanTopicText = String(topic || '').replace(/\u0000/g, '\\0');
+                const tLines = doc.splitTextToSize(cleanTopicText, CONTENT_W - 15);
                 const tRowH = Math.max(6.4, tLines.length * tStep + 2.6);
 
                 if (ensureSpace(tRowH)) {
@@ -1168,7 +1253,10 @@
                 y += tRowH;
             });
 
-            y += 5;
+            const bottomGap = hasTopics
+                ? 5
+                : (mIdx === modules.length - 1 ? 6.5 : 2.8);
+            y += bottomGap;
         });
 
         // =====================================================================
@@ -1424,7 +1512,7 @@
         drawSectionHeader(
             'About The Institute & Leadership',
             'About Sankalp Computer Academy',
-            'Practical computer education, dedicated lab mentorship, and career-oriented digital skills training in Hyderganj, Ayodhya.'
+            `${ACADEMY_PROFILE.tagline} — Practical computer education, dedicated lab mentorship, and career-oriented digital skills training in Hyderganj, Ayodhya.`
         );
 
         // 1. About Sankalp Computer Academy Narrative Paragraphs
@@ -1489,7 +1577,7 @@
         doc.setDrawColor(...COLORS.border);
         doc.roundedRect(photoFrameX - 0.6, photoFrameY - 0.6, cappedPhotoW + 1.2, cappedPhotoH + 1.2, 1.6, 1.6, 'FD');
         if (directorAsset) {
-            doc.addImage(directorAsset.dataUrl, directorAsset.format, photoFrameX, photoFrameY, cappedPhotoW, cappedPhotoH, 'sankalp-director-photo', 'FAST');
+            doc.addImage(directorAsset.dataUrl, directorAsset.format, photoFrameX, photoFrameY, cappedPhotoW, cappedPhotoH, `sankalp-director-${directorAsset.format}`, 'FAST');
         } else {
             doc.setFillColor(...COLORS.navy);
             doc.rect(photoFrameX, photoFrameY, cappedPhotoW, cappedPhotoH, 'F');
@@ -1580,7 +1668,7 @@
             const lw = lh * cardLogo.ratio;
             doc.setFillColor(...COLORS.surface);
             doc.roundedRect(PAGE_W - MARGIN_X - lw - 7, y + 2.2, lw + 4, lh + 1.8, 1.2, 1.2, 'F');
-            doc.addImage(cardLogo.dataUrl, cardLogo.format, PAGE_W - MARGIN_X - lw - 5, y + 3.1, lw, lh, 'sankalp-logo-hdr', 'FAST');
+            doc.addImage(cardLogo.dataUrl, cardLogo.format, PAGE_W - MARGIN_X - lw - 5, y + 3.1, lw, lh, `sankalp-hdr-${cardLogo.format}`, 'FAST');
         }
 
         let cy = y + cardHeadH + 3.5;
@@ -1636,7 +1724,7 @@
         doc.setDrawColor(...COLORS.primaryBorder);
         doc.roundedRect(MARGIN_X, y, CONTENT_W, 11.5, 1.8, 1.8, 'FD');
         setPdfFont(doc, 'Poppins', 'bold', 8.8, COLORS.navy);
-        doc.text('BUILD YOUR SKILLS. SHAPE YOUR FUTURE.   •   Sankalp Computer Academy', PAGE_W / 2, y + 7.2, { align: 'center' });
+        doc.text(`${ACADEMY_PROFILE.tagline}   •   Sankalp Computer Academy`, PAGE_W / 2, y + 7.2, { align: 'center' });
 
         // =====================================================================
         // FINAL PASS — INTERNAL PAGE RUNNING HEADER & PAGE X OF Y FOOTER
@@ -1653,7 +1741,7 @@
             if (internalLogo) {
                 const headLogoH = 7.4;
                 const headLogoW = headLogoH * internalLogo.ratio;
-                doc.addImage(internalLogo.dataUrl, internalLogo.format, MARGIN_X, 11.4, headLogoW, headLogoH, 'sankalp-logo-hdr', 'FAST');
+                doc.addImage(internalLogo.dataUrl, internalLogo.format, MARGIN_X, 11.4, headLogoW, headLogoH, `sankalp-hdr-${internalLogo.format}`, 'FAST');
                 doc.setDrawColor(...COLORS.border);
                 doc.setLineWidth(0.3);
                 doc.line(MARGIN_X + headLogoW + 3, 12.2, MARGIN_X + headLogoW + 3, 18.2);
@@ -1675,7 +1763,7 @@
             doc.line(MARGIN_X, 281, PAGE_W - MARGIN_X, 281);
             setPdfFont(doc, 'Inter', 'normal', 7, COLORS.muted);
             doc.textWithLink(ACADEMY_PROFILE.websiteShort, MARGIN_X, 285.5, { url: ACADEMY_PROFILE.website });
-            doc.text(`${ACADEMY_PROFILE.phoneRaw}  •  ${ACADEMY_PROFILE.additionalPhoneRaw}  |  © 2027 Sankalp Academy`, PAGE_W / 2, 285.5, { align: 'center' });
+            doc.text(`${ACADEMY_PROFILE.location}  |  ${ACADEMY_PROFILE.phoneRaw} • ${ACADEMY_PROFILE.additionalPhoneRaw}`, PAGE_W / 2, 285.5, { align: 'center' });
             setPdfFont(doc, 'Poppins', 'bold', 7.2, COLORS.primary);
             doc.text(`Page ${p} of ${totalPages}`, PAGE_W - MARGIN_X, 285.5, { align: 'right' });
         }
@@ -1767,6 +1855,18 @@
         return activeDownloadPromise;
     }
 
+    // Warm-up local brand assets cleanly once script loads
+    if (typeof Image !== 'undefined') {
+        try {
+            const preloadLogo = new Image();
+            preloadLogo.decoding = 'async';
+            preloadLogo.src = ACADEMY_PROFILE.logoPath;
+            const preloadDirector = new Image();
+            preloadDirector.decoding = 'async';
+            preloadDirector.src = ACADEMY_PROFILE.directorPhotoPath;
+        } catch (_) {}
+    }
+
     global.AcademyCourseBrochure = {
         ACADEMY_PROFILE,
         buildBrochureFilename,
@@ -1774,6 +1874,24 @@
         categorizeVerifiedSkills,
         validateBrochureData,
         generateCoursePdfBlob,
-        downloadCourseBrochure
+        downloadCourseBrochure,
+        _shared: {
+            ACADEMY_PROFILE,
+            COLORS,
+            PAGE_W,
+            PAGE_H,
+            MARGIN_X,
+            CONTENT_W,
+            HEADER_END_Y,
+            FOOTER_START_Y,
+            uniqueCleanList,
+            buildQrMatrix,
+            loadImageAsAsset,
+            setPdfFont,
+            drawLinesExact,
+            lineHeightMm,
+            showToastMessage,
+            triggerBlobDownload
+        }
     };
 })(window);

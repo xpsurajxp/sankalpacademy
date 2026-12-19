@@ -722,8 +722,21 @@
   transition: background-color var(--transition-fast);
 }
 
+.syllabus-module-row-static {
+  width: 100%;
+  min-height: 54px;
+  padding: 0.875rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  background-color: transparent;
+  text-align: left;
+}
+
 @media (min-width: 640px) {
-  .syllabus-module-trigger {
+  .syllabus-module-trigger,
+  .syllabus-module-row-static {
     padding: 1rem 1.25rem;
   }
 }
@@ -1396,52 +1409,4 @@
   font-size: 0.9375rem;
   color: var(--heading);
   line-height: 1.55;
-}
-
-/* Direct PDF Brochure Generation Status Toast */
-.brochure-status-toast {
-  display: none;
-  position: fixed;
-  left: 1rem;
-  right: 1rem;
-  bottom: 5rem;
-  z-index: 1080;
-  max-width: 520px;
-  margin: 0 auto;
-  align-items: center;
-  gap: 0.625rem;
-  padding: 0.875rem 1rem;
-  border-radius: var(--radius-lg);
-  background-color: #EEF2FF;
-  border: 1px solid #C7D2FE;
-  color: #1E1B4B;
-  font-size: 0.875rem;
-  font-weight: 500;
-  line-height: 1.45;
-  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.16);
-}
-
-@media (min-width: 992px) {
-  .brochure-status-toast {
-    bottom: 1.5rem;
-  }
-}
-
-.brochure-status-toast.is-visible {
-  display: flex;
-}
-
-.brochure-status-toast.is-error {
-  background-color: #FEF2F2;
-  border-color: #FECACA;
-  color: #991B1B;
-}
-
-.brochure-status-toast svg {
-  flex-shrink: 0;
-  color: #4F46E5;
-}
-
-.brochure-status-toast.is-error svg {
-  color: #DC2626;
 }
